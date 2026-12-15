@@ -1,8 +1,10 @@
 # Step 1: Your Founder Workspace
 
-Every later step happens in the workspace you set up here: your fork of this repo on your computer, Claude Code or Codex, which plays three roles, your AI co-founder to think and plan with, your developer that develops, tests and deploys, and your domain expert who teaches you the field, and GitHub Desktop to review and commit what Claude did. You also start your company's own folder, `venture/`, with the instructions Claude reads in every session and a log of your decisions. And you practise the way you will work throughout the academy, the Panaversity AI Method, on something small: a one-page founder bio.
+Every later step happens in the workspace you set up here: your fork of this repo on your computer, Claude Code (or Codex), which plays three roles, your AI co-founder to think and plan with, your developer that develops, tests and deploys, and your domain expert who teaches you the field, and GitHub Desktop to review and commit what Claude did. You also start your company's own folder, `venture/`, with the instructions Claude reads in every session and a log of your decisions. And you practise the way you will work throughout the academy, the Panaversity AI Method, on something small: a one-page founder bio.
 
 > 🚀 **For your venture:** a startup built with AI moves fast, so it needs a record of every change and a person who approves each one. From today, nothing reaches your company's files unless you have read it.
+
+> 🎓 **In a class?** This step is part of **class 1 of 31**, with step 00. Open the [class 1 workspace](../docs/classes/class-01.md) for the day's plan and prompts. In class: instructions 1 to 5. At home: instructions 6 and 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 **Time:** about 3 hours.
 
@@ -24,7 +26,7 @@ Every later step happens in the workspace you set up here: your fork of this rep
 
 Claude can write a hundred files in an afternoon. That is the opportunity and the danger. A founder who can't see what changed, or who lets an assistant push to the company's code on its own, soon has a product nobody understands. Your workspace makes every change visible, keeps every version, and leaves the final word with you.
 
-## Why this technology for a startup: Git, and Claude Code or Codex as your co-founder
+## Why this technology for a startup: Git, and Claude Code (or Codex) as your co-founder
 
 - **What it is.** Git keeps every version of your files. GitHub holds the shared copy. Claude Code (in the **Code** tab of Claude Desktop) and Codex (OpenAI's coding agent, in the Codex app) both work in your local folder with your files and your company's standing instructions (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex): they discuss, plan, write and build, one session per piece of work, reading, editing and running commands. Pick one as your main tool; the other makes a good independent reviewer.
 - **Why a founder uses it.** Your company's documents (decisions, interview notes, gate memos) and its code live in one repo, so a co-founder, an investor or a grader can see what you knew and when.
@@ -34,7 +36,7 @@ Claude can write a hundred files in an afternoon. That is the opportunity and th
 ## What you will learn
 
 - Fork and clone a repo, read a diff, commit, tag and push in GitHub Desktop
-- Work with Claude Code or Codex as your AI co-founder, developer and domain expert: discuss, decide, then build
+- Work with Claude Code (or Codex) as your AI co-founder, developer and domain expert: discuss, decide, then build
 - Give Claude least access: what it may run alone, what it asks for, and what it never does
 - Write a four-part brief and improve a document in Dr. Gilsdorf rounds
 - Work as a founding pair on one fork, with branches and reviews
@@ -52,7 +54,7 @@ venture/
 └── founder-bio.md       # one page on you (and your partner), improved in graded rounds
 ```
 
-`venture/CLAUDE.md` starts short: the company's working name, what it does in two sentences, the rules every session follows (never commit or push; never write a real person's personal details or a customer's data in a file; keys never go in files), and where things live. It grows all bootcamp.
+`venture/CLAUDE.md` starts short: the company's working name, what it does in two sentences, the rules every session follows (never commit or push; never write a real person's personal details or a customer's data in a file; keys never go in files), and where things live. It grows all through the academy.
 
 ## Key concepts
 
@@ -66,8 +68,8 @@ venture/
 
 ## Outline
 
-1. Install GitHub Desktop and Claude Code or Codex
-2. Fork, clone and open the folder in Claude Code or Codex
+1. Install GitHub Desktop and Claude Code (or Codex)
+2. Fork, clone and open the folder in Claude Code (or Codex)
 3. Least access: what Claude may do alone
 4. Your company's folder and its `CLAUDE.md`
 5. A four-part brief and three graded rounds
@@ -79,11 +81,11 @@ venture/
 - [Step 00](../step-00-readiness-check/), with the four founder checks done
 - The [main README](../README.md)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** This step sets up its step 2, the environment, and practises the other four on a one-page bio.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it interviews you about the company you want to build. As your **developer**, it sets up your `venture/` folder and its `CLAUDE.md`. As your **domain expert**, it explains, in plain words, how the work you want to automate is done today. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it interviews you about the company you want to build. As your **developer**, it sets up your `venture/` folder and its `CLAUDE.md`. As your **domain expert**, it explains, in plain words, how the work you want to automate is done today. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Install the tools.** Install [GitHub Desktop](https://desktop.github.com/download/) and sign in to GitHub. Then install your main AI tool: the Claude desktop app with its **Code** tab, following the [Claude Code overview](https://code.claude.com/docs/en/overview), or the [Codex app](https://learn.chatgpt.com/docs/app). Install the other one too if you can: it will be your independent reviewer. If you did Step 00's instructions 1 and 2, your fork is already cloned and open; otherwise do them now.
 
@@ -105,7 +107,7 @@ Create the venture/ skeleton described in this step's README: venture/CLAUDE.md,
 Here is my four-part brief for a one-page founder bio in venture/founder-bio.md: [paste your brief]. Before writing, tell me which part of my brief is weakest and what you would otherwise have to guess. Then write the bio from what I tell you. Grade it out of 10 in three areas (clear, specific, honest about what I haven't done yet), with evidence for each grade, and improve it for at most three rounds toward 9.5. Never invent an achievement.
 ```
 
-**5. Meet your co-founder.** From now on you will discuss every important decision with Claude Code or Codex before you make it. Start now, on your venture.
+**5. Meet your co-founder.** From now on you will discuss every important decision with Claude Code (or Codex) before you make it. Start now, on your venture.
 
 ```text
 You are my AI co-founder for this academy, as venture/CLAUDE.md says. Interview me about the company I want to build: ask me ten questions, one at a time, about the problem, who has it, why me, what I don't know yet and what scares me. Push back where my answer is vague. Then summarize, in five lines, what we agree on and the three biggest unknowns, and add them to venture/docs/decision-log.md after I confirm them.
@@ -122,11 +124,11 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 ## Testing targets
 
 - A change Claude made, read in GitHub Desktop and committed by you
-- Claude Code or Codex can't commit or push in this session
+- Claude Code (or Codex) can't commit or push in this session
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 1` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A founder lets their coding agent edit files in the company's repository. On Friday the agent "tidied up" a pricing document while fixing a typo, and nobody noticed until a customer quoted the old price back. Which practice would most likely have caught the change? *Choose one.*
 
@@ -200,9 +202,9 @@ A founding pair shares one fork, owned by one partner, who adds the other as a c
 
 **11.** A founder is ready to start step 1 and wants to set up the way the academy works. Which setup matches it? *Choose one.*
 
-- **A.** Fork the repo on GitHub, clone the fork with GitHub Desktop, and open that local folder in Claude Code or Codex
+- **A.** Fork the repo on GitHub, clone the fork with GitHub Desktop, and open that local folder in Claude Code (or Codex)
 - **B.** Clone the academy's own repo directly, work on its main branch, and send each change back as a pull request
-- **C.** Download the repo as a zip, edit it in Claude Code or Codex, and upload changed files through the GitHub website
+- **C.** Download the repo as a zip, edit it in Claude Code (or Codex), and upload changed files through the GitHub website
 - **D.** Ask the coding agent to fork, clone and push for you, so the setup and every later commit happen in one place
 
 ### Answers

@@ -4,6 +4,8 @@ Your connector can answer in words. Now it gets a screen. MCP Apps let a tool re
 
 > 🚀 **For your venture:** the owner asks Claude "What do you need from me for October?" and a screen appears in the chat with the month's open questions, each with the worker's suggested answer to accept or change. Their accountant opens the same close in ChatGPT and approves it. Neither left their AI app, and neither learned a new website.
 
+> 🎓 **In a class?** This step is part of **class 14 of 31**, with step 23. Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: instructions 4 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > ✨ **Your Universal AI Application:** this is where your product becomes an interactive app inside Claude and ChatGPT, not only a connector that talks. The standalone AI Worker from step 18 does the work; this screen is where your customer approves it. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
 
 **Time:** about 10 hours.
@@ -80,11 +82,11 @@ In `venture/product/`:
 
 - [Step 21](../step-21-your-product-as-an-mcp-connector/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Design the screen on paper first: what the person needs to see, and the one decision it helps them make.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks whether a screen is better than text for this moment. As your **developer**, it builds and tests the MCP App screen and its text answer. As your **domain expert**, it checks that the screen shows what a professional needs before they approve. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks whether a screen is better than text for this moment. As your **developer**, it builds and tests the MCP App screen and its text answer. As your **domain expert**, it checks that the screen shows what a professional needs before they approve. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 22, and write your "Done when" sentence at the top of `step-22-your-first-mcp-app/NOTES.md`.
 
@@ -112,7 +114,7 @@ Read the MCP Apps overview, the MCP Apps build guide and the @modelcontextprotoc
 
 **5. Try it in Claude and ChatGPT.** Deploy to staging, open your connector in Claude and in ChatGPT, and review a made-up company's work on the screen. Then turn off screens (or use an app without them) and do the same review by text. Save `claude.png`, `chatgpt.png` and `text.png`.
 
-**6. Talk it through with your co-founder.** Question the screen. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Question the screen. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Use our review screen as a busy customer would, and tell me where you would hesitate or click the wrong thing. Then ask me which decision the screen helps the customer make, and challenge anything on it that is there only because it looks good. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -127,7 +129,7 @@ Use our review screen as a busy customer would, and tell me where you would hesi
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 22` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A startup's tool returns an interactive review screen built with `@modelcontextprotocol/ext-apps`. Some AI apps can't show screens. What must the tool also return? *Choose one.*
 

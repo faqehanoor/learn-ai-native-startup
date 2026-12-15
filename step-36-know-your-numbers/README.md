@@ -4,6 +4,8 @@ The Launch stage asks whether your growth is repeatable with unit economics you 
 
 > 🚀 **For your venture:** for each shop, last month's fee minus the model calls, runtime and accountant review minutes its close took. If the accountant's review is two-thirds of the cost, the next step to a better margin isn't a cheaper model, it's a worker that needs less review.
 
+> 🎓 **In a class?** This step is part of **class 22 of 31**, with step 37. Open the [class 22 workspace](../docs/classes/class-22.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: instructions 4 to 6, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 8 hours.
 
 ## Learn first
@@ -67,11 +69,11 @@ In `venture/docs/`:
 
 - [Step 35](../step-35-production-ready/), with at least one month of pilot usage
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Every number in `unit-economics.md` comes from code or a bill, not from a guess.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it challenges the line in your numbers you trust least. As your **developer**, it builds the statement and checks it against the bills. As your **domain expert**, it explains your field's busy seasons and how they change costs. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it challenges the line in your numbers you trust least. As your **developer**, it builds the statement and checks it against the bills. As your **domain expert**, it explains your field's busy seasons and how they change costs. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 36, and write your "Done when" sentence at the top of `step-36-know-your-numbers/NOTES.md`.
 
@@ -97,7 +99,7 @@ Here are last month's bill totals by provider and service: [paste totals only]. 
 Write reports/sensitivity.ts for review rate, model mix and context length, and run it. Then help me write venture/docs/unit-economics.md: the statement, the biggest line and what would shrink it, a price floor at 50 and 70 percent margins, and CAC, LTV and payback from my pilot and outreach records in venture/evidence/. Show each calculation, and say plainly how few customers it rests on.
 ```
 
-**5. Talk it through with your co-founder.** Stress-test your numbers. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**5. Talk it through with your co-founder.** Stress-test your numbers. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Be the investor reading our contribution statement. Ask me what drives CAC, LTV and payback, and which number I'm least sure of. Then show me how payback changes if that number is 30 percent worse, and ask me what I would do. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -112,7 +114,7 @@ Be the investor reading our contribution statement. Ask me what drives CAC, LTV 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 36` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A customer pays $1,200 a month. Their jobs cost $300 in model calls and runtime and $420 in review time. Platform costs for running the workers come to $80 for this customer. What are Contribution I and Contribution II? *Choose one.*
 

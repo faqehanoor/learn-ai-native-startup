@@ -4,6 +4,8 @@ A company needs a plan for its money as much as for its product. In this step yo
 
 > 🚀 **For your venture:** at what number of shops does Ledger Desk cover its accountants, its hosting and its founders' pay? How many months of money are left at today's growth? Would an investor's money buy growth you can't get otherwise, or only a bigger bill?
 
+> 🎓 **In a class?** This step is part of **class 29 of 31**, with step 48. Open the [class 29 workspace](../docs/classes/class-29.md) for the day's plan and prompts. In class: instructions 1 and 2. At home: instructions 3 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 9 hours.
 
 ## Learn first
@@ -71,11 +73,11 @@ Your model shows which you rely on, when, and how they add up.
 
 - [Step 48](../step-48-build-go-to-market/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Label every assumption; a model is only as honest as its labels.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it challenges each assumption as an investor would. As your **developer**, it builds the model tests first. As your **domain expert**, it checks that your assumptions match how the field works. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it challenges each assumption as an investor would. As your **developer**, it builds the model tests first. As your **domain expert**, it checks that your assumptions match how the field works. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 49, and write your "Done when" sentence at the top of `step-49-the-financial-model/NOTES.md`.
 
@@ -107,7 +109,7 @@ Help me write venture/docs/finance/plan.md: the three scenarios, runway in each,
 Read my NOTES.md answer, venture/docs/finance/plan.md and section 6 of venture/docs/market.md. Add a dilution calculation to financial-model.ts, tests first: a cap table before and after a round from a pre-money valuation, an amount raised and an option pool I give you, then after two more rounds on assumptions I set. Help me write venture/docs/finance/raising.md: the milestone the money buys, the cap tables, each owner's share after every round, and the signs we shouldn't raise. Show me where my NOTES.md answer and the numbers disagree. Don't give me legal or tax advice; mark where a qualified adviser is needed.
 ```
 
-**6. Talk it through with your co-founder.** Challenge the model before you choose how to fund it. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Challenge the model before you choose how to fund it. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Challenge our financial model as an investor who has seen many. Ask which assumption the whole model rests on, show me the slow scenario if that assumption is wrong, and only then ask me whether we should bootstrap or raise. Don't let me answer before the numbers. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -123,7 +125,7 @@ Challenge our financial model as an investor who has seen many. Ask which assump
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all twelve against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 49` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A startup's fixed costs are $9,000 a month. Each accepted job contributes $6. How many jobs a month does it need to break even? *Choose one.*
 

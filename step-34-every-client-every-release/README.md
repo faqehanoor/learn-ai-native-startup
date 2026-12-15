@@ -4,6 +4,8 @@ Your product now lives inside other companies' AI apps, and those apps change wi
 
 > 🚀 **For your venture:** every Monday, and before every release, Ledger Desk's eval set asks forty realistic questions through the connector ("what's open for October?", "approve the close", "can I expense my phone?") and checks the right tool, the right screen and the right confirmation. When a model update made the review screen appear for a simple status question, the eval caught it before any shop did.
 
+> 🎓 **In a class?** This step is part of **class 20 of 31**, with step 33. Open the [class 20 workspace](../docs/classes/class-20.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: instructions 4 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > ✨ **Your Universal AI Application:** distribution through Claude and ChatGPT only pays if your product works in both, every week. This step makes that a measured fact, not a hope. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
 
 **Time:** about 8 hours.
@@ -78,11 +80,11 @@ In `venture/product/`:
 
 - [Step 33](../step-33-security-and-compliance-as-product/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the expected outcomes yourself: they are your product's promises in each client.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which failure in which client would cost you a customer. As your **developer**, it builds the eval runner, the CI gate and the scheduled run. As your **domain expert**, it writes requests the way a busy professional in your field would really type them. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which failure in which client would cost you a customer. As your **developer**, it builds the eval runner, the CI gate and the scheduled run. As your **domain expert**, it writes requests the way a busy professional in your field would really type them. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 34, and write your "Done when" sentence at the top of `step-34-every-client-every-release/NOTES.md`.
 
@@ -110,7 +112,7 @@ Read the Claude API MCP connector docs and Cloudflare's GitHub Actions guide. Re
 
 **5. The manual pass.** Follow `docs/client-matrix.md` in each app, as a made-up company, and fix or record every difference. Save `claude.png`, `claude-desktop.png` and `chatgpt.png`.
 
-**6. Talk it through with your co-founder.** Decide what a failure means. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Decide what a failure means. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Show me the three worst misses from the last eval run. For each, ask me whether the fix belongs in the tool description, the code or the expected outcome, and argue for your view. Then challenge my target score: is it high enough to protect a paying customer, and low enough that we still ship? Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -126,7 +128,7 @@ Show me the three worst misses from the last eval run. For each, ask me whether 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 34` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A model update makes an AI app stop choosing the startup's tool for common requests. The startup changed nothing. How would it find out first? *Choose one.*
 

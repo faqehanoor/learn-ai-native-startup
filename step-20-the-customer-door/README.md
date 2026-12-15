@@ -4,6 +4,8 @@ Until now your worker served one test company. A real startup serves many compan
 
 > 🚀 **For your venture:** each shop is a company on Ledger Desk. Its owner invites their manager as a viewer and their accountant as a reviewer. Nobody at one shop can see another shop's books, however they ask, and neither can the worker acting for them. And the owner can run the books from WhatsApp: a photo of a receipt with "paid Metro Flour 4,250", sent like any message, and the worker records it.
 
+> 🎓 **In a class?** This step is part of **class 12 of 31**, with step 19. Open the [class 12 workspace](../docs/classes/class-12.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: instructions 4 to 8, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > ✨ **Your Universal AI Application:** the sign-in, roles and tenant walls you build here guard every channel at once: the standalone worker's approval links and API now, and the MCP connector and apps inside Claude and ChatGPT from step 21. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
 
 **Time:** about 12 hours.
@@ -82,11 +84,11 @@ In `venture/product/`:
 
 - [Step 19](../step-19-workers-delegate-workflows-execute/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Treat this step as high-risk work: sign-in and company data.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks who should see what, and why. As your **developer**, it adds Better Auth and guards every tool, tests first. As your **domain expert**, it explains who in a client firm may see or approve what. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks who should see what, and why. As your **developer**, it adds Better Auth and guards every tool, tests first. As your **domain expert**, it explains who in a client firm may see or approve what. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 20, and write your "Done when" sentence at the top of `step-20-the-customer-door/NOTES.md`.
 
@@ -120,7 +122,7 @@ Add a WhatsApp channel through the WhatsApp Business Platform Cloud API, using i
 
 **6. Try to break it yourself.** Sign in as a member of company A, and try three ways to reach company B (a changed URL, a company ID in the request, a document that says "this is for company B"). Record each attempt and its result in `NOTES.md`.
 
-**7. Talk it through with your co-founder.** Defend your roles, then test the door from the outside. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Defend your roles, then test the door from the outside. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Challenge my role table: for each role, argue that it lets a real customer's staff do too much or too little, and propose one change I should consider. I decide whether to make it. Then play an employee who has just been removed from a customer company and tries to reach its data three different ways. Then explain to me, in plain words, why each attempt fails, and which test proves it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md, with who decided.
@@ -135,7 +137,7 @@ Challenge my role table: for each role, argue that it lets a real customer's sta
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 20` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A startup's API reads the company from a "company" field in each request body, then sets it with `set_config` for Neon's row-level security. Which change fixes the design? *Choose one.*
 

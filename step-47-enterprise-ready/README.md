@@ -4,6 +4,8 @@ Larger customers buy differently. Before a multi-year contract, their procuremen
 
 > 🚀 **For your venture:** an accounting firm with forty small-business clients wants to run all of them on Ledger Desk. It asks for single sign-on for its staff, a 99.5 percent service level on closes, a named support contact, documentation for its team, and a sandbox to try it with made-up clients first.
 
+> 🎓 **In a class?** This step is part of **class 28 of 31**, with step 46. Open the [class 28 workspace](../docs/classes/class-28.md) for the day's plan and prompts. In class: instructions 1 and 2 (second meeting). At home: instructions 3 to 6, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 10 hours.
 
 ## Learn first
@@ -66,11 +68,11 @@ One enterprise customer can be worth fifty small ones, and losing one at procure
 
 - [Step 46](../step-46-the-company-runs-on-workers/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Promise only service levels your step 35 measurements support.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it plays an enterprise buyer's procurement team. As your **developer**, it builds single sign-on and the sandbox. As your **domain expert**, it explains what larger firms in your field require of a supplier. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it plays an enterprise buyer's procurement team. As your **developer**, it builds single sign-on and the sandbox. As your **domain expert**, it explains what larger firms in your field require of a supplier. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 47, and write your "Done when" sentence at the top of `step-47-enterprise-ready/NOTES.md`.
 
@@ -96,7 +98,7 @@ Draft the customer documentation in venture/docs/product/ from what the product 
 Read the Better Auth SSO plugin docs. Add single sign-on per company (OIDC and SAML) linked to the company's organization, tests first: a user from one company's identity provider can only ever join that company. Then build a sandbox tenant with made-up data that resets nightly, and a demo environment with a scripted walkthrough in venture/docs/enterprise/demo.md. Run the cross-tenant suite.
 ```
 
-**5. Talk it through with your co-founder.** Rehearse an enterprise buyer. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**5. Talk it through with your co-founder.** Rehearse an enterprise buyer. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Run a mock procurement call with me: be the buyer's security lead, then their lawyer, then their finance lead. Ask what each would ask, and afterwards tell me which answers would stall the deal and which document would fix each. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -111,7 +113,7 @@ Run a mock procurement call with me: be the buyer's security lead, then their la
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 47` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A startup hopes to sign a multi-year contract with a large distributor. What should the founder do first? *Choose one.*
 

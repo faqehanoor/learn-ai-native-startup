@@ -4,6 +4,8 @@ Customers find tools for their AI apps in the apps' own directories. In this ste
 
 > 🚀 **For your venture:** an accountant searching the directory for "month-end close" finds Ledger Desk, adds it (the plugin in Claude, the app in ChatGPT, or the connector by its URL), signs in, and is asked to pay before their first close. The plugin is free to install; the work is what they pay for, on your server.
 
+> 🎓 **In a class?** This step is part of **class 24 of 31**, with step 41. Open the [class 24 workspace](../docs/classes/class-24.md) for the day's plan and prompts. In class: instructions 1 and 2 (first meeting). At home: instructions 3 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > ✨ **Your Universal AI Application:** here you distribute what you built: the connector and apps listed in the Claude and ChatGPT directories, packaged as a plugin, with your standalone AI Worker still doing the paid work on your server. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
 
 **Time:** about 10 hours, plus the directories' review time.
@@ -76,11 +78,11 @@ A directory listing is a channel: customers who already use Claude or ChatGPT fi
 
 - [Step 39](../step-39-skills-over-mcp/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Submitting to a directory is outward-facing: you do it yourself, after review.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what a stranger needs to trust your listing. As your **developer**, it builds the plugin and the listing packages. As your **domain expert**, it writes listing examples in the words people in the field use. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what a stranger needs to trust your listing. As your **developer**, it builds the plugin and the listing packages. As your **domain expert**, it writes listing examples in the words people in the field use. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 40, and write your "Done when" sentence at the top of `step-40-plugins-and-the-directories/NOTES.md`.
 
@@ -114,7 +116,7 @@ Draft venture/docs/customer-setup.md: how a customer company installs the plugin
 
 Submit to each directory yourself, if your customers use it. Record the submission dates and the outcome in `NOTES.md`.
 
-**6. Talk it through with your co-founder.** Read your listing as a stranger. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Read your listing as a stranger. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Read our directory listing as a sceptical customer comparing three similar plugins. Tell me why you would skip ours, and the one change to the listing or the first-run experience that would make you try it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -129,7 +131,7 @@ Read our directory listing as a sceptical customer comparing three similar plugi
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 40` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A founder prepares to distribute through AI apps. Which TWO options list only real deliverables, each prepared on its own? *Choose two.*
 

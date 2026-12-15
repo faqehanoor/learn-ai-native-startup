@@ -4,6 +4,8 @@ Your next customers will send a security questionnaire before they sign. In this
 
 > 🚀 **For your venture:** an accounting practice that resells Ledger Desk to its clients asks who can see their clients' books, where the data is stored, which AI providers see it, how long you keep it, and how you'd know if someone looked. You answer from the repo, the same day.
 
+> 🎓 **In a class?** This step is part of **class 20 of 31**, with step 34. Open the [class 20 workspace](../docs/classes/class-20.md) for the day's plan and prompts. In class: instructions 1 and 2. At home: instructions 3 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 10 hours.
 
 ## Learn first
@@ -71,11 +73,11 @@ In `venture/product/`:
 
 - [Step 32](../step-32-search-by-meaning/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Every claim in a security document must point to evidence in the code or a document.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which control a buyer will ask about first. As your **developer**, it builds the controls and the documents. As your **domain expert**, it explains the rules your field's buyers must follow, for a qualified professional to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which control a buyer will ask about first. As your **developer**, it builds the controls and the documents. As your **domain expert**, it explains the rules your field's buyers must follow, for a qualified professional to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 33, and write your "Done when" sentence at the top of `step-33-security-and-compliance-as-product/NOTES.md`.
 
@@ -103,7 +105,7 @@ Draft venture/docs/security/security-page.md, subprocessors.md (every company th
 
 **5. Keep them current.** Add a line to `venture/product/docs/deploy.md`: before each release, check whether the change affects the security page, the subprocessor list or the questionnaire, and update them.
 
-**6. Talk it through with your co-founder.** Rehearse procurement. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Rehearse procurement. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Act as the procurement officer of one of my target buyers. Ask me the questions their security questionnaire would ask, and tell me which of my answers would lose the deal. Then help me rank the gaps by how many deals each would cost. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -118,7 +120,7 @@ Act as the procurement officer of one of my target buyers. Ask me the questions 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 33` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A buyer's security team sends a questionnaire before signing. What is the academy's approach? *Choose one.*
 

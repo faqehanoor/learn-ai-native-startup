@@ -4,6 +4,8 @@ A startup idea is a guess about someone else's problem. In this step you write t
 
 > 🚀 **For your venture:** "Small businesses hate bookkeeping" can't be tested. "Owners of independent shops with one to three outlets spend six to ten hours a month on their books, pay a part-time bookkeeper or fall months behind, and find out about cash problems too late" can, and step 12 will.
 
+> 🎓 **In a class?** This step is part of **class 6 of 31**, with step 10. Open the [class 6 workspace](../docs/classes/class-06.md) for the day's plan and prompts. In class: instructions 1 to 4. At home: instructions 5 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 3 hours.
 
 ## Learn first
@@ -17,7 +19,7 @@ The playbook's main point is that the hard part is no longer building, it is cho
 
 ## The trap to avoid
 
-Mistaking building for validating. With Claude Code or Codex you could have a working demo by tonight, and it would feel like progress. It proves only that you can build it, not that anyone needs it. In the Idea stage, a conversation with a stranger beats a feature.
+Mistaking building for validating. With Claude Code (or Codex) you could have a working demo by tonight, and it would feel like progress. It proves only that you can build it, not that anyone needs it. In the Idea stage, a conversation with a stranger beats a feature.
 
 ## What you will learn
 
@@ -54,11 +56,11 @@ Mistaking building for validating. With Claude Code or Codex you could have a wo
 
 - [Step 8](../step-08-the-founding-pair/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Here the Gilsdorf rounds sharpen a statement, not code.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it pushes back where your problem statement is vague. As your **developer**, it has no code to write yet. As your **domain expert**, it tells you how people in the field describe this problem, and which words they would never use. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it pushes back where your problem statement is vague. As your **developer**, it has no code to write yet. As your **domain expert**, it tells you how people in the field describe this problem, and which words they would never use. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 9, and write your "Done when" sentence at the top of `step-09-a-problem-you-can-test/NOTES.md`.
 
@@ -86,7 +88,7 @@ List every assumption my idea depends on, from the problem statement, venture/do
 Act as a devil's advocate who believes this problem isn't worth solving. Make the strongest case: the problem is rare, mild, already solved well enough, or felt by people who won't pay. Then help me write, in problem.md, what I changed because of your argument and what I chose not to change, and why.
 ```
 
-**6. Talk it through with your co-founder.** Try to prove your problem wrong. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Try to prove your problem wrong. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Challenge my problem hypothesis like a co-founder who wants it to be wrong. Ask me what would make it false, which assumption I'm most afraid to test, and who I'd be uncomfortable asking. Then help me rank the riskiest assumptions by what it would cost us to be wrong. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -101,7 +103,7 @@ Challenge my problem hypothesis like a co-founder who wants it to be wrong. Ask 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 9` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** Which problem statement can be proved wrong? *Choose one.*
 

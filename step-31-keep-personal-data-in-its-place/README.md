@@ -4,6 +4,8 @@ Your customers' text is full of people: the owner's messages name staff, receipt
 
 > 🚀 **For your venture:** an owner sends Ledger Desk a WhatsApp message: "Paid Ayesha Khan 45,000 for October, her account 0123-4567-8901, call her on 555 0142 if the bank asks." The categorizing worker needs to know this is a salary payment. It doesn't need Ayesha's account number, phone number or full name to know that, and none of them should land in a log line or a provider's request log. The close worker, which posts the entry, does need the real payee, and gets it back from your own database, never from the model.
 
+> 🎓 **In a class?** This step is part of **class 19 of 31**, with steps 30 and 32. Open the [class 19 workspace](../docs/classes/class-19.md) for the day's plan and prompts. In class: instructions 1 and 2 (second meeting). At home: instructions 3 to 8, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 13 hours.
 
 ## Learn first
@@ -79,11 +81,11 @@ In `venture/toolkit/`: a `privacy-check` script that lists anything personal-loo
 - [Step 30](../step-30-tenant-walls-and-deletion/)
 - The Workers Paid plan for the Container. On the free plan, run the filter service on your own computer for the evaluation and tests, and write down in `NOTES.md` that production needs the paid plan (see the [Quratulain Zero-Cost AI Workflow](../docs/quratulain-zero-cost-ai-workflow.md)).
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the flows table and each flow's action yourself: they are policy, not code. Claude Code or Codex builds and measures; you decide.
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the flows table and each flow's action yourself: they are policy, not code. Claude Code (or Codex) builds and measures; you decide.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which copies of your customers' personal data you could defend to a buyer, and argues against one of your flow decisions. As your **developer**, it builds the filter service, the privacy module, the evaluation and the canary tests. As your **domain expert**, it explains which personal data your field's documents usually carry and which of it the work genuinely needs, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which copies of your customers' personal data you could defend to a buyer, and argues against one of your flow decisions. As your **developer**, it builds the filter service, the privacy module, the evaluation and the canary tests. As your **domain expert**, it explains which personal data your field's documents usually carry and which of it the work genuinely needs, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 31, and write your "Done when" sentence at the top of `step-31-keep-personal-data-in-its-place/NOTES.md`.
 
@@ -127,7 +129,7 @@ Write venture/product/test/privacy/: plant unique made-up personal values (a per
 
 Then write `venture/toolkit/privacy-check` with your AI, run it on your own staged files before this step's commit, and note in `NOTES.md` what it found and what you did.
 
-**7. Talk it through with your co-founder.** Defend your flows. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Defend your flows. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Play a privacy reviewer at an accounting practice that wants to resell my product. Take one flow I marked "pass" and argue that it should be masked, and one I marked "mask" and argue that masking makes the worker worse; make me answer from privacy-filter-eval.md. Then ask me what I would say if they asked "is the data anonymized?". Accept only answers that point to a measurement or a test. Ask one question at a time, say plainly when you disagree, don't recommend a choice before I have made mine, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md with who decided it.
@@ -145,7 +147,7 @@ Play a privacy reviewer at an accounting practice that wants to resell my produc
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 31` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A clinic-scheduling startup wants to check patient messages for personal data before they reach its model provider. Its first plan sends each message to a hosted detection API run by another company. What is the main weakness of that plan? *Choose one.*
 

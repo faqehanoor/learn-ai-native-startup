@@ -1,8 +1,10 @@
 # Step 44: Releases and Typed Tools
 
-A lesson that passed the gate still isn't trusted by every job. In this step you build the second half of the self-improvement platform: candidate states and immutable releases with a manifest; a canary that tries a new release on about one assignment in ten, and a rollback; one repeated activity turned into a typed tool that calls no model at all, proposed by dreaming, built by Claude Code or Codex and approved by you; a learning budget with stop rules; and the verified autonomy rate and cost per assignment, before and after.
+A lesson that passed the gate still isn't trusted by every job. In this step you build the second half of the self-improvement platform: candidate states and immutable releases with a manifest; a canary that tries a new release on about one assignment in ten, and a rollback; one repeated activity turned into a typed tool that calls no model at all, proposed by dreaming, built by Claude Code (or Codex) and approved by you; a learning budget with stop rules; and the verified autonomy rate and cost per assignment, before and after.
 
 > 🚀 **For your venture:** dreaming notices that Ledger Desk asks a model to read the same bank's statement format a thousand times a month. You turn it into a plain parser, a typed tool that costs nothing per call. The canary shows closes are as accurate and cheaper. If anything goes wrong, one command rolls back.
+
+> 🎓 **In a class?** This step is part of **class 26 of 31**, with step 43. Open the [class 26 workspace](../docs/classes/class-26.md) for the day's plan and prompts. In class: instructions 1 and 2. At home: instructions 3 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 **Time:** about 10 hours.
 
@@ -37,7 +39,7 @@ In `venture/product/`:
 
 - Candidate states (proposed, gated, approved, released, retired) and immutable releases, each with a manifest of what it contains and why, per company and for the shared layer.
 - A canary: a new release runs on about one assignment in ten for its company, with the results compared against the current release; an automatic rollback when the canary does worse on your measures; a manual rollback in one command.
-- One typed tool: an activity dreaming found repeated, specified by you, built by Claude Code or Codex with tests, approved by you, that calls no model; the worker uses it instead of reasoning.
+- One typed tool: an activity dreaming found repeated, specified by you, built by Claude Code (or Codex) with tests, approved by you, that calls no model; the worker uses it instead of reasoning.
 - A learning budget per company (model spend on dreaming and gating per month) with stop rules (stop dreaming when the budget is spent, or when three dreams in a row produce nothing that passes).
 - `docs/learning-report.md`: the verified autonomy rate and cost per assignment before and after the release and the typed tool, and whether learning paid for itself, as in 37.5.
 
@@ -62,11 +64,11 @@ In `venture/product/`:
 
 - [Step 43](../step-43-the-worker-that-learns/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** You approve every release and every typed tool; Claude proposes.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which reasoning step should become code. As your **developer**, it builds the releases, the canary and the typed tools. As your **domain expert**, it says which decisions in the field are fixed rules and which need judgment. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which reasoning step should become code. As your **developer**, it builds the releases, the canary and the typed tools. As your **domain expert**, it says which decisions in the field are fixed rules and which need judgment. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 44, and write your "Done when" sentence at the top of `step-44-releases-and-typed-tools/NOTES.md`.
 
@@ -98,7 +100,7 @@ From my experience records, list the activities the worker repeats most that a p
 Add a learning budget per company with stop rules from book lesson 36.7. Then write docs/learning-report.md: verified autonomy rate and cost per assignment before and after the release and the typed tool, and whether learning paid for itself as book lesson 37.5 works it out. Use measured numbers only, and say how many assignments they rest on.
 ```
 
-**6. Talk it through with your co-founder.** Defend your release rules, then plan for a bad release. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Defend your release rules, then plan for a bad release. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Argue against my canary share and my rollback rule as well as you can: what a smaller or larger canary would catch or cost us, and what my rule would miss. I decide whether to keep or change them. Then walk me through what happens if tomorrow's release makes the worker worse for one company only. Ask me when we would notice, who would notice first and how fast we could roll back, and point out every step that depends on me being awake. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md, with who decided.
@@ -113,7 +115,7 @@ Argue against my canary share and my rollback rule as well as you can: what a sm
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 44` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A lesson passed the evaluation gate. Why isn't it trusted for every job yet? *Choose one.*
 

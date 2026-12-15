@@ -1,8 +1,10 @@
 # Step 14: The Prototype as a Prop
 
-A prototype in the Idea stage is a prop for a conversation, not proof that you have a business. In this step you build only the single interaction your solution depends on, with Claude Code or Codex and nothing more: a Claude artifact, a small page, or a script run on sample files. You show it to five people from your target profile and write down what each one did with it, not what they said about it. Then you change your solution concept based on what you saw.
+A prototype in the Idea stage is a prop for a conversation, not proof that you have a business. In this step you build only the single interaction your solution depends on, with Claude Code (or Codex) and nothing more: a Claude artifact, a small page, or a script run on sample files. You show it to five people from your target profile and write down what each one did with it, not what they said about it. Then you change your solution concept based on what you saw.
 
 > 🚀 **For your venture:** for Ledger Desk, the core interaction might be "the owner gets three questions about unclear transactions on their phone, answers them in a minute, and sees the month close". Watching five owners answer those questions tells you more than any survey.
+
+> 🎓 **In a class?** This step is part of **class 8 of 31**, with step 13. Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan and prompts. In class: instructions 1 and 2. At home: instructions 3 to 6, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 **Time:** about 6 hours, plus five sessions.
 
@@ -18,12 +20,12 @@ People can't tell you whether they would use something they can't picture. A pro
 
 ## The trap to avoid
 
-Building the product. Claude Code or Codex makes it tempting to keep going: sign-in, a database, a second screen. Every hour spent there is an hour not spent learning whether the core interaction works, and code written before the evidence is in becomes debt you carry into the MVP. Build one interaction, with made-up data, and stop.
+Building the product. Claude Code (or Codex) makes it tempting to keep going: sign-in, a database, a second screen. Every hour spent there is an hour not spent learning whether the core interaction works, and code written before the evidence is in becomes debt you carry into the MVP. Build one interaction, with made-up data, and stop.
 
 ## What you will learn
 
 - Find the one interaction your solution depends on
-- Build it as a prop, in hours, with Claude Code or Codex
+- Build it as a prop, in hours, with Claude Code (or Codex)
 - Run a session where you watch instead of pitch
 - Record behaviour, not opinions
 - Change the solution concept from what you saw
@@ -54,11 +56,11 @@ Building the product. Claude Code or Codex makes it tempting to keep going: sign
 
 - [Step 13](../step-13-price-it-before-you-build/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Keep the prop small: the brief's constraints are part of the work.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what the prop must prove, and what it must not promise. As your **developer**, it builds the prop. As your **domain expert**, it plays a user from the field so you can rehearse a session before the real five. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what the prop must prove, and what it must not promise. As your **developer**, it builds the prop. As your **domain expert**, it plays a user from the field so you can rehearse a session before the real five. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 14, and write your "Done when" sentence at the top of `step-14-the-prototype-as-a-prop/NOTES.md`.
 
@@ -84,7 +86,7 @@ Build the core interaction from solution-concept.md as a prop in venture/prototy
 Here are my anonymized notes from five prototype sessions: [paste]. Write venture/evidence/prototype-sessions.md, one section per session: the task, what they did, where they hesitated or erred, and what they tried that the prop didn't support. Keep what they said apart from what they did. Then list the patterns, and suggest changes to solution-concept.md that follow from what they did.
 ```
 
-**5. Talk it through with your co-founder.** Predict, then compare. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**5. Talk it through with your co-founder.** Predict, then compare. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Before my sessions, ask me what I expect each person to do with the prop, and write my predictions in this step's NOTES.md. After the sessions, compare what people did with what I predicted, and tell me what the difference says about my solution concept. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -99,7 +101,7 @@ Before my sessions, ask me what I expect each person to do with the prop, and wr
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 14` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A founder plans a prototype for a worker that drafts insurance appeals. Which prototype fits the Idea stage? *Choose one.*
 

@@ -4,6 +4,8 @@ Interviews are the Idea stage's most valuable evidence, and the easiest to waste
 
 > 🚀 **For your venture:** "Would you use an AI bookkeeper?" gets a polite yes and tells you nothing. "Tell me about the last time you closed a month. What took longest?" gets a story, and the story is the evidence.
 
+> 🎓 **In a class?** This step is part of **class 7 of 31**, with step 12. Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan and prompts. In class: instructions 1 to 4 (first meeting). At home: instructions 5 and 6, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 5 hours.
 
 ## Learn first
@@ -60,11 +62,11 @@ And `venture/evidence/discovery-tracker.csv`: interview ID, role, segment, compa
 
 - [Step 10](../step-10-market-and-competitors/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** From this step on, every prompt that touches real people reminds Claude of the privacy rule.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it audits your interview guide for leading questions. As your **developer**, it builds the tracker. As your **domain expert**, it plays an interviewee from your target profile so you can rehearse. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it audits your interview guide for leading questions. As your **developer**, it builds the tracker. As your **domain expert**, it plays an interviewee from your target profile so you can rehearse. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 11, and write your "Done when" sentence at the top of `step-11-plan-customer-discovery/NOTES.md`.
 
@@ -90,7 +92,7 @@ Audit my venture/docs/discovery/interview-guide.md. For each question, say wheth
 Draft venture/docs/discovery/outreach.md: a short message for each channel in my target profile, asking for 20 minutes to learn about how they handle [the problem] today, not to sell anything, and a follow-up cadence (when to follow up, at most twice). Draft consent.md from this step's README. Then create venture/evidence/discovery-tracker.csv with the columns in this README and no rows. Remind me that real names and contact details stay outside the repo, and never write any here.
 ```
 
-**5. Talk it through with your co-founder.** Rehearse an interview before the real ones. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**5. Talk it through with your co-founder.** Rehearse an interview before the real ones. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Rehearse an interview with me. You play a busy person from my target profile who is polite but not very interested. I'll ask my questions; answer as a real person would, vague answers included. Afterwards, tell me which of my questions asked for opinions or the future instead of the past, and how to rephrase each. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -105,7 +107,7 @@ Rehearse an interview with me. You play a busy person from my target profile who
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 11` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A founder's interview guide includes: "Would you pay $50 a month for an AI that does your payroll?" What is wrong with the question? *Choose one.*
 
