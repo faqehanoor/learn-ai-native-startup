@@ -3,7 +3,13 @@
 
 export type ModelConfig =
   | { provider: "anthropic"; modelId: string; apiKey: string }
-  | { provider: "openai-compatible"; modelId: string; apiKey: string; baseUrl: string };
+  | {
+      provider: "openai-compatible";
+      modelId: string;
+      apiKey: string;
+      baseUrl: string;
+      ignoreProviders: string[];
+    };
 
 export const DEFAULT_ANTHROPIC_MODEL = "claude-sonnet-5-5";
 
@@ -27,6 +33,11 @@ export function readConfig(env: Record<string, string | undefined>): ModelConfig
     modelId,
     apiKey: requireEnv(env, "OPENAI_COMPAT_API_KEY"),
     baseUrl: requireEnv(env, "OPENAI_COMPAT_BASE_URL"),
+    // Optional: provider slugs to avoid, comma-separated (for example "decart").
+    ignoreProviders: (env.OPENAI_COMPAT_IGNORE_PROVIDERS ?? "")
+      .split(",")
+      .map((slug) => slug.trim())
+      .filter((slug) => slug.length > 0),
   };
 }
 

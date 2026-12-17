@@ -153,6 +153,8 @@ export function openaiCompatibleModel(opts: {
   model: string;
   baseUrl: string;
   maxTokens?: number;
+  // Optional provider slugs to avoid (OpenRouter's provider.ignore).
+  ignoreProviders?: string[];
 }): Model {
   const baseUrl = opts.baseUrl.trim().replace(/\/+$/, "");
   // The URL is parsed, not just pattern-matched: a half-typed value should fail here
@@ -191,6 +193,10 @@ export function openaiCompatibleModel(opts: {
         messages: toOpenAiMessages(system, messages),
         tools: toOpenAiTools(tools),
         tool_choice: "auto",
+        // Only sent when asked for: providers to avoid, e.g. one that keeps returning 429.
+        ...(opts.ignoreProviders && opts.ignoreProviders.length > 0
+          ? { provider: { ignore: opts.ignoreProviders } }
+          : {}),
       }),
     });
     if (!response.ok) {

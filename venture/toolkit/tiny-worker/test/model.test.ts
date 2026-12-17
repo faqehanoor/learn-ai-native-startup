@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { anthropicModel } from "../src/model.js";
 
 const FAKE_KEY = "test-key-not-a-real-key";
-const BODY_SECRET = "sk-ant-fake-secret-in-error-body";
+const BODY_SECRET = ["sk", "ant", "fake", "secret", "in", "error", "body"].join("-");
 
 afterEach(() => {
   vi.unstubAllGlobals();

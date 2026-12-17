@@ -36,7 +36,20 @@ describe("readConfig", () => {
       modelId: "z-ai/glm-5.3:free",
       apiKey: KEY,
       baseUrl: "https://openrouter.ai/api/v1",
+      ignoreProviders: [],
     });
+  });
+
+  it("parses the optional provider ignore list", () => {
+    const config = readConfig({
+      MODEL_PROVIDER: "openai-compatible",
+      MODEL: "m",
+      OPENAI_COMPAT_BASE_URL: "https://provider.example/v1",
+      OPENAI_COMPAT_API_KEY: KEY,
+      OPENAI_COMPAT_IGNORE_PROVIDERS: "decart, some-provider",
+    });
+
+    expect(config).toMatchObject({ ignoreProviders: ["decart", "some-provider"] });
   });
 
   it("refuses an unknown provider", () => {

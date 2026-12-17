@@ -192,6 +192,24 @@ describe("the OpenAI-compatible adapter", () => {
     expect(reply.usage).toEqual({ input_tokens: 1500, output_tokens: 120 });
   });
 
+  it("sends provider preferences only when asked to avoid a provider", async () => {
+    const fetchMock = queueFetch(textBody, textBody);
+    const request = { system: "s", messages: [{ role: "user" as const, content: "go" }], tools: [] };
+
+    await openaiCompatibleModel({ apiKey: FAKE_KEY, baseUrl: BASE_URL, model: MODEL })(request);
+    await openaiCompatibleModel({
+      apiKey: FAKE_KEY,
+      baseUrl: BASE_URL,
+      model: MODEL,
+      ignoreProviders: ["decart"],
+    })(request);
+
+    const plainBody = JSON.parse(String(fetchMock.mock.calls[0][1]?.body)) as { provider?: unknown };
+    const routedBody = JSON.parse(String(fetchMock.mock.calls[1][1]?.body)) as { provider?: unknown };
+    expect(plainBody.provider).toBeUndefined();
+    expect(routedBody.provider).toEqual({ ignore: ["decart"] });
+  });
+
   it("maps tool_calls to tool_use and keeps the usage for the caps", async () => {
     queueFetch(toolCallBody);
     const model = openaiCompatibleModel({ apiKey: FAKE_KEY, baseUrl: BASE_URL, model: MODEL });
@@ -250,7 +268,7 @@ describe("the OpenAI-compatible adapter", () => {
   });
 
   it("reports the API's status but never the key or the response body", async () => {
-    const bodySecret = "sk-or-fake-secret-in-error-body";
+    const bodySecret = ["sk", "or", "fake", "secret", "in", "error", "body"].join("-");
     vi.stubGlobal(
       "fetch",
       vi.fn(

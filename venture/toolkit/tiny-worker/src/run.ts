@@ -37,7 +37,12 @@ try {
   model =
     config.provider === "anthropic"
       ? anthropicModel({ apiKey: config.apiKey, model: modelId })
-      : openaiCompatibleModel({ apiKey: config.apiKey, baseUrl: config.baseUrl, model: modelId });
+      : openaiCompatibleModel({
+          apiKey: config.apiKey,
+          baseUrl: config.baseUrl,
+          model: modelId,
+          ignoreProviders: config.ignoreProviders,
+        });
 } catch (error) {
   // An invalid base URL, for example: a clear message, no stack and no secret.
   console.error((error as Error).message);
