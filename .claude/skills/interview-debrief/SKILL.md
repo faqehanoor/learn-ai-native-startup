@@ -1,6 +1,6 @@
 ---
 name: interview-debrief
-description: Turns anonymized customer-interview notes (pasted text or a file) into a debrief with three lists - confirmed, challenged and surprised - each point with a short quote and the question that drew it out, plus what to ask next time. Use when the user shares interview notes, call transcripts or discovery notes and asks for a debrief, findings or a summary. Do not use for surveys with no interview text, for market or pricing research documents, or when the user asks for a verbatim transcript.
+description: Turns anonymized customer-interview notes (pasted text or a file) into a debrief with three lists - confirmed, challenged and surprised - each point with a short quote and the question that drew it out, plus what to ask next time. Use when the user shares interview notes, call transcripts or discovery notes and asks for a debrief, findings or a summary, and also when the user pastes notes from a customer conversation without saying what they want. Do not use for surveys with no interview text, for market or pricing research documents, or when the user asks for a verbatim transcript.
 ---
 
 # Interview debrief
@@ -12,9 +12,10 @@ carrying a real identity forward.
 - Before anything else, remove names of people and companies, emails, phone numbers,
   addresses and handles. Replace them with roles: "the bakery owner", "[customer]",
   "[company]".
+- Never guess a real identity from context, and never carry one forward.
 - End the debrief with one line listing what was replaced (or "nothing to remove").
-- Never guess a real identity from context. If the notes are not anonymized, say so
-  and ask for anonymized notes instead of processing them.
+- If the notes still clearly identify someone after that (a unique detail such as
+  "the only bakery in <town>"), stop and ask whether to continue.
 
 ## Read the notes
 - Separate what the person said (their words) from what I infer (my reading).
@@ -29,10 +30,10 @@ carrying a real identity forward.
 - <point> - "<quote>" - asked: <the question that drew it out>
 
 ### Challenged
-- <point that contradicts the founder's assumption, or that the person doubted>
+- <point that contradicts the founder's assumption, or that the person doubted> - "<quote>" - asked: <the question that drew it out>
 
 ### Surprised
-- <something new, specific or contrary to the common assumption>
+- <something new, specific or contrary to the common assumption> - "<quote>" - asked: <the question that drew it out>
 
 ### Ask next time
 - <2 to 4 questions, each aimed at a gap in these notes>

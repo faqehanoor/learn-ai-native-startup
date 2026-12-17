@@ -22,8 +22,13 @@ US sources as examples. The business's own accountant and local law decide.
 - A receipt, and the business purpose in one sentence.
 
 ## Rules
-Each rule: the rule, then its source. "draft: verify" means the founder has not yet
-opened the source.
+Each rule: the rule, then its source and its mark. The marks mean:
+- **AI expert, verified against [source]**: the founder opened the source and it
+  supports the rule.
+- **partly verified**: the source supports part of the rule; the rest is a draft.
+- **draft: verify**: the source has not been checked yet.
+
+No rule is approved for a customer until a qualified accountant signs the skill.
 
 1. **Entity test.** Record a business transaction from the reporting entity's perspective, whether the owner or the business paid. When the owner pays a business cost personally, record it separately from the owner's personal spending; the contribution or reimbursement treatment still needs a source.
    Source: IFRS Conceptual Framework paragraphs 3.8 and 3.10 - checked 15 Dec 2026, supports the entity perspective. *The founder confirmed this mark, 15 Dec 2026. The contribution/reimbursement treatment: draft - verify with the accountant.*
@@ -40,7 +45,7 @@ opened the source.
 7. **Fines are generally nondeductible.** Fines and penalties imposed by a government for violating a law are generally nondeductible, even when the violation happens during business operations. Record the payment separately as a business-related nondeductible expense where appropriate, not as a deductible operating expense. Check the statutory exceptions for qualifying restitution, remediation and compliance payments.
    Source: US IRC §162(f); IRS explanations - checked 15 Dec 2026. *Rewritten after checking, 15 Dec 2026; the founder confirmed this mark. An accountant reviewed it (reported by the founder, 15 Dec 2026).*
 
-## Five worked examples
+## Worked examples (every rule has one)
 | Case | Verdict | Rule(s) | Why |
 | --- | --- | --- | --- |
 | A bakery buys flour | business | 1, 2 | Ordinary and necessary for the trade, paid by the business |
@@ -48,6 +53,7 @@ opened the source.
 | A laptop for invoicing | business, capitalized | 1, 5 | Lasts beyond the year, so it is an asset |
 | A conference flight plus three family days | split | 4 | Travel days are business; the family days are personal |
 | A speeding fine paid from the business account | business-related, nondeductible | 7 | A fine is nondeductible even when business-caused |
+| A supplier payment with no invoice or stated purpose | ask first | 6 | No evidence or purpose, so do not book it as a business expense |
 
 ## Output
 ```markdown
