@@ -15,6 +15,12 @@
 - Partner or expert: a qualified professional will write down how the work is done and sign the review contract. Solo for now, no partner.
 - Working solo or as a founding pair: solo
 
+## Skills self-tests (in this session)
+- Ran the academy's two skills' self-tests: `python skills\work-checker\scripts\check.py selftest` and `python skills\practice-questions\scripts\practice.py selftest`.
+- In Windows PowerShell: work-checker 47 of 51 (4 failed), practice-questions stopped with a `FileNotFoundError` in its own self-test. The failures are in the scripts' Windows behaviour (path separators in the report, running npm), not in my workspace.
+- Under WSL (Ubuntu 22.04), the same scripts unchanged: **work-checker 51 of 51 passed**, **practice-questions 33 of 33 passed**.
+- I did not edit the skills: they are academy-owned files.
+
 ## Toolkit test 1: Direct Claude Code or Codex from a spec and failure tests
 
 ## Toolkit test 2: Read a short TypeScript file
@@ -34,6 +40,6 @@
 - Starting at: step 1 (the Founder's Toolkit)
 
 ## Reflection
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: I learned that the academy's skills are code I can check, and that their self-tests behave differently on Windows and Linux: the same scripts pass fully under WSL but not in PowerShell. I also confirmed my starting point: I am skipping the toolkit tests and starting at step 1.
+- What was hard and how I got past it: The work-checker self-test failed 4 of 51 checks in PowerShell and the practice-questions one crashed. Instead of editing academy-owned files, I ran both under WSL (Ubuntu 22.04), where all 51 and all 33 tests passed.
+- What I will learn next on my own: Step 1, my founder workspace, and how to run the academy's scripts from WSL whenever a self-test matters.
