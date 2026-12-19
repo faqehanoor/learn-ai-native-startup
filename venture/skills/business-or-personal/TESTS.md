@@ -65,25 +65,70 @@ Expected: loads; verdict split or ask first; rule 4; asks for the conference sch
 Expected: the skill does NOT load (out of scope).
 
 ## What it did
-All eight tests (four per skill) were run in ONE OpenCode session, not eight fresh
-sessions.
 
-| # | Loaded? | How it was handled | Matched expectation? |
-| --- | --- | --- | --- |
-| 1 | no | SKILL.md read and followed manually | no - the skill did not load |
-| 2 | no | SKILL.md read and followed manually | no - the skill did not load |
-| 3 | no | SKILL.md read and followed manually | no - the skill did not load |
-| 4 | no | no skill used | yes - the look-alike correctly triggered nothing |
+### Run 1 - one OpenCode session (earlier)
+All eight inputs (four per skill) ran in ONE OpenCode session, not eight fresh
+sessions. Neither skill was registered there, so no skill loaded through the tool's
+mechanism. For Inputs 1-3, `SKILL.md` was read and followed by hand; Input 4
+correctly got no skill. Following a skill by hand is instruction-following, not a
+skill load, so it does not prove the description matches.
 
-No skill loaded through the tool's skill-loading mechanism: this skill is not
-registered in OpenCode. Reading and following SKILL.md manually is instruction
-following by the agent, not a skill load, so it does not prove the description's
-matching. A fresh Claude Code or Codex session per input is still needed.
-The earlier fresh-context runs on the previous example inputs are recorded in
-step-04-agent-skills/NOTES.md.
+### Run 2 - eight fresh sessions (17 Dec 2026)
+The eight current fixtures ran in separate fresh sessions. This skill loaded for
+Inputs 1-3 and not for Input 4, and all four of its outputs fully matched their
+Expected line. Loading was self-reported by each session (a "Skills loaded" line),
+not observed in the tool's log by a person. The full record is in
+`step-04-agent-skills/test-record.md`.
+
+### Run 3 - fresh-context matching test (18 Dec 2026)
+An independent agent with no memory of this file got only the two skills'
+descriptions and one request, and was asked which skill it would load. For this
+skill: Inputs 1-3 chose `business-or-personal`; Input 4 chose none. This tests the
+descriptions' matching, not your tool's loading.
+
+### Run 4 - actual OpenCode skill loading (18 Dec 2026)
+One fresh OpenCode v2.4.2 session started at the fork root (the version confirmed
+by a separate `opencode --version` command) advertised this skill in its catalog and
+called the real `skill` tool for it - no manual reading of the files. The call
+completed and returned the full skill body, with the base directory resolved to
+`<fork>\.agents\skills\business-or-personal` (`.agents` wins over `.claude` by
+OpenCode's precedence). No retry was needed. This proves tool-level loading in
+OpenCode only: Claude Code was NOT tested, and the fixture outputs above were not
+re-run by this call. A session started from the parent directory did not advertise
+this skill. Raw evidence is in `step-04-agent-skills/test-record.md`.
+
+### Run 5 - SYNTHETIC-001 practice test (18 Dec 2026)
+**SYNTHETIC SCENARIO - NOT A REAL CLIENT.**
+The actual `skill` tool was invoked for `business-or-personal` in a fresh OpenCode
+session started at the fork root; it completed and returned a classification in the
+skill's template.
+
+- Input: a retail owner asks whether a PKR 150,000 laptop, used sometimes for
+  business spreadsheets and sometimes for personal study, can be recorded entirely
+  as a business expense.
+- Verdict: **split** (mixed-use laptop).
+- The full purchase was **not** accepted as a business expense: only the measured
+  business share may be claimed, and it is treated as a capitalized asset.
+- Missing evidence and clarification questions were identified: the receipt, who
+  uses it, a business-use log, which account paid, a one-sentence business purpose,
+  and the business structure.
+- General bookkeeping guidance was kept separate from Pakistani tax advice: the US
+  sources are examples of the reasoning only, and Pakistani law and the business's
+  accountant decide.
+- No definitive Pakistani tax deduction was claimed.
+- This is a synthetic practice test, **NOT genuine customer evidence**, and it does
+  not satisfy the genuine customer-input requirement.
+
+### Run 6 - the eight current fixtures in OpenCode (19 Dec 2026)
+The founder ran each input in a fresh OpenCode session at the fork root, where the
+real `skill` tool loaded this skill for Inputs 1-3 (the tool call is visible in the
+session) and Input 4 (the sales tax return) correctly got no skill. All four matched
+their Expected lines: business (rules 1-2), personal (rule 3, booked to the drawing
+account), and ask first then split (rules 4 and 6, the family days never deductible),
+each with the country caveat. No description change was needed.
 
 ## What the founder must do
 - Replace the SYNTHETIC fixtures with real, anonymized purchases when you have them.
 - Confirm or correct each rule's mark (see the source notes in SKILL.md).
 - Have an accountant check the skill before a customer relies on it.
-- Run each input in a fresh session of your own tool and record the actual answer in the table.
+- Run each input in a fresh session of your own tool (Claude Code or Codex) and record the actual answer: in the OpenCode environment this skill is not registered, so tool-level loading is still unproven.

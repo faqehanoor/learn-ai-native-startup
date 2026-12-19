@@ -12,6 +12,11 @@
 - Ran all eight inputs in one OpenCode session (not eight fresh sessions). No skill loaded through the tool's mechanism - neither skill is registered in OpenCode. For Inputs 1-3 of each skill I read SKILL.md and followed it manually; both look-alike inputs correctly received no skill. Every row records Loaded? no: manual instruction-following is not a skill load.
 - Fixed the `interview-debrief` output template (the quote and the question were missing from two of the three lists) and its privacy rules, which contradicted each other (strip identifiers vs refuse non-anonymized notes). It now always strips, never guesses an identity, and stops only when the notes still clearly identify someone.
 - Added a sixth worked example to `business-or-personal` so that every rule, including rule 6 (substantiate or ask), has one, and a legend for the rule marks.
+- 18 Dec 2026 (with my AI): the eight current fixtures were re-run as a fresh-context matching test (an independent agent given only the two descriptions and one request): all eight matched as intended. Both `TESTS.md` files were rewritten with the honest run history - the one-session run, the 17 Dec fresh-session run whose loading was self-reported, and this matching run - and synced to the installed copies.
+- 18 Dec 2026: tool-level loading was verified in one fresh OpenCode v2.4.2 session started at the fork root (the version confirmed by a separate `opencode --version` command). Both skills were advertised in its catalog and the actual `skill` tool loaded each one, resolving the base directories to `.agents/skills/interview-debrief` and `.agents/skills/business-or-personal`. No manual file reading was used to simulate loading, and no retry was needed. Claude Code was NOT tested. The outer session, started from the parent directory, advertised neither venture skill. Raw evidence: `step-04-agent-skills/test-record.md`.
+- 18 Dec 2026: ran the `interview-debrief` skill through the actual skill tool in a fresh OpenCode session on a SYNTHETIC-001 input (fictional retail-owner notes). The debrief kept both supplied quotes, separated evidence from assumptions, flagged the missing questions, measurements and verification, and made no demand claim. Minor feedback: its opening overstates replacement intent, and "fully manual" should be "manual and split across tools". This is a synthetic practice test, NOT genuine customer evidence.
+- 19 Dec 2026: the eight current fixtures were run in fresh OpenCode sessions with the real `skill` tool: both skills loaded for Inputs 1-3 and neither loaded for the look-alikes (survey CSV, sales tax return). Every Expected line matched except debrief Input 1, whose follow-ups did not ask what the dashboard must show first. No description change was needed. Recorded as Run 6 in both `TESTS.md` files, and the installed copies were synced.
+- 18 Dec 2026: ran the `business-or-personal` skill through the actual skill tool in a fresh OpenCode session on a SYNTHETIC-001 scenario (a mixed-use PKR 150,000 laptop). Verdict: split. It did not accept the full purchase as a business expense, listed the missing evidence and questions, separated bookkeeping from Pakistani tax advice and claimed no definitive deduction. Synthetic practice only: it does not satisfy the genuine customer-input requirement.
 
 ## My permissions in this session
 - Created files under `venture/skills/` and copied them into `.claude/skills/` and `.agents/skills/`.
@@ -19,11 +24,11 @@
 - Did not commit, tag or push; that is mine to do in GitHub Desktop.
 
 ## What could not be done honestly (and stays open)
-- **Fresh-session trigger tests:** still pending. The eight inputs ran in one OpenCode session where neither skill is registered, so none loaded; the positives were handled by reading SKILL.md manually. That cannot show whether the descriptions trigger the skills. One fresh Claude Code or Codex session per input is still needed.
+- **Fresh-session trigger tests:** still pending. The eight inputs ran in one OpenCode session where neither skill is registered, so none loaded; the positives were handled by reading SKILL.md manually. That cannot show whether the descriptions trigger the skills. One fresh Claude Code or Codex session per input is still needed. Matching was later tested in fresh contexts (18 Dec 2026); tool-level loading was not. **Update (18 Dec 2026):** one fresh OpenCode session at the fork root advertised both skills and the actual skill tool loaded both (base directories under `.agents/skills/`); loading in Claude Code or Codex remains untested.
 - **The expert hour:** no human expert worked with me directly. The marks are source-checked and the founder confirmed them, and the founder reports an accountant reviewed the rules (15 Dec 2026). No corrections were reported to me, so any the accountant made are not yet applied.
 - **The accountant's sign-off:** the skill says no rule is approved for a customer until a qualified accountant signs it. That has not happened.
 - **Real inputs:** the six test inputs are SYNTHETIC fixtures (fictional), not real interview notes or receipts. Real, anonymized inputs have not been collected yet.
-- **Independent practice attempt:** I saw the answer key before answering, so the 11/11 is not an independent score, and nothing can undo that now. The honest remedy is a fresh closed-book sitting later.
+- **Independent practice attempt:** I saw the answer key before answering, so the 11/11 is not an independent score, and nothing can undo that now. The honest remedy is a fresh closed-book sitting later. **Update (19 Dec 2026):** done - the eleven questions were retaken closed-book with no AI help and no answers shown, scoring 11/11.
 
 ## Gilsdorf rounds
 - **Round 1: 8/10.** Strong: both descriptions name when to use and when not to use each skill, the founder skill strips identities first, and the expert skill separates rules, examples and sources. Gaps: the expert skill's rules are unverified drafts, the test inputs are examples, and no trigger test has run.
@@ -35,6 +40,7 @@ After round 3, the founder replaced Inputs 1-3 with six SYNTHETIC fixtures, so r
 ## Practice questions
 Practice: 11 of 11 (Domain 4)
 - Score: 11/11 against the answer key - reviewed with AI, so this is NOT an independent attempt (I saw the key before answering on my own)
+- **19 Dec 2026: retaken closed-book** - no AI help, no answers shown, all eleven answered from the README: **11/11**. This one IS an independent attempt and supersedes the caveat above.
 - Incorrect questions: none against the key
 - Missed domains: the whole set is Domain 4 (Skills, MCP and AI Workers) - worth re-reading
 

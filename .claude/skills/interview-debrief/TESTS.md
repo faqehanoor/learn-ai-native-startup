@@ -66,24 +66,80 @@ Expected: the skill loads; Challenged has the two contradictory delivery-cost no
 Expected: the skill does NOT load (it is not an interview).
 
 ## What it did
-All eight tests (four per skill) were run in ONE OpenCode session, not eight fresh
-sessions.
 
-| # | Loaded? | How it was handled | Matched expectation? |
-| --- | --- | --- | --- |
-| 1 | no | SKILL.md read and followed manually | no - the skill did not load |
-| 2 | no | SKILL.md read and followed manually | no - the skill did not load |
-| 3 | no | SKILL.md read and followed manually | no - the skill did not load |
-| 4 | no | no skill used | yes - the look-alike correctly triggered nothing |
+### Run 1 - one OpenCode session (earlier)
+All eight inputs (four per skill) ran in ONE OpenCode session, not eight fresh
+sessions. Neither skill was registered there, so no skill loaded through the tool's
+mechanism. For Inputs 1-3, `SKILL.md` was read and followed by hand; Input 4
+correctly got no skill. Following a skill by hand is instruction-following, not a
+skill load, so it does not prove the description matches.
 
-No skill loaded through the tool's skill-loading mechanism: this skill is not
-registered in OpenCode. Reading and following SKILL.md manually is instruction
-following by the agent, not a skill load, so it does not prove the description's
-matching. A fresh Claude Code or Codex session per input is still needed.
-The earlier fresh-context runs on the previous example inputs are recorded in
-step-04-agent-skills/NOTES.md.
+### The one miss recorded, and the description change
+In an earlier fresh-context run on the previous EXAMPLE inputs, this skill was
+missed for notes pasted with no explicit request. The description was widened to add
+"and also when the user pastes notes from a customer conversation without saying
+what they want", and all four inputs then matched. The full history is in
+`step-04-agent-skills/NOTES.md`.
+
+### Run 2 - eight fresh sessions (17 Dec 2026)
+The eight current fixtures ran in separate fresh sessions. This skill loaded for
+Inputs 1-3 and not for Input 4; 3 of its 4 outputs fully matched their Expected
+line, and Input 1 partly: the owner's wish for a dashboard and automatic
+confirmations landed under Challenged/Opportunities instead of Confirmed, the
+follow-ups did not ask which messaging app is used or what the dashboard must show
+first, and sections beyond the template were added. Loading was self-reported by
+each session (a "Skills loaded" line), not observed in the tool's log by a person.
+The full record is in `step-04-agent-skills/test-record.md`.
+
+### Run 3 - fresh-context matching test (18 Dec 2026)
+An independent agent with no memory of this file got only the two skills'
+descriptions and one request, and was asked which skill it would load. For this
+skill: Inputs 1-3 chose `interview-debrief`; Input 4 chose none. This tests the
+descriptions' matching, not your tool's loading.
+
+### Run 4 - actual OpenCode skill loading (18 Dec 2026)
+One fresh OpenCode v2.4.2 session started at the fork root (the version confirmed
+by a separate `opencode --version` command) advertised this skill in its catalog and
+called the real `skill` tool for it - no manual reading of the files. The call
+completed and returned the full skill body, with the base directory resolved to
+`<fork>\.agents\skills\interview-debrief` (`.agents` wins over `.claude` by
+OpenCode's precedence). No retry was needed. This proves tool-level loading in
+OpenCode only: Claude Code was NOT tested, and the fixture outputs above were not
+re-run by this call. A session started from the parent directory did not advertise
+this skill. Raw evidence is in `step-04-agent-skills/test-record.md`.
+
+### Run 5 - SYNTHETIC-001 practice test (18 Dec 2026)
+Test ID: SYNTHETIC-001 (a synthetic business interview: retail owner, 2-10
+employees). The actual `skill` tool was invoked for `interview-debrief` in a fresh
+OpenCode session started at the fork root; it completed and returned a debrief in
+the skill's template.
+
+- The synthetic input was clearly identified, and the output keeps the SYNTHETIC
+  classification.
+- Evidence and assumptions were separated: the two quotes were treated as the only
+  participant-backed evidence, the notes' "Opportunities" list as ideas, and
+  unsupported items (duplicate entries, a several-day close, outstanding payments,
+  wanting software at all) as assumptions.
+- Both supplied quotes were preserved: "I spend too much time checking inventory
+  manually." and "At month-end, finding all the invoices becomes difficult."
+- Missing questions, measurements and independent verification were identified
+  (no questions were recorded, no numbers, no verification - so each quote says
+  "question: unclear").
+- No unsupported demand claim was made: the debrief says the notes are not proof of
+  demand.
+- Minor feedback: the opening overstates replacement intent (the notes never say
+  the owner wants to replace anything), and "fully manual" should be "manual and
+  split across tools".
+- This is a synthetic practice test, **NOT genuine customer evidence**.
+
+### Run 6 - the eight current fixtures in OpenCode (19 Dec 2026)
+The founder ran each input in a fresh OpenCode session at the fork root, where the
+real `skill` tool loaded this skill for Inputs 1-3 (the tool call is visible in the
+session). Input 4 (the survey CSV) correctly got no skill. Inputs 2 and 3 matched
+their Expected lines fully. Input 1 matched except one gap: the follow-ups did not
+ask what the dashboard must show first. No description change was needed.
 
 ## What the founder must do
 - Replace the SYNTHETIC fixtures with real, anonymized notes when you have them.
-- Run each input in a fresh session of your own tool and record the actual answer in the table.
+- Run each input in a fresh session of your own tool (Claude Code or Codex) and record the actual answer: in the OpenCode environment this skill is not registered, so tool-level loading is still unproven.
 - If any input misses or misuses the skill, rewrite the description and re-run all four.

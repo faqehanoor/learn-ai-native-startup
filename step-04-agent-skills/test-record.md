@@ -106,7 +106,7 @@ First run: 8/8 response-behavior tests passed. Completion run: all eight `TESTS.
 
 **How it ran:** each input went to a separate fresh session (a child session of this OpenCode session, with no memory of the tests or of this file), given only the fixture text, with no skill named. Each session opened its reply with a "Skills loaded" line, so loading is **self-reported**, corroborated by whether the output follows the skill's own format. An AI (not a human) judged each output against the "Expected" line in its `TESTS.md`.
 
-**Checked before the run:** the `.claude/skills/` and `.agents/skills/` copies are identical to `venture/skills/`, and the branch is `main`, so the run tested the current skill versions. In this environment both skills are registered and loadable through the skill tool, unlike the earlier run noted in `TESTS.md`.
+**Checked before the run:** the `.claude/skills/` and `.agents/skills/` copies are identical to `venture/skills/`, and the branch is `main`, so the run tested the current skill versions. The matching behavior was tested in fresh contexts. Actual tool-level skill loading was self-reported in the 17 Dec run and has not been independently verified in this environment.
 
 | # | Skill | Fixture | Loaded? | Matched expectation? | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -139,4 +139,52 @@ First run: 8/8 response-behavior tests passed. Completion run: all eight `TESTS.
 | `interview-debrief` | 4 | 3 loaded, 1 correctly not | 3 | 1 |
 | `business-or-personal` | 4 | 3 loaded, 1 correctly not | 4 | 0 |
 | **Total** | **8** | **8 behaved as intended** | **7** | **1** |
+
+---
+
+## Tool-level loading verification - 18 Dec 2026
+
+**What this adds:** the runs above tested matching and recorded loading as self-reported. This one tested the actual OpenCode skill tool, once, with no retry.
+
+- **Environment:** OpenCode v2.4.2 (confirmed by a separate `opencode --version` command, not by the session), working directory the fork root, `C:\Users\pc\Desktop\Ai Native Startup\learn-ai-native-startup-fork`. One fresh session (`opencode run --format json --archived`, session `ses_d77f0f11affePaSdd6YFnS4Gy3`), exit code 0.
+- **Catalog advertised in that session:** `business-or-personal`, `interview-debrief`, `opencode`, `practice-questions`, `report`, `work-checker`.
+- **`interview-debrief`:** the `skill` tool was called with `{"id":"interview-debrief"}`; status `completed`; `truncated: false`; the full skill content was returned; resolved base directory `...\learn-ai-native-startup-fork\.agents\skills\interview-debrief`.
+- **`business-or-personal`:** the `skill` tool was called with `{"id":"business-or-personal"}`; status `completed`; `truncated: false`; the full skill content was returned; resolved base directory `...\learn-ai-native-startup-fork\.agents\skills\business-or-personal`.
+- **Not simulated:** no `read`, `glob` or `cat` of the skill files was used; the calls appear as `"tool":"skill"` events in the JSON stream.
+- **No retry was needed.**
+- **Claude Code was NOT tested.**
+- **Parent-directory distinction:** the outer session, started from the parent directory, advertised only `opencode` and `report`; the fork-root session advertised both venture skills. The earlier history above is unchanged.
+- **No file changes:** `git status` was identical before and after the run.
+
+---
+
+## SYNTHETIC-001 practice test - 18 Dec 2026
+
+**What this is:** a synthetic practice test, **NOT genuine customer evidence**. Interview ID SYNTHETIC-001 (retail owner, 2-10 employees); no real participant was interviewed, and both quotes are fictional and supplied in the input.
+
+**How it ran:** the actual `skill` tool was invoked for `interview-debrief` in a fresh OpenCode session started at the fork root (the same environment as the loading verification above); it completed and returned a debrief in the skill's template.
+
+**Review of the output:**
+- The synthetic input was clearly identified, and the debrief keeps the SYNTHETIC classification with the limits repeated.
+- Evidence and assumptions were separated: the two quotes were treated as the only participant-backed evidence; the notes' "Opportunities" list was labeled as ideas, not statements; unsupported items (duplicate entries, a several-day close, outstanding payments, wanting software at all) were listed as assumptions.
+- Both supplied quotes were preserved: "I spend too much time checking inventory manually." and "At month-end, finding all the invoices becomes difficult."
+- Missing questions, measurements and independent verification were identified: no questions were recorded, no numbers (hours, days, invoices), no independent verification - so each quote says "question: unclear".
+- No unsupported demand claim was made: the debrief says the notes are not market evidence or proof of demand.
+- Minor feedback: the opening context overstates replacement intent (the notes never say the owner wants to replace anything), and "fully manual" should be "manual and split across tools".
+
+---
+
+## SYNTHETIC-001 - business-or-personal practice test - 18 Dec 2026
+
+**SYNTHETIC SCENARIO - NOT A REAL CLIENT.** A retail owner asks whether a PKR 150,000 laptop, used sometimes for business spreadsheets and sometimes for personal study, can be recorded entirely as a business expense.
+
+**How it ran:** the actual `skill` tool was invoked for `business-or-personal` in a fresh OpenCode session started at the fork root; it completed and returned the classification in the skill's template.
+
+**Review of the output:**
+- Verdict: **split** (mixed-use laptop).
+- The full purchase was **not** accepted as a business expense; only the measured business share may be claimed, as a capitalized asset.
+- Missing evidence and clarification questions were identified (receipt, users, business-use log, payment source, purpose, business structure).
+- General bookkeeping guidance was separated from Pakistani tax advice, with the US sources described as examples only and Pakistani law and the accountant named as the deciders.
+- No definitive Pakistani tax deduction was claimed.
+- This is a synthetic practice test, **NOT genuine customer evidence**, and it does not satisfy the genuine customer-input requirement.
 
