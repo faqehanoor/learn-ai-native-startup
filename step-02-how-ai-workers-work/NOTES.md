@@ -49,6 +49,16 @@
 - **Caps:** the five-cent cost cap cannot trigger for a zero-priced model; the five-turn cap remains active and bounds every run.
 - **Status:** real API execution is deferred. Step 02 is **not complete** until a genuine run produces its trace and recorded fixture.
 
+## Real run completed (19 Dec 2026)
+
+- The founder switched `.env` to OpenRouter (`openai-compatible`, `https://openrouter.ai/api/v1`) and pasted the key themselves into the git-ignored file.
+- First attempt, `z-ai/glm-5.3:free`: HTTP **429** again (the fifth failed attempt in total; no retry after an error).
+- Switched `MODEL` to `nvidia/nemotron-3.5-lightning:free`, a free tool-capable model from OpenRouter's catalogue, and added its price to `src/prices.ts`: $0 input / $0 output per MTok, checked against `https://openrouter.ai/api/v1/models` on 19 Dec 2026 (`PRICES_READ_ON` was not changed because the other models' prices were not re-read).
+- **The run succeeded:** the worker called `lookupCategories` once, then answered "Category: 5100 – Cost of goods sold – ingredients". Stopped: `end_turn` after 2 calls, cost $0.000000.
+- `trace.json` and `fixtures/bakery-run.json` now exist from this real run (2 calls, 407/59 and 577/160 tokens, no key in either file).
+- `npx vitest run`: **8 files, 59 tests, all passing** (the answer test now replays the real fixture). `npx tsc --noEmit`: clean.
+- This supersedes the earlier "NOT complete" status: the step's "Done when" for the real run is met. What remains is mine: commit, tag `step-02-done` and push in GitHub Desktop.
+
 ## The six words in my own words
 - Model: The model is the part that reads text and writes text: I send it the conversation and the tool list, and it replies with either an answer or a request to use a tool. It is billed in tokens, so every call has a cost. For Ledger Desk it is what reads a bank line like "METRO FLOUR SUPPLY 4,250.00 DR" and decides to look up the chart of accounts before suggesting a category.
 - Token: A token is the unit the model reads and writes in - a small piece of a word - and it is what I pay for. Input tokens are everything I send (the system prompt, the conversation so far, tool results), and output tokens are what the model writes. That is why a loop that resends the whole conversation each turn grows in price.
