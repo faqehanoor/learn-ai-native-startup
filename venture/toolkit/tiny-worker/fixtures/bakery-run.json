@@ -1,0 +1,35 @@
+{
+  "repeatLast": false,
+  "replies": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "call-55d1c4af-c6a7-40e6-9530-cb70703c866a",
+          "name": "lookupCategories",
+          "input": {
+            "business": "Sunrise Bakery"
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 407,
+        "output_tokens": 59
+      }
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "text": "**Category: 5100 – Cost of goods sold – ingredients**\n\nThe transaction is a purchase of flour from Metro Flour Supply, which is a core ingredient used in the bakery's products. In Sunrise Bakery's chart of accounts, ingredient purchases are recorded under “Cost of goods sold – ingredients” (code 5100) to properly match the cost of goods sold with the bakery’s revenue."
+        }
+      ],
+      "usage": {
+        "input_tokens": 577,
+        "output_tokens": 160
+      }
+    }
+  ]
+}

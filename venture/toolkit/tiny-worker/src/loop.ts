@@ -4,20 +4,10 @@
 
 import type { Message, ToolSchema } from "./types.js";
 import type { Model } from "./model.js";
+import { costMicroUsd as costOfCall, requirePrices } from "./prices.js";
 
 export const TURN_CAP = 5;
 export const DOLLAR_CAP_USD = 0.05;
-
-// Price per million tokens, from platform.claude.com/docs/en/about-claude/pricing
-// (checked 14 Dec 2026). We count money in integer micro-dollars (1e-6 USD) so the
-// cap can't drift with floating point: tokens x dollars-per-MTok is already micro-dollars.
-export const PRICES_USD_PER_MTOK: Record<string, { input: number; output: number }> = {
-  "claude-sonnet-5-5": { input: 2, output: 10 },
-  // OpenRouter's free variant: its official models catalog lists prompt and completion
-  // at $0 per token (https://openrouter.ai/api/v1/models, checked 14 Dec 2026).
-  // Free means $0 per token, not unlimited: the free tier has request limits.
-  "z-ai/glm-5.3:free": { input: 0, output: 0 },
-};
 
 export type TraceCall = {
   call: number;
@@ -48,10 +38,10 @@ export async function runWorker(opts: {
   turnCap?: number;
   dollarCapUsd?: number;
 }): Promise<LoopResult> {
-  const prices = PRICES_USD_PER_MTOK[opts.modelId];
-  if (!prices) throw new Error(`No price for model ${opts.modelId}; add it to PRICES_USD_PER_MTOK.`);
   const turnCap = opts.turnCap ?? TURN_CAP;
   const dollarCapMicroUsd = Math.round((opts.dollarCapUsd ?? DOLLAR_CAP_USD) * 1_000_000);
+  // Fail before the first call if the model has no price: the cap needs one.
+  requirePrices(opts.modelId);
 
   const messages = [...opts.messages];
   const trace: TraceCall[] = [];
@@ -60,7 +50,7 @@ export async function runWorker(opts: {
   for (let call = 1; call <= turnCap; call++) {
     const started = Date.now();
     const reply = await opts.model({ system: opts.system, messages, tools: opts.tools });
-    const cost = reply.usage.input_tokens * prices.input + reply.usage.output_tokens * prices.output;
+    const cost = costOfCall(opts.modelId, reply.usage);
     costMicroUsd += cost;
     const toolUse = reply.content.find((block) => block.type === "tool_use");
     trace.push({
