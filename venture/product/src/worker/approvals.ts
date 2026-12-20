@@ -27,18 +27,32 @@ export function verifyApprovalLink(secret: string, token: string, now: Date): Ap
 }
 
 export interface ApprovalStore {
-  save(approval: Approval): Promise<void>;
-  get(intentId: string): Promise<Approval | undefined>;
+  save(companyId: string, approval: Approval): Promise<void>;
+  get(companyId: string, intentId: string): Promise<Approval | undefined>;
+  /** Claims an intent exactly once, atomically; false if it was claimed before. */
+  claim(companyId: string, intentId: string): Promise<boolean>;
 }
 
 export function memoryApprovalStore(): ApprovalStore {
   const rows = new Map<string, Approval>();
+  const claimed = new Set<string>();
+  const keyOf = (companyId: string, intentId: string) => `${companyId}:${intentId}`;
   return {
-    async save(approval) {
-      rows.set(approval.intentId, approval);
+    async save(companyId, approval) {
+      // The same rule as the database trigger: a decision is never overwritten.
+      const key = keyOf(companyId, approval.intentId);
+      if (rows.has(key)) throw new Refused("already-decided", "This approval was already decided.");
+      rows.set(key, approval);
     },
-    async get(intentId) {
-      return rows.get(intentId);
+    async get(companyId, intentId) {
+      return rows.get(keyOf(companyId, intentId));
+    },
+    async claim(companyId, intentId) {
+      // No await between the check and the write: one winner, even for concurrent clicks.
+      const key = keyOf(companyId, intentId);
+      if (claimed.has(key) || rows.has(key)) return false;
+      claimed.add(key);
+      return true;
     },
   };
 }
@@ -55,7 +69,12 @@ export class ApprovalService {
       memberships: MembershipStore;
       now: () => Date;
     },
-  ) {}
+  ) {
+    // Fail closed: an empty or missing secret would make links anyone can forge.
+    if (!deps.secret || deps.secret.trim().length === 0) {
+      throw new Error("Approval links need an explicit secret (APPROVAL_LINK_SECRET); refusing to sign without one.");
+    }
+  }
 
   create(companyId: string, intentId: string, reviewerUserId: string, ttlMs = 7 * 24 * 3600 * 1000): string {
     return signApprovalLink(this.deps.secret, {
@@ -75,6 +94,11 @@ export class ApprovalService {
     if (role !== "owner" && role !== "reviewer") {
       throw new Refused("forbidden", "The reviewer role is needed, and it is re-checked now.");
     }
+    // One-time claim: a used link is refused, and two clicks cannot both succeed.
+    // The company is the one verified in the signed token, never the request's.
+    if (!(await this.deps.store.claim(payload.companyId, payload.intentId))) {
+      throw new Refused("already-used", "This approval link was already used.");
+    }
     const approval: Approval = {
       companyId: payload.companyId,
       intentId: payload.intentId,
@@ -82,7 +106,7 @@ export class ApprovalService {
       decision,
       at: this.deps.now().toISOString(),
     };
-    await this.deps.store.save(approval);
+    await this.deps.store.save(payload.companyId, approval);
     return approval;
   }
 }

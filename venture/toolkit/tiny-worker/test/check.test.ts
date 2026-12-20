@@ -1,3 +1,4 @@
+
 import { describe, expect, it } from "vitest";
 import { checkCategory, formatUsd, parseWorkerAnswer } from "../golden/check.js";
 import { costMicroUsd, requirePrices } from "../src/prices.js";

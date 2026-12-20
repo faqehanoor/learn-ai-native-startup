@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { Caller } from "../core/context.js";
 import { Refused } from "../core/errors.js";
@@ -47,7 +48,14 @@ export type DoorDeps = {
   adapterFor: (companyId: string) => LedgerPort;
   memberships: MembershipStore;
   rules: { approvalThresholdMinor: bigint };
-  approvals: { add(companyId: string, intentId: string, by: string): Promise<void>; has(companyId: string, intentId: string): Promise<boolean> };
+  /** The admitted KSoR versions this decision relies on, by action. Empty when none. */
+  ksor?: { versionsFor(action: string): string[] };
+  approvals: {
+    add(companyId: string, intentId: string, by: string): Promise<void>;
+    has(companyId: string, intentId: string): Promise<boolean>;
+    /** Claims an intent for approval exactly once; false if it was claimed before. */
+    claim(companyId: string, intentId: string): Promise<boolean>;
+  };
   idempotency: {
     claim(companyId: string, key: string): Promise<"new" | "done">;
     complete(companyId: string, key: string, result: { result: unknown; evidenceId: string }): Promise<void>;
@@ -69,8 +77,8 @@ export type DoorDeps = {
  * never as success or failure.
  */
 export class Door {
-  private sequence = 0;
-
+  // Ids are random, not a per-instance counter: two Worker isolates must never
+  // produce the same id for two different decisions, intents or evidence rows.
   constructor(private readonly deps: DoorDeps) {}
 
   /** Reads go through the same door and the same port, with the caller's company. */
@@ -113,19 +121,38 @@ export class Door {
     }
 
     if (parsed.kind === "approve") {
+      // Exactly once: the first click claims the intent; a repeat is a replay,
+      // never a second approval, decision or evidence record.
+      const claimed = await this.deps.approvals.claim(caller.companyId, parsed.intentId);
+      if (!claimed) {
+        if (await this.deps.approvals.has(caller.companyId, parsed.intentId)) {
+          return { status: "committed", evidenceId: "replayed", result: { approved: parsed.intentId, replayed: true } };
+        }
+        // Claimed but not recorded (a crash in between): fail closed, never a second write.
+        const decisionId = await this.recordDecision(caller, action, "refused", "approval-incomplete");
+        return {
+          status: "refused",
+          code: "approval-incomplete",
+          reason: "The approval was already claimed but is not recorded; ask for a new approval link.",
+          decisionId,
+        };
+      }
+      // The intent is saved before the approval write.
+      const intent = await this.deps.intents.append({
+        id: `intent-${randomUUID()}`,
+        companyId: caller.companyId,
+        action,
+        key: idempotencyKey,
+        at: this.deps.now().toISOString(),
+      });
       await this.deps.approvals.add(caller.companyId, parsed.intentId, caller.userId);
       await this.recordDecision(caller, action, "allowed");
-      const evidence = await this.deps.evidence.append(this.evidenceRow(caller, parsed.intentId, "approval recorded"));
+      const evidence = await this.deps.evidence.append(this.evidenceRow(caller, intent.id, "approval recorded"));
       return { status: "committed", evidenceId: evidence.id, result: { approved: parsed.intentId } };
     }
 
     if (parsed.kind === "post_entries") {
-      const claimed = await this.deps.idempotency.claim(caller.companyId, idempotencyKey);
-      if (claimed === "done") {
-        const saved = await this.deps.idempotency.result(caller.companyId, idempotencyKey);
-        return { status: "committed", evidenceId: saved?.evidenceId ?? "replayed", result: saved?.result ?? null };
-      }
-
+      // The controls come first: a refused command must not reserve its key.
       const total = parsed.entries.reduce((sum, entry) => sum + entry.amountMinor, 0n);
       if (total >= this.deps.rules.approvalThresholdMinor && !(await this.deps.approvals.has(caller.companyId, idempotencyKey))) {
         const decisionId = await this.recordDecision(caller, action, "refused", "approval-required");
@@ -136,11 +163,28 @@ export class Door {
           decisionId,
         };
       }
+
+      // Then the idempotency claim, atomically reserved before any side effect.
+      const claimed = await this.deps.idempotency.claim(caller.companyId, idempotencyKey);
+      if (claimed === "done") {
+        const saved = await this.deps.idempotency.result(caller.companyId, idempotencyKey);
+        if (saved) return { status: "committed", evidenceId: saved.evidenceId, result: saved.result };
+        // Claimed but not finished: a crash (or a concurrent copy) may have run the side
+        // effect. Never report success or failure: record the intent and settle by reconciliation.
+        const intent = await this.deps.intents.append({
+          id: `intent-${randomUUID()}`,
+          companyId: caller.companyId,
+          action,
+          key: idempotencyKey,
+          at: this.deps.now().toISOString(),
+        });
+        return { status: "outcome_unknown", intentId: intent.id };
+      }
     }
 
     await this.recordDecision(caller, action, "allowed");
     const intent = await this.deps.intents.append({
-      id: `intent-${++this.sequence}`,
+      id: `intent-${randomUUID()}`,
       companyId: caller.companyId,
       action,
       key: idempotencyKey,
@@ -171,7 +215,7 @@ export class Door {
   }
 
   private async recordDecision(caller: Caller, action: string, outcome: "allowed" | "refused", code?: string): Promise<string> {
-    const id = `decision-${++this.sequence}`;
+    const id = `decision-${randomUUID()}`;
     await this.deps.decisions.append({
       id,
       companyId: caller.companyId,
@@ -179,7 +223,7 @@ export class Door {
       action,
       outcome,
       code,
-      ksorVersions: [], // no rule is admitted yet; a decision names only admitted rules
+      ksorVersions: this.deps.ksor?.versionsFor(action) ?? [], // only admitted rules, with their versions
       at: this.deps.now().toISOString(),
     });
     return id;
@@ -187,7 +231,7 @@ export class Door {
 
   private evidenceRow(caller: Caller, intentId: string | null, summary: string): EvidenceRow {
     return {
-      id: `evidence-${++this.sequence}`,
+      id: `evidence-${randomUUID()}`,
       companyId: caller.companyId,
       intentId,
       summary,
@@ -202,7 +246,10 @@ export function memoryDoorStores(events: string[]) {
   const intents: IntentRow[] = [];
   const evidence: EvidenceRow[] = [];
   const approvals: Array<{ companyId: string; intentId: string; by: string }> = [];
-  const idempotency = new Map<string, { result: unknown; evidenceId: string }>();
+  const claimed = new Set<string>();
+  // A key is reserved the moment it is claimed ("pending"), so two concurrent copies
+  // can never both see "new" and both run the side effect.
+  const idempotency = new Map<string, { result: unknown; evidenceId: string } | "pending">();
 
   return {
     memberships: (rows: Membership[]) => memoryMemberships(rows),
@@ -214,16 +261,26 @@ export function memoryDoorStores(events: string[]) {
       async has(companyId: string, intentId: string) {
         return approvals.some((row) => row.companyId === companyId && row.intentId === intentId);
       },
+      async claim(companyId: string, intentId: string) {
+        const key = `${companyId}:${intentId}`;
+        if (claimed.has(key)) return false;
+        claimed.add(key);
+        return true;
+      },
     }),
     idempotency: () => ({
       async claim(companyId: string, key: string): Promise<"new" | "done"> {
-        return idempotency.has(`${companyId}:${key}`) ? "done" : "new";
+        const full = `${companyId}:${key}`;
+        if (idempotency.has(full)) return "done";
+        idempotency.set(full, "pending");
+        return "new";
       },
       async complete(companyId: string, key: string, result: { result: unknown; evidenceId: string }) {
         idempotency.set(`${companyId}:${key}`, result);
       },
       async result(companyId: string, key: string) {
-        return idempotency.get(`${companyId}:${key}`);
+        const row = idempotency.get(`${companyId}:${key}`);
+        return row === "pending" ? undefined : row;
       },
     }),
     decisions: () => ({

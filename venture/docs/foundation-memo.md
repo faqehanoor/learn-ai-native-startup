@@ -24,6 +24,28 @@ Published rates for Claude Managed Agents (opened 20 Dec 2026, https://platform.
 
 ## My choice
 
-**Draft: the open stack (Pi Durable, Workflows, Neon).** Reasons: it is durable by design (the crash tests can be real), it lets us change models (a cost lever, since review dominates but models change), and our numbers put it among the cheapest. The academy's reference stack is also the one its prompts and graders know.
+**Provisional, 20 Dec 2026: the open stack (Pi Durable, Workflows, Neon).** It is my call, not final, and
+it does not claim production durability.
 
-**What would change it:** a measured crash on Pi Durable that loses work; a much lower price on a managed service at our volume; or a model that only one hosted service offers and that our golden set shows is far better.
+What is tested: the core's replay safety in code (a crash right after posting posts nothing twice:
+`worker.test.ts`, `dsor.test.ts`), the tenant wall, and 80 tests passing (8 skipped) in `venture/product`.
+Parts of the stack are deployed on staging (step 5), and the tiny worker has run on three model
+providers (step 6). The cost figure is **estimated**: the model prices are quoted, the tokens and
+minutes are guessed.
+
+What is assumed, not tested:
+- that Pi Durable recovers a real crashed run without losing work (the kill test has not run),
+- that the economy model scores well enough on the five golden questions (not run),
+- that Pi Durable's experimental API stays usable across its minor releases.
+
+Open blockers before this is final:
+
+- Run the real kill test on Pi Durable.
+- Run the economy-model score on the five golden questions.
+- OpenAI Agents SDK and Claude Managed Agents remain untested alternatives; their durability and actual behaviour on our workload have not been measured.
+
+Until the required measurements are complete, this remains a provisional choice, not a production-readiness claim.
+
+**What would change it:** a measured crash on Pi Durable that loses work; a much lower price on a
+managed service at our volume; or a model that only one hosted service offers and that my golden set
+shows is far better.

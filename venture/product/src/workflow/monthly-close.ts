@@ -9,8 +9,10 @@ export type CloseState = {
   processId: string;
   companyId: string;
   period: string;
-  status: "running" | "waiting-owner" | "waiting-review" | "done" | "timed-out";
+  status: "running" | "waiting-owner" | "waiting-review" | "done" | "timed-out" | "stopped";
   reason?: string;
+  /** Who started it: the person whose authority is re-checked before consequential steps. */
+  startedBy?: string;
   steps: CloseStep[];
   events: Array<{ type: string; payload: unknown; at: string }>;
   startedAt: string;
@@ -50,6 +52,8 @@ export class MonthlyClose {
       coordinator?: Coordinator;
       reviewTimeoutMs?: number;
       steps: CloseSteps;
+      /** The current membership, read fresh: a person removed mid-run can't approve. */
+      authority?: (person: { userId: string; companyId: string }) => Promise<boolean>;
     },
   ) {}
 
@@ -61,12 +65,12 @@ export class MonthlyClose {
     return this.deps.store.load(this.processId(companyId, period));
   }
 
-  async start(companyId: string, period: string): Promise<CloseState> {
+  async start(companyId: string, period: string, actor?: { userId: string }): Promise<CloseState> {
     const processId = this.processId(companyId, period);
     let state = await this.deps.store.load(processId);
     if (!state) {
       const at = this.deps.now().toISOString();
-      state = { processId, companyId, period, status: "running", steps: [], events: [], startedAt: at, updatedAt: at };
+      state = { processId, companyId, period, status: "running", steps: [], events: [], startedAt: at, updatedAt: at, ...(actor ? { startedBy: actor.userId } : {}) };
       await this.deps.store.save(processId, state);
     }
     if (state.status !== "running") return state;
@@ -95,10 +99,24 @@ export class MonthlyClose {
     return state;
   }
 
-  /** The reviewer's decision. Approved delivers the reports; rejected goes back for answers. */
-  async reviewed(companyId: string, period: string, decision: "approved" | "rejected"): Promise<CloseState | null> {
+  /**
+   * The reviewer's decision. Approved delivers the reports; rejected goes back for
+   * answers. Authority is re-checked when the action happens, not when the work started:
+   * a reviewer removed or demoted mid-run stops the close with a clear reason.
+   */
+  async reviewed(companyId: string, period: string, decision: "approved" | "rejected", reviewer?: { userId: string }): Promise<CloseState | null> {
     const state = await this.deps.store.load(this.processId(companyId, period));
     if (!state || state.status !== "waiting-review") return state;
+    if (decision === "approved" && reviewer && this.deps.authority) {
+      const allowed = await this.deps.authority({ userId: reviewer.userId, companyId });
+      if (!allowed) {
+        state.status = "stopped";
+        state.reason = "The reviewer was removed or demoted mid-run; the close is not delivered.";
+        state.updatedAt = this.deps.now().toISOString();
+        await this.deps.store.save(state.processId, state);
+        return state;
+      }
+    }
     state.events.push({ type: "close_reviewed", payload: decision, at: this.deps.now().toISOString() });
     if (decision === "rejected") {
       state.status = "waiting-owner";
@@ -108,6 +126,18 @@ export class MonthlyClose {
       state.status = "done";
       delete state.reason;
     }
+    state.updatedAt = this.deps.now().toISOString();
+    await this.deps.store.save(state.processId, state);
+    return state;
+  }
+
+  /** A customer's cancel stops the process; a finished close is never rewritten. */
+  async cancel(companyId: string, period: string): Promise<CloseState | null> {
+    const state = await this.deps.store.load(this.processId(companyId, period));
+    if (!state) return null;
+    if (state.status === "done") return state;
+    state.status = "stopped";
+    state.reason = "Cancelled by the customer.";
     state.updatedAt = this.deps.now().toISOString();
     await this.deps.store.save(state.processId, state);
     return state;

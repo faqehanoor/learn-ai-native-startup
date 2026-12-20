@@ -4,8 +4,8 @@ import { CaseFile } from "../src/casefile/case-file.js";
 import { memoryCaseFileStore } from "../src/casefile/store.js";
 import { fakeAdapter } from "../src/dsor/adapters/fake.js";
 import { Door, memoryDoorStores } from "../src/dsor/door.js";
-import { handleMcp, type JsonRpcRequest } from "../src/mcp/server.js";
-import { TOOLS, type ToolDeps } from "../src/tools/registry.js";
+import { handleMcp, modelVisibleTools, type JsonRpcRequest } from "../src/mcp/server.js";
+import type { ToolDeps } from "../src/tools/registry.js";
 import { DEMO_INSTRUCTIONS, READ_ONLY_TOOLS } from "../src/mcp/demo-connector.js";
 import { ApprovalService, memoryApprovalStore } from "../src/worker/approvals.js";
 
@@ -84,7 +84,8 @@ describe("the MCP connector", () => {
     const { deps } = setup();
     const response = await handleMcp({ jsonrpc: "2.0", id: 1, method: "tools/list" }, deps("token-a"));
     const tools = (response?.result as { tools: Array<{ name: string; inputSchema: unknown; description: string }> }).tools;
-    expect(tools.map((t) => t.name)).toEqual(TOOLS.map((t) => t.name));
+    // Screen-only tools (step 22) are hidden from the model but still in the one registry.
+    expect(tools.map((t) => t.name)).toEqual(modelVisibleTools().map((t) => t.name));
     for (const tool of tools) {
       expect(tool.description.length).toBeGreaterThan(20);
       expect(tool.inputSchema).toBeTruthy();
@@ -140,6 +141,21 @@ describe("the MCP connector", () => {
     const asViewer = answerOf(await handleMcp(call("token-viewer", "ask_books", { query: { kind: "spend_by_category", period: "2026-11", category: "payroll" } }), deps("token-viewer")));
     expect(asViewer.structuredContent?.total).toBe("PKR 0.00");
     expect(asViewer.structuredContent?.hiddenOwnerOnlyLines).toBe(1);
+  });
+
+  it("never sums two currencies into one number", async () => {
+    const { door, deps } = setup();
+    await door.execute(ownerA, entryFor("FLOUR [5100]", 42_500n), "mix-1");
+    await door.execute(
+      ownerA,
+      { kind: "post_entries", entries: [{ date: "2026-11-03", description: "US SUPPLIER [5100]", amountMinor: 1_000n, currency: "USD", category: "5100" }] },
+      "mix-2",
+    );
+    const answer = answerOf(await handleMcp(call("token-a", "ask_books", { query: { kind: "spend_by_category", period: "2026-11", category: "5100" } }), deps("token-a")));
+    expect(answer.structuredContent?.abstained).toBe(true);
+    expect(answer.structuredContent?.total).toContain("PKR 425.00");
+    expect(answer.structuredContent?.total).toContain("USD 10.00");
+    expect(answer.structuredContent?.note).toMatch(/never summed/);
   });
 
   it("serves resources for the caller's own company only", async () => {

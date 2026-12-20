@@ -19,6 +19,9 @@ interface DurableObjectStorage {
 }
 interface DurableObjectState {
   storage: DurableObjectStorage;
+  // The Cloudflare runtime API that runs the callback while no other request
+  // can interleave with this object (https://developers.cloudflare.com/durable-objects/api/).
+  blockConcurrencyWhile<T>(fn: () => Promise<T>): Promise<T>;
 }
 
 interface Env {
@@ -51,17 +54,21 @@ export class ConversationDO {
       const body = (await request.json()) as { id?: string; text?: string };
       if (!body.id || !body.text) return Response.json({ error: "id and text are required" }, { status: 400 });
 
-      const state = (await this.ctx.storage.get<ConversationState>("state")) ?? empty();
-      // A repeated message id is processed once.
-      if (state.seen.includes(body.id)) return Response.json({ duplicate: true, id: body.id });
-      if (state.turns.length >= MAX_TURNS) return Response.json({ error: "turn cap reached", cap: MAX_TURNS }, { status: 429 });
+      // One message at a time: the duplicate check and the state update are atomic
+      // together, so two concurrent copies of one id cannot both be processed.
+      return this.ctx.blockConcurrencyWhile(async () => {
+        const state = (await this.ctx.storage.get<ConversationState>("state")) ?? empty();
+        // A repeated message id is processed once.
+        if (state.seen.includes(body.id!)) return Response.json({ duplicate: true, id: body.id });
+        if (state.turns.length >= MAX_TURNS) return Response.json({ error: "turn cap reached", cap: MAX_TURNS }, { status: 429 });
 
-      // The fake model: deterministic and local, no external call.
-      const reply = `fake reply to ${body.id}: ${body.text}`;
-      state.turns.push({ messageId: body.id, text: body.text, reply });
-      state.seen.push(body.id);
-      await this.ctx.storage.put("state", state);
-      return Response.json({ id: body.id, reply, turns: state.turns.length });
+        // The fake model: deterministic and local, no external call.
+        const reply = `fake reply to ${body.id}: ${body.text}`;
+        state.turns.push({ messageId: body.id!, text: body.text!, reply });
+        state.seen.push(body.id!);
+        await this.ctx.storage.put("state", state);
+        return Response.json({ id: body.id, reply, turns: state.turns.length });
+      });
     }
 
     return new Response("not found", { status: 404 });
@@ -84,10 +91,13 @@ export class CoordinatorDO {
     }
 
     if (url.pathname === "/charge" && request.method === "POST") {
-      const budget = (await this.ctx.storage.get<number>("budget")) ?? MAX_BUDGET;
-      if (budget <= 0) return Response.json({ error: "budget spent" }, { status: 429 });
-      await this.ctx.storage.put("budget", budget - 1);
-      return Response.json({ budget: budget - 1 });
+      // Same atomicity as /message: two charges cannot both read the same budget.
+      return this.ctx.blockConcurrencyWhile(async () => {
+        const budget = (await this.ctx.storage.get<number>("budget")) ?? MAX_BUDGET;
+        if (budget <= 0) return Response.json({ error: "budget spent" }, { status: 429 });
+        await this.ctx.storage.put("budget", budget - 1);
+        return Response.json({ budget: budget - 1 });
+      });
     }
 
     return new Response("not found", { status: 404 });

@@ -22,3 +22,13 @@ export async function resolveCaller(session: Session | null, memberships: Member
   await tx.setCompany(session.companyId);
   return { userId: session.userId, companyId: session.companyId, role };
 }
+
+/**
+ * The Session the tenant module needs, from Better Auth's session plus the active
+ * organization on it. The company is the signed-in session's, never the request's;
+ * no active company means no caller.
+ */
+export function sessionFromAuth(session: { userId: string; activeOrganizationId?: string | null } | null): Session | null {
+  if (!session?.activeOrganizationId) return null;
+  return { userId: session.userId, companyId: session.activeOrganizationId };
+}

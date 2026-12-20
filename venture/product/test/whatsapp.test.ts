@@ -78,4 +78,21 @@ describe("the WhatsApp channel", () => {
     await handleWhatsApp({ headers: signed(body), body }, deps);
     expect(calls).toHaveLength(1);
   });
+
+  it("ignores a signed but malformed body instead of crashing", async () => {
+    const { deps, sent, calls } = setup();
+    const body = "{not json";
+    const result = await handleWhatsApp({ headers: signed(body), body }, deps);
+    expect(result.status).toBe(200);
+    expect(sent).toHaveLength(0);
+    expect(calls).toHaveLength(0);
+  });
+
+  it("handles two concurrent copies of one message id once (the atomic claim)", async () => {
+    const { deps, links, calls } = setup();
+    await links.linkWithCode("92300", await links.createLinkCode({ userId: "user-a", companyId: "company-a" }));
+    const body = bodyFor("m6", "92300", "hello");
+    await Promise.all([handleWhatsApp({ headers: signed(body), body }, deps), handleWhatsApp({ headers: signed(body), body }, deps)]);
+    expect(calls).toHaveLength(1);
+  });
 });

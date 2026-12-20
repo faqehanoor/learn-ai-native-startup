@@ -44,10 +44,10 @@ NEEDS HUMAN, with the exact command to start it.
 
 ## What each shell must do (the contract the code already defines)
 
-- `pi-worker.ts`: run the Conversation inside a Durable Object named `company:<companyId>:conversation:<conversationId>`, with the Pi harness; every turn saved.
+- `pi-worker.ts`: the durable AI Worker, one Durable Object per conversation named `company:<companyId>:conversation:<conversationId>`, running the Pi Durable Harness on the object's SQLite storage (`PiLedger` in `src/worker/pi-runtime.ts`), with `onWake` and an alarm. The caller is committed as a conversation document before each run; tools come from the one registry and go through the governed door. Verified in Node on the real Harness; NOT yet run as a Durable Object.
 - `sdk-worker.ts`: the same conversation on `@openai/agents`, adding no durability of its own (the comparison).
 - `better-auth.ts`: Better Auth with the organization plugin; the tenant module resolves user, company and role from the session, re-checked in Neon.
 - `workflow.ts`: `MonthlyClose` as a Cloudflare Workflow with `waitForEvent` for the reviews; an outbox consumer on Queues; a Cron Trigger for the first working day.
 - `mcp-cloudflare.ts`: `createMcpHandler` at `/mcp`, created once at module level, with Better Auth OAuth for MCP clients, calling `handleMcp` from `src/mcp/server.ts`.
 
-The core they all call is tested: `npm test` (65 passed, 1 skipped).
+The core they all call is tested: `npm test` (26 files, 188 passed, 0 skipped with the dev database wired; `tsc --noEmit` clean).

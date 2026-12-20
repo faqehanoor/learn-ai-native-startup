@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { Caller } from "../core/context.js";
 import { Refused } from "../core/errors.js";
 import type { CaseFileStore, CaseRecordRow, Origin } from "./store.js";
@@ -24,26 +25,25 @@ export type NewRecord =
  * and an origin the server assigns from the channel.
  */
 export class CaseFile {
-  private sequence = 0;
-
+  // Random ids: two Worker isolates appending to the same matter must not collide.
   constructor(
     private readonly store: CaseFileStore,
     private readonly now: () => Date,
   ) {}
 
   async openMatter(caller: Caller, period: string): Promise<{ id: string }> {
-    const id = `matter-${caller.companyId}-${period}-${++this.sequence}`;
+    const id = `matter-${caller.companyId}-${period}-${randomUUID()}`;
     await this.store.createMatter({ id, companyId: caller.companyId, period, openedAt: this.now().toISOString() });
     return { id };
   }
 
-  async record(caller: Caller, matterId: string, input: NewRecord): Promise<CaseRecordRow> {
+  async record(caller: Caller, matterId: string, input: NewRecord, options: { idempotencyKey?: string } = {}): Promise<CaseRecordRow> {
     if ("origin" in (input as object)) {
       throw new Refused("origin-is-the-servers", "A writer may not set the origin: the server assigns it from the channel.");
     }
     await this.matterFor(caller, matterId);
     const row: CaseRecordRow = {
-      id: `record-${++this.sequence}`,
+      id: `record-${randomUUID()}`,
       matterId,
       companyId: caller.companyId,
       kind: input.kind,
@@ -55,6 +55,7 @@ export class CaseFile {
       ksorVersions: input.kind === "decision" ? input.ksorVersions : [],
       read: input.kind === "decision" ? input.read : [],
     };
+    if (options.idempotencyKey) return this.store.appendOnce(row, options.idempotencyKey);
     await this.store.append(row);
     return row;
   }
@@ -67,6 +68,27 @@ export class CaseFile {
     const correction = await this.record(caller, matterId, input);
     await this.store.supersede(caller.companyId, matterId, recordId, correction.id);
     return correction;
+  }
+
+  /**
+   * Deletion without rewriting history: the record's personal content is erased in
+   * place (its id, kind, origin and times stay), then an erasure record is appended
+   * saying what was removed, when and at whose request. Idempotent per record.
+   */
+  async erase(caller: Caller, matterId: string, recordId: string, reason: string): Promise<CaseRecordRow> {
+    await this.matterFor(caller, matterId);
+    const history = await this.store.list(caller.companyId, matterId);
+    const old = history.find((row) => row.id === recordId);
+    if (!old) throw new Refused("not-found", "No such record in this matter.");
+    const marker = "[erased at the company's request]";
+    if (old.text === marker) return old;
+    await this.store.eraseContent(caller.companyId, matterId, recordId, marker);
+    return this.record(caller, matterId, {
+      kind: "episode",
+      what: `erasure: the personal content of ${recordId} was removed (${reason})`,
+      channel: "system",
+      occurredAt: this.now().toISOString(),
+    });
   }
 
   async history(caller: Caller, matterId: string): Promise<CaseRecordRow[]> {

@@ -124,6 +124,25 @@ describe("the signed web event", () => {
     expect(second.body).toMatchObject({ accepted: false, duplicate: true });
     expect(started).toEqual(["company-a"]);
   });
+
+  it("validates even a signed body: a malformed event is refused, not started", async () => {
+    const started: string[] = [];
+    const deps = { secret: SECRET, acceptOnce: async () => true, start: async (companyId: string) => void started.push(companyId) };
+
+    const hostile = JSON.stringify({ id: "ev-3", companyId: "../../company-b", period: "2026-11" });
+    const hostileResult = await handleWebEvent({ headers: { "x-signature": sign(SECRET, hostile) }, body: hostile }, deps);
+    expect(hostileResult.status).toBe(400);
+
+    const extra = JSON.stringify({ id: "ev-4", companyId: "company-a", period: "2026-11", companyIdAgain: "company-b" });
+    const extraResult = await handleWebEvent({ headers: { "x-signature": sign(SECRET, extra) }, body: extra }, deps);
+    expect(extraResult.status).toBe(400);
+
+    const broken = "{not json";
+    const brokenResult = await handleWebEvent({ headers: { "x-signature": sign(SECRET, broken) }, body: broken }, deps);
+    expect(brokenResult.status).toBe(400);
+
+    expect(started).toEqual([]);
+  });
 });
 
 function sign(secret: string, body: string): string {

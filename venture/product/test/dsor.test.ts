@@ -45,7 +45,7 @@ function setup(options: { adapterThrows?: boolean; memberships?: Array<{ userId:
 const entry = { date: "2026-11-02", description: "FLOUR", amountMinor: 42_500n, currency: "PKR", category: "5100" };
 
 describe("the governed door", () => {
-  it("records the decision before the port call, and the intent before a side effect", async () => {
+  it("[DSOR-EXE-02, DSOR-EXE-03a] records the decision before the port call, and the intent before a side effect", async () => {
     const { door, events } = setup();
     const outcome = await door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-1");
     expect(outcome.status).toBe("committed");
@@ -58,7 +58,7 @@ describe("the governed door", () => {
     expect(intent).toBeLessThan(posted);
   });
 
-  it("refuses a viewer, and records the refusal as a decision", async () => {
+  it("[DSOR-EXE-02] refuses a viewer, and records the refusal as a decision", async () => {
     const { door, events } = setup();
     const outcome = await door.execute(viewerA, { kind: "post_entries", entries: [entry] }, "key-2");
     expect(outcome.status).toBe("refused");
@@ -66,13 +66,13 @@ describe("the governed door", () => {
     expect(events).not.toContain("port.postEntries");
   });
 
-  it("re-checks the role in the database, not the caller's word", async () => {
+  it("[DSOR-EXE-01a] re-checks the role in the database, not the caller's word", async () => {
     const { door } = setup({ memberships: [{ userId: "user-a", companyId: "company-a", role: "viewer" }] });
     const outcome = await door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-3");
     expect(outcome.status).toBe("refused");
   });
 
-  it("posts once for one idempotency key, however often it is called", async () => {
+  it("[DSOR-IDM-01c] posts once for one idempotency key, however often it is called", async () => {
     const { door, port } = setup();
     const first = await door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-4");
     const second = await door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-4");
@@ -81,7 +81,60 @@ describe("the governed door", () => {
     expect(port.postedEntries()).toHaveLength(1);
   });
 
-  it("waits for an approval when the rules demand one, and proceeds once it exists", async () => {
+  it("[DSOR-IDM-01b, DSOR-UNK-01a] reserves the key atomically: two concurrent copies post once, and the second settles as OUTCOME_UNKNOWN", async () => {
+    const { door, port } = setup();
+    const [first, second] = await Promise.all([
+      door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-race"),
+      door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-race"),
+    ]);
+    const statuses = [first.status, second.status].sort();
+    expect(statuses).toEqual(["committed", "outcome_unknown"]);
+    expect(port.postedEntries()).toHaveLength(1);
+    // Once the winner finishes, a retry replays its saved result; it never posts twice.
+    const retry = await door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-race");
+    expect(retry.status).toBe("committed");
+    expect(port.postedEntries()).toHaveLength(1);
+  });
+
+  it("gives ids that don't collide when two Worker isolates share the stores", async () => {
+    const events: string[] = [];
+    const stores = memoryDoorStores(events);
+    const port = fakeAdapter({ accounts: [], transactions: [] });
+    const memberships = stores.memberships([{ userId: "user-a", companyId: "company-a", role: "owner" }]);
+    const decisions = stores.decisions();
+    const isolate = () =>
+      new Door({
+        port,
+        adapterFor: () => port,
+        memberships,
+        rules: stores.rules({ approvalThresholdMinor: 10_000_000n }),
+        approvals: stores.approvals(),
+        idempotency: stores.idempotency(),
+        decisions,
+        intents: stores.intents(),
+        evidence: stores.evidence(),
+        now: () => new Date("2026-12-19T10:00:00Z"),
+      });
+    await Promise.all([
+      isolate().execute(ownerA, { kind: "post_entries", entries: [entry] }, "iso-1"),
+      isolate().execute(ownerA, { kind: "post_entries", entries: [entry] }, "iso-2"),
+    ]);
+    const ids = decisions.rows.map((row) => row.id);
+    expect(ids).toHaveLength(2);
+    expect(new Set(ids).size).toBe(2);
+  });
+
+  it("[DSOR-UNK-01a, DSOR-UNK-01b] never reports a claimed but unfinished side effect as success or failure", async () => {
+    const { door, port } = setup({ adapterThrows: true });
+    const first = await door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-pending");
+    expect(first.status).toBe("outcome_unknown");
+    expect(port.postedEntries()).toHaveLength(1); // it did happen, then the reply was lost
+    const retry = await door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-pending");
+    expect(retry.status).toBe("outcome_unknown"); // settled by reconciliation, never by a retry
+    expect(port.postedEntries()).toHaveLength(1);
+  });
+
+  it("[DSOR-EXE-01a] waits for an approval when the rules demand one, and proceeds once it exists", async () => {
     const { door, events } = setup();
     const big = { ...entry, amountMinor: 200_000n };
     const refused = await door.execute(ownerA, { kind: "post_entries", entries: [big] }, "key-5");
@@ -92,13 +145,13 @@ describe("the governed door", () => {
     expect(approved.status).toBe("committed");
   });
 
-  it("refuses a command that carries a company id (the company comes from the caller)", async () => {
+  it("[DSOR-EXE-01a] refuses a command that carries a company id (the company comes from the caller)", async () => {
     const { door } = setup();
     const outcome = await door.execute(ownerA, { kind: "post_entries", entries: [entry], companyId: "company-b" }, "key-7");
     expect(outcome.status).toBe("refused");
   });
 
-  it("reports OUTCOME_UNKNOWN, never success or failure, when the outcome can't be known", async () => {
+  it("[DSOR-UNK-01a, DSOR-UNK-01b] reports OUTCOME_UNKNOWN, never success or failure, when the outcome can't be known", async () => {
     const { door } = setup({ adapterThrows: true });
     const outcome = await door.execute(ownerA, { kind: "post_entries", entries: [entry] }, "key-8");
     expect(outcome.status).toBe("outcome_unknown");
@@ -136,5 +189,17 @@ describe("the port contract, on every adapter", () => {
     await adapter.listTransactions({ companyId: "company-a", userId: "u", role: "owner" }, "2026-11");
     expect(calls[0]).toBe("set_config:company-a");
     expect(calls.length).toBeGreaterThan(1);
+  });
+});
+
+describe("approving once", () => {
+  it("[DSOR-EXE-01a] claims the intent: a repeat is a replay and writes nothing", async () => {
+    const { door, events } = setup();
+    const first = await door.execute(ownerA, { kind: "approve", intentId: "intent-9" }, "approve:intent-9");
+    expect(first.status).toBe("committed");
+    const afterFirst = events.length;
+    const second = await door.execute(ownerA, { kind: "approve", intentId: "intent-9" }, "approve:intent-9");
+    expect(second).toMatchObject({ status: "committed", evidenceId: "replayed" });
+    expect(events.length).toBe(afterFirst);
   });
 });

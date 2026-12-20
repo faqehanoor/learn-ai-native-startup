@@ -1,24 +1,27 @@
 // Stage 3 (reduced): the MonthlyClose Workflow only. No Queue, DLQ, Cron, R2,
-// AI Gateway, secrets or Neon. The fake ledger is made up, in code.
+// AI Gateway or Neon. The fake ledger is made up, in code.
 // Caps live here AND in wrangler.jsonc's limits.steps, so no instance can run away.
+//
+// The /close/* endpoints are the staging demo's: they need a signed demo session
+// (the company comes from it, never from the request body) and a signed,
+// expiring, one-time approval token. They refuse everything unless
+// DEMO_MODE=staging, so they cannot become the customer door: that is step 20's
+// tenant module and Better Auth.
 
 import { WorkflowEntrypoint } from "cloudflare:workers";
 
 export { ConversationDO, CoordinatorDO } from "./stage2-worker.js";
 import stage2 from "./stage2-worker.js";
+import { handleClose, type CloseWorkflowBinding } from "../src/workflow/close-api.js";
+import { memoryMemberships, type Membership } from "../src/tenant/memberships.js";
+import { ApprovalService, memoryApprovalStore } from "../src/worker/approvals.js";
 
-interface WorkflowInstance {
-  id: string;
-  status(): Promise<{ status: string; output?: unknown; error?: unknown; steps?: Array<{ name: string; status: string; attempts?: number }> }>;
-  sendEvent(event: { type: string; payload?: unknown }): Promise<void>;
-  terminate(): Promise<void>;
-}
-interface WorkflowBinding {
-  create(options: { id?: string; params?: unknown }): Promise<WorkflowInstance>;
-  get(id: string): Promise<WorkflowInstance>;
-}
 interface Stage3Env {
-  MONTHLY_CLOSE: WorkflowBinding;
+  MONTHLY_CLOSE: CloseWorkflowBinding;
+  DEMO_MODE?: string;
+  DEMO_SESSION_SECRET?: string;
+  APPROVAL_LINK_SECRET?: string;
+  DEMO_MEMBERS?: string;
 }
 
 type CloseParams = { companyId: string; period: string };
@@ -76,65 +79,43 @@ export class MonthlyClose extends WorkflowEntrypoint {
   }
 }
 
-async function handleClose(url: URL, request: Request, env: Stage3Env): Promise<Response> {
-  const id = (url.searchParams.get("id") ?? "").replaceAll(":", "-"); // the logical id is accepted too
-  const binding = env.MONTHLY_CLOSE;
-
-  if (url.pathname === "/close/start" && request.method === "POST") {
-    const body = (await request.json()) as { companyId?: string; period?: string };
-    const companyId = String(body.companyId ?? "");
-    const period = String(body.period ?? "");
-    if (!/^[a-z0-9-]{1,40}$/.test(companyId) || !/^\d{4}-\d{2}$/.test(period)) {
-      return Response.json({ error: "companyId (a-z0-9-) and period (YYYY-MM) are required" }, { status: 400 });
-    }
-    // The academy's stable process id is company:<id>:close:<period>. The Workflow
-    // platform refuses ':' in an instance id (instance.invalid_id, seen live), so the
-    // platform id substitutes '-': the same identity, one documented substitution.
-    const processId = `company:${companyId}:close:${period}`;
-    const platformId = processId.replaceAll(":", "-");
-    try {
-      const instance = await binding.create({ id: platformId, params: { companyId, period, processId } });
-      return Response.json({ id: instance.id, processId, created: true });
-    } catch (error) {
-      if (String((error as Error).message).includes("instance.already_exists")) {
-        const existing = await binding.get(platformId);
-        return Response.json({ id: existing.id, processId, created: false, note: "already started: no second instance" });
-      }
-      throw error;
-    }
+// The demo's memberships come from DEMO_MEMBERS (JSON); empty means everyone is refused.
+function membersFromEnv(raw: string | undefined): Membership[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw) as Membership[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
   }
+}
 
-  if (url.pathname === "/close/status" && request.method === "GET") {
-    const instance = await binding.get(id);
-    const status = await instance.status();
-    return Response.json({
-      id: instance.id,
-      status: status.status,
-      output: status.output ?? null,
-      error: status.error ?? null,
-      steps: (status.steps ?? []).map((s) => ({ name: s.name, status: s.status, attempts: s.attempts ?? null })),
-    });
+// One store per isolate, so a used approval stays used within it. A real deploy
+// uses the Durable Object or Neon; the demo does not claim that durability.
+const approvalStore = memoryApprovalStore();
+
+async function handleCloseRequest(request: Request, env: Stage3Env): Promise<Response> {
+  if (!env.DEMO_SESSION_SECRET || !env.APPROVAL_LINK_SECRET) {
+    // Fail closed: no demo without explicit secrets.
+    return Response.json({ error: "demo-only", message: "The demo needs DEMO_SESSION_SECRET and APPROVAL_LINK_SECRET." }, { status: 403 });
   }
-
-  if (url.pathname === "/close/approve" && request.method === "POST") {
-    const instance = await binding.get(id);
-    await instance.sendEvent({ type: "approval", payload: { approved: true } });
-    return Response.json({ sent: "approval", id });
-  }
-
-  if (url.pathname === "/close/terminate" && request.method === "POST") {
-    const instance = await binding.get(id);
-    await instance.terminate();
-    return Response.json({ terminated: id });
-  }
-
-  return new Response("not found", { status: 404 });
+  const now = () => new Date();
+  const memberships = memoryMemberships(membersFromEnv(env.DEMO_MEMBERS));
+  const approvals = new ApprovalService({ secret: env.APPROVAL_LINK_SECRET, store: approvalStore, memberships, now });
+  return handleClose(new URL(request.url), request, {
+    binding: env.MONTHLY_CLOSE,
+    demoMode: env.DEMO_MODE,
+    sessionSecret: env.DEMO_SESSION_SECRET,
+    memberships,
+    approvals,
+    now,
+  });
 }
 
 export default {
   async fetch(request: Request, env: Stage3Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/close/")) return handleClose(url, request, env);
+    if (url.pathname.startsWith("/close/")) return handleCloseRequest(request, env);
     return (stage2 as { fetch(request: Request, env: unknown): Promise<Response> }).fetch(request, env);
   },
 };

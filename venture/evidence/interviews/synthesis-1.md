@@ -52,3 +52,12 @@ Running count against the pre-stated thresholds (4 real interviews): assumption 
 4. Ask what they think of a monthly fee at our first price, plainly [untested, assumption 3].
 5. Ask what a late or wrong report has cost them, since [INT-05] brought up late delivery without a number.
 6. Bring in a bookkeeper or a manager: four owners cannot say what other segments think.
+
+
+## Added after the second review: INT-06 (was not covered)
+
+- [INT-06] Daily sales recording works, and month-end reconciliation still needs extra effort; a missing transaction was found by comparing the bank statement with the spreadsheet totals.
+- [INT-06] The owner, an employee and an accountant split the work: the employee enters daily sales, the owner verifies expenses and supplier payments, the accountant reviews the summary.
+- [INT-06] Does not state what is paid, so it adds no payment evidence.
+
+This does not change the balance: one more owner describes month-end work, and one more shares records with an accountant.

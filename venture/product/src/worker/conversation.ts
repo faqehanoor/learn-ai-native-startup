@@ -62,7 +62,18 @@ export class Conversation {
   ) {}
 
   send(message: { text: string; receipt?: ReceiptFile }): Promise<string> {
-    const next = this.queue.then(() => this.handle(message));
+    return this.enqueue(() => this.handle(message));
+  }
+
+  /** Called when the reviewer's signed link decides. The approval itself lives in the door. */
+  approvalDecided(decision: "approved" | "rejected"): Promise<string> {
+    // The same queue as send: two concurrent decisions cannot both see waiting-approval.
+    return this.enqueue(() => this.decideApproval(decision));
+  }
+
+  // One turn at a time, in arrival order, whichever entry point it came through.
+  private enqueue<T>(work: () => Promise<T>): Promise<T> {
+    const next = this.queue.then(work);
     this.queue = next.catch(() => undefined);
     return next;
   }
@@ -150,8 +161,8 @@ export class Conversation {
     return `I couldn't record it: ${data.message}`;
   }
 
-  /** Called when the reviewer's signed link decides. The approval itself lives in the door. */
-  async approvalDecided(decision: "approved" | "rejected"): Promise<string> {
+  // The body of an approval decision; only reached through the queue above.
+  private async decideApproval(decision: "approved" | "rejected"): Promise<string> {
     const state = await this.load();
     if (state.status !== "waiting-approval" || !state.pendingApproval) return "There is no approval waiting.";
     const pending = state.pendingApproval;

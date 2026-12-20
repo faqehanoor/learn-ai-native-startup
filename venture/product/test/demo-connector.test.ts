@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_CALLER, DEMO_INSTRUCTIONS, READ_ONLY_TOOLS, authenticateDemoConnector, constantTimeEquals } from "../src/mcp/demo-connector.js";
 import { createDemoWorld } from "../src/mcp/demo-world.js";
+
+// The demo connector needs an explicit approval-link secret (never a random one).
+process.env.APPROVAL_LINK_SECRET ??= "test-secret-at-least-32-characters-long";
 import { handleMcp } from "../src/mcp/server.js";
 import { callTool, toolByName } from "../src/tools/registry.js";
 

@@ -14,8 +14,8 @@ export interface LinkStore {
   byNumber(number: string): Promise<LinkedMember | null>;
   createLinkCode(member: LinkedMember): Promise<string>;
   linkWithCode(number: string, code: string): Promise<boolean>;
-  seenMessage(id: string): Promise<boolean>;
-  markSeen(id: string): Promise<void>;
+  /** Claims a message id atomically: true only for the first delivery. */
+  claimMessage(id: string): Promise<boolean>;
 }
 
 export function memoryLinkStore(): LinkStore {
@@ -39,11 +39,11 @@ export function memoryLinkStore(): LinkStore {
       numbers.set(number, member);
       return true;
     },
-    async seenMessage(id) {
-      return seen.has(id);
-    },
-    async markSeen(id) {
+    async claimMessage(id) {
+      // No await between the check and the write: one winner, even for concurrent copies.
+      if (seen.has(id)) return false;
       seen.add(id);
+      return true;
     },
   };
 }
@@ -69,9 +69,15 @@ type CloudApiBody = {
 };
 
 function parseMessage(body: string): Incoming | null {
-  const parsed = JSON.parse(body) as CloudApiBody;
+  let parsed: CloudApiBody;
+  try {
+    parsed = JSON.parse(body) as CloudApiBody;
+  } catch {
+    return null; // a signed but malformed body: nothing to act on, never a crash
+  }
   const message = parsed.entry?.[0]?.changes?.[0]?.value?.messages?.[0];
   if (!message) return null; // a status callback, not a message
+  if (typeof message.id !== "string" || typeof message.from !== "string") return null;
   return { id: message.id, from: message.from, text: message.text?.body ?? "" };
 }
 
@@ -91,9 +97,8 @@ export async function handleWhatsApp(request: WhatsAppRequest, deps: WhatsAppDep
   const message = parseMessage(request.body);
   if (!message) return { status: 200 };
 
-  // Meta can deliver the same message twice; handle it once.
-  if (await deps.links.seenMessage(message.id)) return { status: 200 };
-  await deps.links.markSeen(message.id);
+  // Meta can deliver the same message twice; the atomic claim handles it once.
+  if (!(await deps.links.claimMessage(message.id))) return { status: 200 };
 
   const linked = await deps.links.byNumber(message.from);
   if (!linked) {

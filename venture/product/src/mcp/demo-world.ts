@@ -41,7 +41,12 @@ export async function createDemoWorld(now: () => Date = () => new Date()): Promi
     now,
   });
   const caseFile = new CaseFile(memoryCaseFileStore(), now);
-  const approvals = new ApprovalService({ secret: crypto.randomUUID(), store: memoryApprovalStore(), memberships, now });
+  const approvalSecret = process.env.APPROVAL_LINK_SECRET;
+  if (!approvalSecret) {
+    // Fail closed: a random per-instance secret cannot verify a link on another instance.
+    throw new Error("APPROVAL_LINK_SECRET is not set: the demo connector refuses to sign approval links without an explicit secret.");
+  }
+  const approvals = new ApprovalService({ secret: approvalSecret, store: memoryApprovalStore(), memberships, now });
 
   const matter = await caseFile.openMatter(DEMO_CALLER, "2026-11");
   await caseFile.record(DEMO_CALLER, matter.id, {

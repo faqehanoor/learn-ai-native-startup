@@ -63,8 +63,20 @@ npm run typecheck
 - `src/dsor/`: the governed door, its port and adapters. `src/casefile/`: the SSoR case file.
 - `src/tools/`: every tool, once. `src/worker/`: the conversation and approvals.
 - `src/workflow/`: the monthly close, outbox, coordinator. `src/channels/`: WhatsApp.
-- `src/mcp/`: the connector. `deploy/`: Cloudflare/Pi/Better Auth/MCP transport shells.
-- `docs/`: architecture, MCP tools, sessions, cost report. `test/`: one file per area.
+- `src/mcp/`: the connector. `src/screens/`: the MCP App screens and their text answers.
+- `src/tasks/`: long work as a task. `src/events/`: events to the customer's AI app.
+- `src/confirmations/`: the sealed "are you sure?" before an irreversible action.
+- `src/usage/`: usage rows and the weekly report. `src/import/`: a customer's records in, through the door.
+- `deploy/`: Cloudflare/Pi/Better Auth/MCP transport shells.
+- `docs/`: architecture, MCP tools, screens, long work, debt, sessions, cost report. `test/`: one file per area.
+
+## Rules added after the step 28 audit (each has a test)
+
+- An irreversible tool asks first; the sealed confirmation is bound to company, person, tool, arguments and expiry, and is claimed once.
+- Ids are random: a per-instance counter collides when two Worker isolates share a store.
+- The door claims its idempotency key after the controls, atomically; an unfinished claim is OUTCOME_UNKNOWN, settled by reconciliation, never success or failure.
+- Usage rows take their company from the caller, never from the row.
+- Two currencies are never summed into one number.
 
 ## Never
 

@@ -1,7 +1,7 @@
 # First price
 
 Updated 20 Dec 2026. Every number is labelled **measured**, **quoted** or **guessed**.
-Seven real interviews exist; two gave a monthly amount they pay today (INT-03, INT-05).
+Ten real interviews exist; three gave a monthly amount they pay today (INT-03, INT-05, INT-10).
 
 ## The first price
 
@@ -9,9 +9,10 @@ Seven real interviews exist; two gave a monthly amount they pay today (INT-03, I
 hypothesis, unchanged.
 
 How it was set, honestly: the method is to anchor on what interviewees spend today. The anchor is
-now **quoted**: INT-03 pays about **PKR 12,000 a month** for bookkeeping and accounts review, and
-INT-05 pays about **PKR 15,000 a month** for monthly accounting support. At 280 PKR/USD that is
-$42.86 and $53.57 a month - five to six times our price. Whether to move the price toward the
+now **quoted**: INT-03 pays about **PKR 12,000 a month** for bookkeeping and accounts review,
+INT-05 pays about **PKR 15,000 a month** for monthly accounting support, and INT-10 pays
+**PKR 12,000 a month** for accounting. At 280 PKR/USD that is $42.86, $53.57 and $42.86 a month -
+five to six times our price. Whether to move the price toward the
 anchor is **the founder's decision**, not made here; the scenario at the quoted anchor is below.
 
 ## Scenario at the quoted anchor (not a decision)
@@ -19,7 +20,7 @@ anchor is **the founder's decision**, not made here; the scenario at the quoted 
 | Monthly price | Source | Contribution I (after $5.2075 cost) |
 | ---: | --- | ---: |
 | PKR 2,500 ($8.93) | founder's hypothesis | $3.7211 |
-| PKR 12,000 ($42.86) | INT-03, quoted | $37.65 |
+| PKR 12,000 ($42.86) | INT-03 and INT-10, quoted | $37.65 |
 | PKR 15,000 ($53.57) | INT-05, quoted | $48.36 |
 
 The gap says two things at once: there is room above our price, and our price may be too low to be
