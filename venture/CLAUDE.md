@@ -2,13 +2,14 @@
 
 Bookkeeping and the monthly close for independent retailers with one to three shops:
 we keep the books, close the month by the fifth working day, and charge a monthly fee
-per business. We sell the finished work, not a tool.
+per shop. We sell the finished work, not a tool.
 
 ## The company in short
 - **Vertical:** keeping and closing the books for small retailers.
-- **Beachhead:** independent retail, 1-3 shops (a hypothesis; the buyer is OPEN).
-- **Model:** finished work, priced per business per month; an expert reviews what
-  customers rely on.
+- **Beachhead:** independent retailers with 1-3 shops; the owner-manager signs and
+  pays (a hypothesis to test in interviews).
+- **Model:** finished work, PKR 2,500 per shop per month (a hypothesis); an expert
+  reviews what customers rely on.
 - **Entry route:** piggyback first on the systems customers already run
   (QuickBooks, Xero, Shopify, banks), one governed door with an adapter per vendor.
 

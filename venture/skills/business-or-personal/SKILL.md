@@ -1,19 +1,19 @@
 ---
 name: business-or-personal
-description: Classifies a purchase, receipt or bank line as a business expense, the owner's personal spending, a split, or "ask first", using an accountant's rules with a source for each. Use when a small business's purchase needs a category for the books. Do not use for sales tax, payroll or income-tax return preparation.
+description: Classifies a purchase, receipt or bank line as a business expense, the owner's personal spending, a split, or "ask first", using draft rules with a source for each. Use when a small business's purchase needs a category for the books. Do not use for sales tax, payroll or income-tax return preparation.
 ---
 
 # Business or personal
 
 A draft method for one decision: is this purchase a business expense or the
-owner's personal spending? Every rule is a draft until the founder (or their expert)
-verifies its source.
+owner's personal spending? Every rule is a draft until a qualified accountant
+verifies it and signs the skill.
 
 ## Country caveat (say it every time)
 Tax and accounting rules differ by country. These rules use international concepts and
 US sources as examples. The business's own accountant and local law decide.
 
-**Expert review:** the founder reports an accountant reviewed these rules (reported on 15 Dec 2026). No corrections were reported to me; any the accountant made are not yet in this file.
+**Expert review status:** no qualified accountant has reviewed or approved these rules. An accountant review is pending; the review pack and an AI pre-review of the sources are in `venture/evidence/accountant-review-draft.md`. Known open issues, including the missing Pakistan-specific rules, are listed in its Section 7. Until a qualified accountant completes Sections 7 and 8 of that document, treat every rule as a draft.
 
 ## What to collect before deciding
 - What was bought, and the amount.
@@ -22,28 +22,34 @@ US sources as examples. The business's own accountant and local law decide.
 - A receipt, and the business purpose in one sentence.
 
 ## Rules
-Each rule: the rule, then its source and its mark. The marks mean:
-- **AI expert, verified against [source]**: the founder opened the source and it
-  supports the rule.
-- **partly verified**: the source supports part of the rule; the rest is a draft.
-- **draft: verify**: the source has not been checked yet.
+Each rule: the rule, then its source and its status. The status labels mean:
+- **AI-checked (date)**: an AI opened or searched the source on that date and compared it with the rule. This is not an accountant's verification.
+- **founder mark (date)**: the founder recorded the mark on that date; no record shows what was opened.
+- **not checked**: nobody has opened this source against the rule.
 
 No rule is approved for a customer until a qualified accountant signs the skill.
 
 1. **Entity test.** Record a business transaction from the reporting entity's perspective, whether the owner or the business paid. When the owner pays a business cost personally, record it separately from the owner's personal spending; the contribution or reimbursement treatment still needs a source.
-   Source: IFRS Conceptual Framework paragraphs 3.8 and 3.10 - checked 15 Dec 2026, supports the entity perspective. *The founder confirmed this mark, 15 Dec 2026. The contribution/reimbursement treatment: draft - verify with the accountant.*
+   Source: IFRS Conceptual Framework paragraphs 3.8 and 3.10.
+   Status: founder mark (15 Dec 2026): supports the entity perspective. AI-checked (20 Dec 2026): the headings match (3.8 perspective adopted, 3.10 the reporting entity); the text of 3.8 was not read. The Framework is not a Standard. The contribution/reimbursement treatment: draft, not checked.
 2. **Ordinary and necessary.** A business expense must be ordinary (common and accepted in the trade) and necessary (helpful and appropriate, not necessarily indispensable) for it to be deductible. These are necessary, not sufficient: capital, personal and other restrictions still apply.
-   Source: US IRS Publication 535 (2022), "What Can I Deduct?"; IRC §162(a). *Source checked against both, 15 Dec 2026; the founder confirmed this mark. US tax scope.*
+   Source: US IRS Publication 535 (2022), "What Can I Deduct?"; IRC §162(a). US tax scope.
+   Status: founder mark (15 Dec 2026). AI-checked: §162(a) text confirmed. Pub 535 is discontinued; the 2022 edition is the last and the IRS treats it as archival, so it is not a current source. No Pakistani source is cited.
 3. **Personal stays personal.** Personal, living and family costs (for example personal food and household costs) are not business deductions merely because the business paid them; genuine business meals may differ. For a sole proprietor, record personal payments from business funds in the owner's drawing account, not as business expenses. Other business structures need different treatment.
-   Source: IRC §262(a); IRS Publication 535 (2022); IRS Publication 334 (drawing account for a sole proprietor). *Source checked against all three, 15 Dec 2026; the founder confirmed this mark. US tax sources.*
+   Source: IRC §262(a); IRS Publication 535 (2022); IRS Publication 334 (drawing account for a sole proprietor). US tax sources.
+   Status: founder mark (15 Dec 2026). Pub 535: discontinued (see Rule 2). §262(a) and Pub 334: not checked. No Pakistani source is cited.
 4. **Mixed use is split, not guessed.** Apportion indirect mixed-use costs by actual business use (mileage log, floor area, business days) and deduct only the business part; a home-office space must be used exclusively for business to qualify at all, while a direct cost of the business part can be fully deductible. Never deduct the personal part.
-   Source: IRS Publication 587 (Table 1: direct expenses deductible in full, indirect by business percentage; the exclusive-use test); IRS Publication 463 (business-use percentage for car and travel expenses). *Partly verified against both, 15 Dec 2026; the founder confirmed this mark. An accountant reviewed it (reported by the founder, 15 Dec 2026).*
+   Source: IRS Publication 587 (Table 1: direct expenses deductible in full, indirect by business percentage; the exclusive-use test); IRS Publication 463 (business-use percentage for car and travel expenses).
+   Status: founder mark (15 Dec 2026): partly verified. AI-checked (20 Dec 2026): Pub 587 (2025) supports the direct/indirect split and the exclusive-use test; it also has an inventory-storage exception that this rule does not mention. "Table 1" was not found. Pub 463: not checked. No Pakistani source is cited.
 5. **Capitalize what lasts.** A business purchase expected to provide benefits beyond one year is generally recorded as an asset and its cost allocated over its useful life through depreciation. However, qualifying purchases may be deducted immediately under applicable rules, such as Section 179, bonus depreciation, or the de minimis safe harbor.
-   Source: US IRS Publication 946 (How To Depreciate Property) - checked 15 Dec 2026: supports capitalization generally, and the immediate-expense exceptions are real. *Rewritten after checking, 15 Dec 2026; the founder confirmed this mark. An accountant reviewed it (reported by the founder, 15 Dec 2026).*
+   Source: US IRS Publication 946 (How To Depreciate Property).
+   Status: founder mark (15 Dec 2026). AI-checked (20 Dec 2026): Section 179 and bonus depreciation are real but US-only, and their US terms changed in 2025. Pub 946: not checked. No Pakistani source is cited.
 6. **Substantiate or ask.** If a transaction lacks sufficient evidence or a clear business purpose, do not automatically classify it as a deductible business expense: ask for clarification and supporting documentation first. Apply the specific substantiation requirements of the expense type; IRC §274(d) imposes heightened requirements for travel, gifts and listed property.
-   Source: US IRC §274(d); IRS Publication 463 (2025), Recordkeeping - checked 15 Dec 2026. *Rewritten after checking, 15 Dec 2026; the founder confirmed this mark. An accountant reviewed it (reported by the founder, 15 Dec 2026).*
+   Source: US IRC §274(d); IRS Publication 463 (2025), Recordkeeping.
+   Status: founder mark (15 Dec 2026). AI-checked (20 Dec 2026): the current §274(d) text covers travel, gifts and listed property, as the rule says. Pub 463: not checked. No Pakistani source is cited.
 7. **Fines are generally nondeductible.** Fines and penalties imposed by a government for violating a law are generally nondeductible, even when the violation happens during business operations. Record the payment separately as a business-related nondeductible expense where appropriate, not as a deductible operating expense. Check the statutory exceptions for qualifying restitution, remediation and compliance payments.
-   Source: US IRC §162(f); IRS explanations - checked 15 Dec 2026. *Rewritten after checking, 15 Dec 2026; the founder confirmed this mark. An accountant reviewed it (reported by the founder, 15 Dec 2026).*
+   Source: US IRC §162(f); IRS explanations.
+   Status: founder mark (15 Dec 2026). AI-checked: §162(f) read in an earlier session; not re-read on 20 Dec 2026. No Pakistani source is cited yet.
 
 ## Worked examples (every rule has one)
 | Case | Verdict | Rule(s) | Why |
