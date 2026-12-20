@@ -8,6 +8,8 @@ either a rail (breaking it can hurt a customer) or a decision with its reason.
 The one codebase of Ledger Desk: a Universal AI Application with one core and two faces - the standalone
 AI Worker and the MCP connector inside Claude and ChatGPT. One Worker, one tool layer, one set of rules.
 
+The first slice: **one outlet, one monthly bookkeeping close.**
+
 ## Pinned versions (deploy-time dependencies)
 
 - `agents` 0.35.x (Cloudflare Workers agents)
