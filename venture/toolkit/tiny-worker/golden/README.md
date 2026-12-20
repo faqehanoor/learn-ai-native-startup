@@ -17,20 +17,30 @@ themselves; an AI that fills them would grade itself.
    (no purpose, missing document, a personal or transfer line).
 3. Write the code (or `ASK`) into `expected`, nothing else. The reason is graded
    separately by the judge.
-4. Your expert reviews every row and signs at the bottom of this file, with a
-   date. The chart itself is a draft domain rule: it needs a qualified
+4. Your expert reviews every row and records the review at the bottom of this
+   file, with a date. The chart itself is a draft domain rule: it needs a qualified
    accountant's review.
 
-## Sign-off
+## Reviewer confirmation
 
 - [ ] All twenty `expected` fields filled by me, not by an AI
 - [ ] Expert reviewed every row: role, date (no personal details in this repo)
 
-State on 21 Dec 2026: the answers include changes on an accountant's advice. The
-accountant has reviewed but has **not signed** - no role, date or "20 rows
-reviewed" is recorded in this repo yet.
+State on 21 Dec 2026: the answers include changes on an accountant's advice. Her
+review confirmation is transcribed below; her name, qualification and firm are not
+recorded in this repo.
 
-Expert sign-off: ________________ (role, date) - **PENDING**
+Reviewer: Accountant review (name not recorded yet)
+Date: 21 December 2026
+
+> "Review Confirmation: Reviewed all 20 bookkeeping test cases (C01–C20), covering account classification, ASK decisions, and human-review requirements."
+
+Transcribed by the AI agent from the reviewer's message, supplied by the founder.
+The original message is kept by the founder in `venture/evidence/`.
+
+**Scope:** this covers the 20 golden rows only. It does not cover account 2100
+Sales Tax Payable (still pending her review), a version 2 chart of accounts, or
+any approval of the product for customers.
 
 ## Changes (21 Dec 2026)
 

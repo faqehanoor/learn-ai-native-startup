@@ -22,7 +22,9 @@ Test results, 20 Dec 2026: **76 passed**, typecheck clean. One test failed first
 ## Update (21 Dec 2026): the founder's review of the golden answers
 
 - **C09 changed from `4000` to `ASK`** by the founder: the counter sales may already be recorded, or the money may be the owner's.
-- **C04 changed from `4000` to `ASK` and C15 from `5100` to `ASK` on the accountant's advice** (the accountant has reviewed but not signed; `golden/README.md` records the sign-off as pending): a POS settlement is not a sale, and a card payment must be matched to the supplier invoice first.
+- **C04 changed from `4000` to `ASK` and C15 from `5100` to `ASK` on the accountant's advice** (`golden/README.md` records her review confirmation): a POS settlement is not a sale, and a card payment must be matched to the supplier invoice first.
+- **21 Dec 2026: an accountant reviewed all 20 golden cases** (name not recorded yet). Her confirmation is transcribed in `golden/README.md`; it covers the 20 rows only - not 2100 Sales Tax Payable, not a version 2 chart, and not the product's readiness for customers.
+- **Still open:** the held-out score in `eval-report.md` is stale (C04 changed), Defence 1 is not recorded, and `step-06-done` is NOT earned yet.
 - **C17 and C18 questions** stay open for the accountant in `golden/README.md`.
 - **The chart stays at six accounts.** The seven proposed accounts are design-only in `venture/toolkit/tiny-worker/docs/proposed-chart-of-accounts.md` (2100 is marked accountant review pending).
 - **Held-out cases:** C04 changed on domain advice, before seeing any worker result on it; the other held-out cases are untouched. The held-out score in `eval-report.md` is now stale and must be re-run.
