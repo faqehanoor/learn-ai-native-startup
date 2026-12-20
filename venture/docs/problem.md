@@ -4,13 +4,21 @@ Draft, 19 Dec 2026; the founder's own rounds are from 20 Dec 2026. Every number 
 
 ## The problem statement (current version)
 
-**v4, after round 3 (20 Dec 2026):** Independent shop owners with 1-3 outlets deal with bookkeeping every day (sales, expenses, invoices and payments). Who does the work is unconfirmed: the founder's hypothesis is that some owners record it themselves in Excel or on paper, others use a part-time bookkeeper, and an accountant may be hired for monthly closing, reporting or tax filing; the interviews confirm who does what and what is outsourced. The owner's time is unmeasured (hypothesis 5-10 hours a week; earlier estimate 6-10 hours a month). Losing money through mistakes is a hypothesis with causes to check (missed supplier payments, late payment fees, wrong entries, duplicate payments, cash-flow tracking errors); no amount is claimed.
+**v5, after the interviews (20 Dec 2026, approved by the founder):** Independent shop owners with 1-3 outlets manage bookkeeping through a combination of employee data entry, owner verification and accountant review.
+
+Across the 10 interviews, daily sales recording generally appeared to be working well. The main difficulty occurs at month-end: combining outlet records, matching bank transactions, finding missing receipts and preparing financial summaries. The time spent on these tasks has not yet been measured.
+
+Three interviewed owners reported paying approximately PKR 12,000-15,000 per month for accounting services.
+
+Whether owners would share records with a new AI-assisted bookkeeping service remains untested. Before sharing, they would want to evaluate the provider's experience, references, confidentiality practices and access controls.
+
+**Evidence limitation:** These findings reflect the interviewed participants and should not be generalized to all independent retail businesses.
 
 The four parts, separated:
 - **Who:** independent shop owners with 1-3 outlets
-- **How often:** daily (sales, expenses, invoices, payments)
-- **How badly:** unmeasured; hypothesis 5-10 hours a week (an earlier estimate said 6-10 hours a month); possible losses are to be checked, with no amount claimed
-- **What now:** Excel, paper registers, basic software; who does the work (owner, part-time bookkeeper or accountant) is a hypothesis the interviews confirm
+- **How often:** daily entries; month-end close
+- **How badly:** hours unmeasured; month-end consolidation and reconciliation are the slow part
+- **What now:** employee entry, owner verification and accountant review; three owners pay an accountant PKR 12,000-15,000 a month
 
 The earlier AI rounds (19 Dec, rows below the founder's v1 in the history) were built on an AI-written v1; they are kept for reference.
 
@@ -24,6 +32,7 @@ The founder's own v1 was written on 20 Dec 2026. The rows below it (v1-v4) are e
 | v2 (20 Dec) | Hours: the owner's own time only, unmeasured (5-10 h/week hypothesis vs 6-10 h/month earlier estimate). Money loss: marked unknown. Who does the work: owner vs accountant made explicit. | Sharper: no figure is asserted as measured, and the open parts say they are open. |
 | v3 (20 Dec) | Money loss is now a hypothesis with the causes the interviews will check (missed payments, late fees, wrong entries, duplicates, cash-flow errors), and no amount is claimed. | The founder refused to assert losses without evidence; the statement says what will be checked, not what is believed. |
 | v4 (20 Dec) | Who does the work is now a hypothesis (owner / part-time bookkeeper / accountant for closing, reporting, tax) to confirm in interviews. | No part of the statement claims unverified customer evidence as fact any more. |
+| v5 (20 Dec, approved) | The founder's v5, after 10 interviews: employee entry + owner verification + accountant review; daily recording works; month-end is the difficulty with hours unmeasured; three owners pay PKR 12,000-15,000; sharing with a new AI service is untested, with the trust criteria named; an evidence limitation. | Written from the two syntheses and approved by the founder. |
 | v1 (AI draft, 19 Dec) | "Small businesses hate bookkeeping and lose money because of it." | **AI draft, not the founder's hand-written v1:** the founder must own or rewrite this line. Too vague to test: no who, no frequency, no number |
 | v2 | "Owners of small shops spend a lot of time on their books every month and fall behind." | Named who (shop owners), added frequency (monthly) and a direction (behind); still no number, and "a lot" is untestable |
 | v3 | "Owners of independent shops with 1-3 outlets spend 6-10 hours a month on their books or pay a part-time bookkeeper, and often find out about cash problems too late." | Added numbers a person can report, and two outcomes (hours or money paid; late cash problems); "too late" needs a measure |
