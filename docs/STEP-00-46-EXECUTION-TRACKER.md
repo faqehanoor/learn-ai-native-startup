@@ -274,12 +274,12 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Status:** IMPLEMENTED, NOT VERIFIED (Better Auth integration in progress; Meta app absent)
 - **Requirements / acceptance:** Better Auth + organization plugin (owner/reviewer/viewer, invitations) in the Worker; one tenant module; role checks in code on every tool/process start; approval links need the named reviewer; `/api/v1`; WhatsApp channel that cannot escalate; cross-tenant tests; three live break-in attempts.
 - **Existing implementation and evidence:** tenant module + memberships + API; one role table; reviewer-bound approval links; WhatsApp signature/one-time-code logic with tests; tenant wall deployed and verified on staging (A sees only A, `?companyId` ignored, viewer 403, no session 401); Better Auth tables and `auth.integration.test.ts` exist (in progress by another session).
-- **Work still required (agent):** get `test/auth.integration.test.ts` green (the active organization is cleared by Better Auth when a non-member org is requested; the test must restore it); ensure the deployed Worker actually runs Better Auth.
+- **Work still required (agent):** deploy the Better Auth worker entry when the founder approves it (needs the two Worker secrets set by the founder).
 - **Dependencies:** step 19.
-- **Changes made this session:** see below (auth test investigation and fix in progress).
-- **Tests and verification:** wall tests 5/5 on real Neon (4 RED broken, 5 GREEN restored); the Better Auth integration test (`test/auth.integration.test.ts`, real sessions, organizations, invitations, roles and the tenant wall on the Neon dev branch) is now green in the full suite run of 21 Dec 01:02 (237 passed, 0 failed).
-- **Blockers:** Meta app / WhatsApp test number / business verification; real session deploy.
-- **Human tasks:** Meta app + test number + webhook + business verification; three live break-in attempts; practice; reflection; tag `step-20-done`.
+- **Changes made this session:** see below (auth test investigation; the three break-in attempts run and recorded).
+- **Tests and verification:** wall tests 5/5 on real Neon (4 RED broken, 5 GREEN restored); the Better Auth integration test (`test/auth.integration.test.ts`, real sessions, organizations, invitations, roles and the tenant wall on the Neon dev branch) is now green in the full suite run of 21 Dec 01:02 (237 passed, 0 failed); **the three live break-in attempts passed on staging (21 Dec)**: a changed URL -> 403 `wrong-company`; a body/header naming company B -> ignored, B got 0 governed rows and empty usage; a document claiming company B -> treated as data for A, B unchanged.
+- **Blockers:** the Better Auth worker entry is not deployed; the Meta app / WhatsApp test number / business verification is not set up.
+- **Human tasks:** deploy the auth worker with your secrets and approve it; Meta app + test number + webhook + business verification; practice; reflection; tag `step-20-done`.
 
 ### Step 21 - Your Product as an MCP Connector
 - **Status:** IMPLEMENTED, NOT VERIFIED in real hosts

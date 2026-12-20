@@ -1,0 +1,37 @@
+# Step 23: Long Work in the Chat: Tasks, Events and Confirmations
+
+**Done when (drafted with my AI, confirm it is yours):** `start_close` starts the step 19 Workflow with the tenant envelope and returns a task handle at once, `tasks/get` and the `get_job_status` fallback report the same status for the caller's own company only, events go through a queue to subscribers of the same company and carry no record contents, `approve_close` asks for confirmation and changes nothing until it gets one, a sealed `requestState` replayed by another person, for another company, with changed arguments or after expiry is refused, the two-call fallback works, and a reviewer demoted mid-run stops the Workflow before the approval.
+
+## What I did (with my AI, 20 Dec 2026)
+
+- `src/tasks/tasks.ts`: the task service. The Workflow's stable process id is the task handle; `start_close` returns a handle at once; `tasks/get` refuses any handle not prefixed with the caller's company (not found, never confirming another company's task exists); `get_job_status` is the fallback by period; `cancel` stops it. Status maps the Workflow state (running → working, waiting → input_required, done → completed, timed-out/stopped → failed). The current role is re-read before starting.
+- `src/events/events.ts`: the strict event schema (ids and a fixed summary only), `closeEventFor(state)`, a queue, and a bus that delivers each event only to subscribers of the event's company. Publishing never waits on a subscriber.
+- `src/confirmations/confirmations.ts`: canonical argument hashing, an HMAC-sealed `requestState` bound to company, person, tool, arguments and expiry; one-time claim; the six-digit two-call fallback; and the person's current role re-checked at the moment of deciding.
+- `src/workflow/monthly-close.ts`: `stopped` status, `startedBy` on the state, `cancel`, and `reviewed(..., reviewer)` re-checking the reviewer's authority before the delivery step (a removed or demoted reviewer stops it with a reason).
+- `src/tools/registry.ts`: `start_close`, `get_job_status`, and `approve_close` now returns a confirmation request first and acts only with the sealed state or the fallback code. `callTool` catches errors and returns a coded refusal instead of crashing the handler.
+- `src/mcp/server.ts`: `tasks/get` and `tasks/cancel`.
+- `docs/long-work.md`: the long work, the events, every irreversible action with its question, and three TO CONFIRM decisions.
+- Tests in `test/long-work/` (8): handle at once with the tenant envelope; same status from both paths and nothing for company B; events only to the same company, after drain, with no contents; the strict event schema; confirmation first and nothing approved before it; replay by another person/company/arguments/after expiry, a forged seal and a reused code; the two-call fallback; demotion mid-run stops before delivery.
+
+## What is not proven yet
+
+- No real host run: the Tasks, Events and elicitation flows have not been exercised in Claude or ChatGPT, so no `claude.png` / `chatgpt.png` exists.
+- The queue is in memory; the Cloudflare Queue and the Durable Object-backed confirmation store are deploy-time pieces.
+
+## NEEDS HUMAN (exactly what I must do)
+
+1. Decide the three TO CONFIRM items in `docs/long-work.md` and log them.
+2. Deploy to staging, start a long job, follow it, and approve it through the confirmation in Claude and ChatGPT; note which fallback each app needed; save `claude.png` and `chatgpt.png`.
+3. Practice questions; commit, tag `step-23-done`, push.
+
+## Gilsdorf rounds
+
+- **Round 1 (my AI's review of this step's work): 9/10.** Strong: sealed state bound to everything that matters and claimed once, the task cannot be read across companies, events carry no contents, and the mid-run demotion is tested. Below 10: no host run, and the React/screen choice from step 22 still affects how the confirmation is shown.
+
+## Practice questions
+
+Pending: to be answered on my own.
+
+## Reflection
+
+Pending: three lines in my own words.

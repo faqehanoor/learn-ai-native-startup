@@ -1,0 +1,45 @@
+# Step 25: Measure Before Launch
+
+**Done when (drafted with my AI, confirm it is yours):** `metrics.md` defines activation, Day 7 and Day 30 retention, revenue and referral with targets and false positives, committed before any user; usage rows carry one correlation id per job and are written by the worker, the Workflow and the MCP server, under forced row-level security; the weekly report runs and shows the share of jobs accepted without correction; and the Sean Ellis survey is ready, with answers stored without personal details.
+
+## What I did (with my AI, 20 Dec 2026)
+
+- `src/usage/usage.ts`: the strict usage row (company, job, correlation id, kind, model, tokens in and out, cost, review minutes, accepted or corrected), a store interface with the same company filter the Neon RLS policy enforces, `recordUsage` (the company comes from the caller; a row input carrying a `companyId` is refused), `newCorrelationId`, and `verifiedAutonomyRate` over judged work only.
+- `src/usage/weekly-report.ts`: a pure weekly report - active companies, jobs, cost per job, the accepted-without-correction share and Day 7 / Day 30 retention by weekly cohort - and its printer.
+- `scripts/weekly-report.ts`: prints the report from a JSON file of anonymized rows.
+- `migrations/0003_usage.sql`: the `usage` table with forced row-level security, the company policy, the Worker grants and two indexes.
+- Tests in `test/usage/usage.test.ts` (6): one row per model call sharing one correlation id; a company reads only its own rows; a company id in the input is refused; the verified autonomy rate (130/200 = 65%); the report on fifty made-up jobs (3 companies, 50 jobs, cost per job, 88.9% accepted, one cohort with Day 7 = 2 and Day 30 = 1); and the printed report.
+- `venture/docs/metrics.md`: definitions and **proposed** targets (marked), false positives, and the date rule. The targets are mine to set: they are marked PROPOSED until I confirm them.
+- `venture/docs/sean-ellis-survey.md`: the three questions, when it is sent, and how answers are stored with company and role but no name or contact details.
+
+## What is not proven yet
+
+- The report has run on made-up jobs only: the real baseline starts with the first pilot.
+- `usage` has not run against Neon; the RLS integration test needs my Neon branch.
+- The correlation id is carried in the MCP logs and the usage rows; the worker and Workflow stores do not yet record it on every line.
+
+## NEEDS HUMAN (exactly what I must do)
+
+1. Confirm or change the proposed targets in `metrics.md` and commit it **before** the first user.
+2. Apply `migrations/0003_usage.sql` on the Neon branch; deploy.
+3. Run the weekly report on the dev branch and keep the output.
+4. Practice questions; commit, tag `step-25-done`, push.
+
+## Gilsdorf rounds
+
+- **Round 1 (my AI's review of this step's work): 8/10.** Strong: the report is pure and tested with fifty made-up jobs, the usage row can't carry a company, and the targets are marked as proposals instead of being silently chosen for me. Below 10: the targets are not confirmed, the correlation id is not yet on every line, and the Neon run is missing.
+
+## Practice questions
+
+Pending: to be answered on my own.
+
+## Predictions before the data (to fill with my co-founder)
+
+- Activation: _pending_
+- Day 7 / Day 30 retention: _pending_
+- Revenue: _pending_
+- Referral: _pending_
+
+## Reflection
+
+Pending: three lines in my own words.
