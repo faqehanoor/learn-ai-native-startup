@@ -13,12 +13,11 @@
 
 ## What is not proven yet
 
-- The product's own Workflow with Neon records has not run for real on the dev branch, no Queue, Cron Trigger or DLQ ran (outside the reduced scope), and there is no `workflow.png`. (The `monthly-close` Workflow itself did run live on staging - see the update below.)
+- Verified on 20 Dec against the real Neon dev branch (see the update below). Still open: a Queue, Cron Trigger or DLQ (outside the reduced scope); the run is local (the product classes) with real Neon, not inside the deployed Cloudflare Workflow; the Workflow's own step state is the platform's, not a Neon table. `workflow.png` exists and is pushed.
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Run the product's own Workflow once for a made-up company on the dev branch (the `monthly-close` Workflow already ran live on staging), approve as the reviewer, and save the step history as `workflow.png`.
-2. Commit, tag `step-19-done`, push (practice questions 12/12 and the reflection are done).
+1. Commit this verification (the new test, the receipt and this `NOTES.md`), tag it, and push - I do it in GitHub Desktop. Both earlier items are done: `workflow.png` is pushed with `step-19-done` at `b64dfad`.
 
 ## Gilsdorf rounds
 
@@ -35,6 +34,13 @@ Missed: none
 - Live runs with the stable id: a duplicate start returned `created:false` (**no second instance**); an approved close **completed**; an unapproved one completed with `timedOut:true`; one was **terminated**; `instances describe` showed the steps and the waiting state; the instance list was emptied afterwards.
 - Finding: the platform refuses `:` in an instance id (`instance.invalid_id`), so `company:<id>:close:<period>` maps to `company-<id>-close-<period>` (recorded in the decision log).
 - **Still NOT done:** the product's own Workflow implementation with Neon records, `workflow.png`, and a Queue, Cron or DLQ (outside the approved reduced scope). Practice questions (12/12) and reflection: done.
+
+## Update (20 Dec 2026): the product Workflow verified on the real Neon dev branch
+
+- Ran `test/workflow-neon.integration.test.ts` in `venture/product` against the Neon dev branch: the owner connection for setup and verification reads, and `ledger_worker` for the Workflow's own writes under forced row-level security. Command: `node --env-file=.env node_modules/vitest/vitest.mjs run test/workflow-neon.integration.test.ts`. No credential is printed or written anywhere.
+- **8 of 8 pass.** They prove: the `MonthlyClose` Workflow runs end to end and its case records land in Neon under the right company and period; every record has two times and a server-assigned origin (reported for an email, observed for the system); a decision is recorded before the delivery it precedes; a rejected review goes back to waiting-owner; a silent review ends timed-out; a reviewer without authority stops the close; a failed step is retried on restart and a saved step never runs twice; a brand-new `CaseFile` with no chat history resumes the matter from the file alone; an email's text is stored as reported data and never followed; a correction supersedes without editing; and one company cannot read or write another's matter.
+- The receipt `neon-verification.txt` shows the passing run and the rows the owner connection read just after it, before cleanup: company A (2026-09: 3 records; 2026-11: 5) and company B (2026-11: 7), with their origins. Every row is made up, marker-prefixed (`step19-verify-`) and deleted by the test's `afterAll`.
+- **Limits:** this runs the product classes locally against real Neon, not inside the deployed Cloudflare Workflow (the deployed `monthly-close` uses a fake ledger and no Neon); Queue, Cron and DLQ are still outside the reduced scope; the Workflow's own step state is the platform's (memory in the test), not a Neon table; the approval's authority check is a stand-in callback, since the real membership wiring is the tenant module's.
 
 ## What I would do differently
 
