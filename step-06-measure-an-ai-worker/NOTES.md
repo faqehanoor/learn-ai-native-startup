@@ -19,6 +19,15 @@
 
 Test results, 20 Dec 2026: **76 passed**, typecheck clean. One test failed first on 19 Dec (my own arithmetic: the cost assertion expected $0.003000, the true frontier total is $0.005750); I corrected the test, not the code.
 
+## Update (21 Dec 2026): the founder's review of the golden answers
+
+- **C09 changed from `4000` to `ASK`** by the founder: the counter sales may already be recorded, or the money may be the owner's.
+- **C04 changed from `4000` to `ASK` and C15 from `5100` to `ASK` on the accountant's advice** (the accountant has reviewed but not signed; `golden/README.md` records the sign-off as pending): a POS settlement is not a sale, and a card payment must be matched to the supplier invoice first.
+- **C17 and C18 questions** stay open for the accountant in `golden/README.md`.
+- **The chart stays at six accounts.** The seven proposed accounts are design-only in `venture/toolkit/tiny-worker/docs/proposed-chart-of-accounts.md` (2100 is marked accountant review pending).
+- **Held-out cases:** C04 changed on domain advice, before seeing any worker result on it; the other held-out cases are untouched. The held-out score in `eval-report.md` is now stale and must be re-run.
+- The three decisions are rows in `venture/docs/decision-log.md` (who decided left for the founder to fill).
+
 ## What is not proven yet
 
 - The golden answers are the founder's judgment, not a qualified accountant's: the sign-off in `golden/README.md` is open.

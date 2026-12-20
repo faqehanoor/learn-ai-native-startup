@@ -26,6 +26,18 @@ themselves; an AI that fills them would grade itself.
 - [ ] All twenty `expected` fields filled by me, not by an AI
 - [ ] Expert reviewed every row: role, date (no personal details in this repo)
 
-State on 20 Dec 2026: the twenty answers in `cases.jsonl` are the founder's own judgment calls (recorded in the chat and `step-06-measure-an-ai-worker/NOTES.md`), not an accountant's review. No box above is ticked by an AI, and the expert line stays open until a qualified accountant reviews the rows - especially C04, C09, C17, C18 and C20.
+State on 21 Dec 2026: the answers include changes on an accountant's advice. The
+accountant has reviewed but has **not signed** - no role, date or "20 rows
+reviewed" is recorded in this repo yet.
 
-Expert sign-off: ________________ (role, date)
+Expert sign-off: ________________ (role, date) - **PENDING**
+
+## Changes (21 Dec 2026)
+
+- C04 `POS CARD SETTLEMENT 8,640.00 CR`: `4000` -> `ASK` (a settlement is not a sale; C04 is held out and was decided before any worker result).
+- C15 `CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR`: `5100` -> `ASK` (match the supplier invoice first; the chart has no payable account).
+- C09 `CASH DEPOSIT FROM COUNTER 1,500.00 CR`: `4000` -> `ASK` (the founder: the sales may already be recorded, or the money may be the owner's).
+
+The chart stays at six accounts. The seven proposed accounts (design approval only)
+are in `docs/proposed-chart-of-accounts.md`; 2100 Sales Tax Payable is marked
+accountant review pending. Open for the accountant: C17 (internet) and C18 (cleaning).

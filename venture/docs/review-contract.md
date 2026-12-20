@@ -43,4 +43,4 @@ The signer must be a qualified person: the committed expert, a paid review by a 
 ## Signatures
 
 - Founder (human:founder), date: 20 Dec 2026  (signed: yes)
-- Expert (role), date: 20 Dec 2026  (signed: yes )
+- Expert (role), date: -  (signed: no - awaiting a committed expert)
