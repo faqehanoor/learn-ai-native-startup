@@ -11,6 +11,9 @@ type OpenAiToolCall = {
   id: string;
   type: "function";
   function: { name: string; arguments: string };
+  // Gemini's OpenAI-compatible endpoint puts a thought_signature here; it must be
+  // sent back on the next turn or the follow-up request is rejected (400).
+  extra_content?: Record<string, unknown>;
 };
 
 export type OpenAiMessage =
@@ -48,6 +51,7 @@ export function toOpenAiMessages(system: string, messages: Message[]): OpenAiMes
             id: block.id,
             type: "function",
             function: { name: block.name, arguments: JSON.stringify(block.input) },
+            ...(block.extra_content ? { extra_content: block.extra_content } : {}),
           });
         }
       }
@@ -129,7 +133,13 @@ export function fromOpenAiReply(body: OpenAiReplyBody): Reply {
     if (!call.function || typeof call.function.name !== "string") {
       throw new Error("The model sent a tool call without a function name.");
     }
-    content.push({ type: "tool_use", id: call.id, name: call.function.name, input: parseArguments(call) });
+    content.push({
+      type: "tool_use",
+      id: call.id,
+      name: call.function.name,
+      input: parseArguments(call),
+      ...(call.extra_content ? { extra_content: call.extra_content } : {}),
+    });
   }
 
   const stopReason =
@@ -146,6 +156,42 @@ export function fromOpenAiReply(body: OpenAiReplyBody): Reply {
   };
 }
 
+// A 429 or a 5xx is the provider's problem, not the worker's: waiting and trying
+// again is cheaper than throwing the case away. Retry-After wins when the provider
+// sends it, because it knows when its window resets; otherwise the wait doubles
+// each time. A wait longer than maxDelayMs is refused instead of blocking the run.
+export type RetryOptions = {
+  // Total attempts, including the first one. 1 disables retrying.
+  maxAttempts?: number;
+  baseDelayMs?: number;
+  maxDelayMs?: number;
+  // Injectable for tests; defaults to a real timer.
+  sleep?: (ms: number) => Promise<void>;
+};
+
+const DEFAULT_RETRY: Required<Omit<RetryOptions, "sleep">> = {
+  maxAttempts: 4,
+  baseDelayMs: 1_000,
+  maxDelayMs: 60_000,
+};
+
+// Retry-After is either a number of seconds or an HTTP date. Anything else is ignored.
+export function parseRetryAfter(value: string | null, now = Date.now()): number | undefined {
+  if (value === null) return undefined;
+  const trimmed = value.trim();
+  if (trimmed.length === 0) return undefined;
+  if (/^\d+(\.\d+)?$/.test(trimmed)) return Math.round(Number(trimmed) * 1_000);
+  const date = Date.parse(trimmed);
+  if (Number.isNaN(date)) return undefined;
+  return Math.max(0, date - now);
+}
+
+function isRetryable(status: number): boolean {
+  return status === 408 || status === 429 || status >= 500;
+}
+
+const realSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
 // A model is still just a function: request in, one reply out. This one speaks the
 // OpenAI chat-completions API, so any approved provider with that shape can be used.
 export function openaiCompatibleModel(opts: {
@@ -155,6 +201,8 @@ export function openaiCompatibleModel(opts: {
   maxTokens?: number;
   // Optional provider slugs to avoid (OpenRouter's provider.ignore).
   ignoreProviders?: string[];
+  // Defaults to four attempts with a doubling wait; false turns retrying off.
+  retry?: RetryOptions | false;
 }): Model {
   const baseUrl = opts.baseUrl.trim().replace(/\/+$/, "");
   // The URL is parsed, not just pattern-matched: a half-typed value should fail here
@@ -180,30 +228,59 @@ export function openaiCompatibleModel(opts: {
     );
   }
 
-  return async ({ system, messages, tools }) => {
-    const response = await fetch(`${baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${opts.apiKey}`,
-      },
-      body: JSON.stringify({
-        model: opts.model,
-        max_tokens: opts.maxTokens ?? 1024,
-        messages: toOpenAiMessages(system, messages),
-        tools: toOpenAiTools(tools),
-        tool_choice: "auto",
-        // Only sent when asked for: providers to avoid, e.g. one that keeps returning 429.
-        ...(opts.ignoreProviders && opts.ignoreProviders.length > 0
-          ? { provider: { ignore: opts.ignoreProviders } }
-          : {}),
-      }),
-    });
-    if (!response.ok) {
-      // The body is never included: it can echo headers or keys. The status is enough to act on.
-      throw providerHttpError("OpenAI-compatible", response);
-    }
+  const retry = opts.retry === false ? undefined : { ...DEFAULT_RETRY, ...opts.retry };
+  const sleep = retry?.sleep ?? realSleep;
+  const maxAttempts = retry?.maxAttempts ?? 1;
+  // Reasoning models (Gemini 3 and 4, for example) spend part of this budget on
+  // hidden thinking before they answer. 1024 truncated whole answers in the step 6
+  // eval, so leave headroom; the loop's turn and dollar caps still bound the run.
+  const maxTokens = opts.maxTokens ?? 4096;
 
-    return fromOpenAiReply((await response.json()) as OpenAiReplyBody);
+  return async ({ system, messages, tools }) => {
+    const requestBody = JSON.stringify({
+      model: opts.model,
+      max_tokens: maxTokens,
+      messages: toOpenAiMessages(system, messages),
+      tools: toOpenAiTools(tools),
+      tool_choice: "auto",
+      // Only sent when asked for: providers to avoid, e.g. one that keeps returning 429.
+      ...(opts.ignoreProviders && opts.ignoreProviders.length > 0
+        ? { provider: { ignore: opts.ignoreProviders } }
+        : {}),
+    });
+
+    for (let attempt = 1; ; attempt += 1) {
+      const response = await fetch(`${baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${opts.apiKey}`,
+        },
+        body: requestBody,
+      });
+      if (response.ok) {
+        return fromOpenAiReply((await response.json()) as OpenAiReplyBody);
+      }
+
+      // The body is never included: it can echo headers or keys. The status is enough to act on.
+      if (!isRetryable(response.status) || attempt >= maxAttempts) {
+        throw providerHttpError("OpenAI-compatible", response);
+      }
+
+      // The body is not read, so release the connection before waiting.
+      await response.body?.cancel().catch(() => {});
+
+      const retryAfterMs = parseRetryAfter(response.headers.get("retry-after"));
+      // A wait longer than we are willing to block for means this run should stop,
+      // not sit for an hour: the caller can decide when to try again.
+      if (retryAfterMs !== undefined && retryAfterMs > (retry?.maxDelayMs ?? DEFAULT_RETRY.maxDelayMs)) {
+        throw providerHttpError("OpenAI-compatible", response);
+      }
+      const backoff = Math.min(
+        retry?.maxDelayMs ?? DEFAULT_RETRY.maxDelayMs,
+        (retry?.baseDelayMs ?? DEFAULT_RETRY.baseDelayMs) * 2 ** (attempt - 1),
+      );
+      await sleep(retryAfterMs ?? backoff);
+    }
   };
 }

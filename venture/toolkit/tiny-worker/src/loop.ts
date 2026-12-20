@@ -1,6 +1,9 @@
 // The agent loop: call the model, run any tool it asks for, send the result back,
 // and stop on the model's answer, the turn cap or the dollar cap - whichever comes first.
 // The caps are our code, so a confused model cannot run forever or spend without end.
+// The dollar cap is a post-call threshold: it is checked after each call, so one call
+// can carry the total past it (by at most that call's cost); it then stops the run
+// before the next call. max_tokens bounds a single call's overshoot.
 
 import type { Message, ToolSchema } from "./types.js";
 import type { Model } from "./model.js";
@@ -89,7 +92,8 @@ export async function runWorker(opts: {
       return { answer: "", stopReason: reply.stop_reason, trace, costMicroUsd };
     }
 
-    // Check the dollar cap before the next call, never after spending more.
+    // Check the dollar cap after each call: the run stops before the next call,
+    // so at most the call just made can overshoot the cap.
     if (costMicroUsd >= dollarCapMicroUsd) {
       return { answer: "", stopReason: "dollar_cap", trace, costMicroUsd };
     }

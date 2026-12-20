@@ -6,6 +6,7 @@ import { runWorker } from "../src/loop.js";
 import {
   fromOpenAiReply,
   openaiCompatibleModel,
+  parseRetryAfter,
   toOpenAiMessages,
   toOpenAiTools,
   type OpenAiReplyBody,
@@ -278,7 +279,7 @@ describe("the OpenAI-compatible adapter", () => {
           }),
       ),
     );
-    const model = openaiCompatibleModel({ apiKey: FAKE_KEY, baseUrl: BASE_URL, model: MODEL });
+    const model = openaiCompatibleModel({ apiKey: FAKE_KEY, baseUrl: BASE_URL, model: MODEL, retry: false });
 
     const error = await model({ system: "s", messages: [], tools: [] }).catch((caught: unknown) => caught);
 
@@ -286,6 +287,159 @@ describe("the OpenAI-compatible adapter", () => {
     expect((error as Error).message).toContain("429");
     expect((error as Error).message).not.toContain(FAKE_KEY);
     expect((error as Error).message).not.toContain(bodySecret);
+  });
+
+  it("waits and retries a 429, then returns the next reply", async () => {
+    const waits: number[] = [];
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        calls += 1;
+        if (calls === 1) return jsonResponse({ error: "rate limited" }, 429);
+        return jsonResponse(textBody);
+      }),
+    );
+    const model = openaiCompatibleModel({
+      apiKey: FAKE_KEY,
+      baseUrl: BASE_URL,
+      model: MODEL,
+      retry: { sleep: async (ms) => void waits.push(ms) },
+    });
+
+    const reply = await model({ system: "s", messages: [], tools: [] });
+
+    expect(calls).toBe(2);
+    expect(waits).toEqual([1_000]);
+    expect(reply.content[0]).toEqual({ type: "text", text: textBody.choices[0].message.content });
+  });
+
+  it("honours Retry-After on a 429 instead of the doubling wait", async () => {
+    const waits: number[] = [];
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        calls += 1;
+        if (calls === 1) {
+          return new Response("", { status: 429, headers: { "retry-after": "7" } });
+        }
+        return jsonResponse(textBody);
+      }),
+    );
+    const model = openaiCompatibleModel({
+      apiKey: FAKE_KEY,
+      baseUrl: BASE_URL,
+      model: MODEL,
+      retry: { sleep: async (ms) => void waits.push(ms) },
+    });
+
+    await model({ system: "s", messages: [], tools: [] });
+
+    expect(calls).toBe(2);
+    expect(waits).toEqual([7_000]);
+  });
+
+  it("gives up after maxAttempts retries and keeps the status in the error", async () => {
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        calls += 1;
+        return jsonResponse({ error: "unavailable" }, 503);
+      }),
+    );
+    const model = openaiCompatibleModel({
+      apiKey: FAKE_KEY,
+      baseUrl: BASE_URL,
+      model: MODEL,
+      retry: { maxAttempts: 3, sleep: async () => {} },
+    });
+
+    const error = await model({ system: "s", messages: [], tools: [] }).catch((caught: unknown) => caught);
+
+    expect(calls).toBe(3);
+    expect((error as Error).message).toContain("503");
+  });
+
+  it("stops rather than blocking when Retry-After is longer than the cap", async () => {
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        calls += 1;
+        return new Response("", { status: 429, headers: { "retry-after": "3600" } });
+      }),
+    );
+    const model = openaiCompatibleModel({
+      apiKey: FAKE_KEY,
+      baseUrl: BASE_URL,
+      model: MODEL,
+      retry: { sleep: async () => {} },
+    });
+
+    const error = await model({ system: "s", messages: [], tools: [] }).catch((caught: unknown) => caught);
+
+    expect(calls).toBe(1);
+    expect((error as Error).message).toContain("429");
+  });
+
+  it("does not retry a 400, which is the request's fault", async () => {
+    let calls = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        calls += 1;
+        return jsonResponse({ error: "bad request" }, 400);
+      }),
+    );
+    const model = openaiCompatibleModel({
+      apiKey: FAKE_KEY,
+      baseUrl: BASE_URL,
+      model: MODEL,
+      retry: { sleep: async () => {} },
+    });
+
+    await expect(model({ system: "s", messages: [], tools: [] })).rejects.toThrow(/400/);
+    expect(calls).toBe(1);
+  });
+
+  it("reads Retry-After as seconds or as an HTTP date, and ignores junk", () => {
+    const now = Date.UTC(2026, 11, 20, 12, 0, 0);
+    expect(parseRetryAfter("12", now)).toBe(12_000);
+    expect(parseRetryAfter("Sun, 20 Dec 2026 12:00:30 GMT", now)).toBe(30_000);
+    expect(parseRetryAfter("later", now)).toBeUndefined();
+    expect(parseRetryAfter(null, now)).toBeUndefined();
+  });
+
+  it("keeps a tool call's extra_content (Gemini's thought_signature) and sends it back on the next turn", () => {
+    const signature = { google: { thought_signature: "sig-abc" } };
+    const reply = fromOpenAiReply({
+      choices: [
+        {
+          finish_reason: "tool_calls",
+          message: {
+            content: null,
+            tool_calls: [
+              {
+                id: "c1",
+                type: "function",
+                function: { name: "lookupCategories", arguments: '{"business":"Sunrise Bakery"}' },
+                extra_content: signature,
+              },
+            ],
+          },
+        },
+      ],
+      usage: { prompt_tokens: 10, completion_tokens: 5 },
+    });
+    expect(reply.content[0]).toMatchObject({ type: "tool_use", extra_content: signature });
+    const sent = toOpenAiMessages("sys", [
+      { role: "assistant", content: reply.content },
+      { role: "user", content: [{ type: "tool_result", tool_use_id: "c1", content: "[]" }] },
+    ]);
+    const assistant = sent[1] as { tool_calls?: Array<{ extra_content?: unknown }> };
+    expect(assistant.tool_calls?.[0]?.extra_content).toEqual(signature);
   });
 
   it("refuses tool arguments that are not JSON", async () => {
@@ -471,5 +625,21 @@ describe("the loop with the OpenAI-compatible adapter", () => {
 
     expect(result.stopReason).toBe("dollar_cap");
     expect(result.trace).toHaveLength(1);
+  });
+
+  it("never puts the key in an error, even when the provider echoes it", async () => {
+    const reply = () =>
+      new Response(JSON.stringify({ error: { message: `invalid key ${FAKE_KEY}` } }), {
+        status: 401,
+        headers: { "content-type": "application/json" },
+      });
+    vi.stubGlobal("fetch", vi.fn(async () => reply()));
+    const model = openaiCompatibleModel({ apiKey: FAKE_KEY, model: MODEL, baseUrl: BASE_URL, retry: false });
+    const error = (await model({ system: "s", messages: [{ role: "user", content: "hi" }], tools: [] }).catch(
+      (e: Error) => e,
+    )) as Error;
+    expect(error).toBeInstanceOf(Error);
+    expect(error.message).not.toContain(FAKE_KEY);
+    expect(error.message).toContain("401");
   });
 });
