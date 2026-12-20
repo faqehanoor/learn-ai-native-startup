@@ -1,0 +1,253 @@
+import { z } from "zod";
+import type { Caller } from "../core/context.js";
+import { Refused } from "../core/errors.js";
+import { can, type Action, type Role } from "../core/roles.js";
+import type { MembershipStore } from "../tenant/memberships.js";
+import { memoryMemberships, type Membership } from "../tenant/memberships.js";
+import type { AccountRow, LedgerPort, TransactionRow } from "./port.js";
+
+const entrySchema = z
+  .object({
+    date: z.string(),
+    description: z.string(),
+    amountMinor: z.bigint(),
+    currency: z.string(),
+    category: z.string(),
+  })
+  .strict();
+
+// Strict objects: a company id in a command is refused, not ignored.
+export const commandSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("post_entries"), entries: z.array(entrySchema).min(1) }).strict(),
+  z.object({ kind: z.literal("close_period"), period: z.string() }).strict(),
+  z.object({ kind: z.literal("approve"), intentId: z.string() }).strict(),
+]);
+export type Command = z.infer<typeof commandSchema>;
+
+export type DoorOutcome =
+  | { status: "committed"; evidenceId: string; result: unknown }
+  | { status: "refused"; code: string; reason: string; decisionId: string }
+  | { status: "outcome_unknown"; intentId: string };
+
+export type DecisionRow = {
+  id: string;
+  companyId: string;
+  userId: string;
+  action: string;
+  outcome: "allowed" | "refused";
+  code?: string;
+  ksorVersions: string[];
+  at: string;
+};
+export type IntentRow = { id: string; companyId: string; action: string; key: string; at: string };
+export type EvidenceRow = { id: string; companyId: string; intentId: string | null; summary: string; at: string };
+
+export type DoorDeps = {
+  port: LedgerPort;
+  adapterFor: (companyId: string) => LedgerPort;
+  memberships: MembershipStore;
+  rules: { approvalThresholdMinor: bigint };
+  approvals: { add(companyId: string, intentId: string, by: string): Promise<void>; has(companyId: string, intentId: string): Promise<boolean> };
+  idempotency: {
+    claim(companyId: string, key: string): Promise<"new" | "done">;
+    complete(companyId: string, key: string, result: { result: unknown; evidenceId: string }): Promise<void>;
+    result(companyId: string, key: string): Promise<{ result: unknown; evidenceId: string } | undefined>;
+  };
+  decisions: { append(row: DecisionRow): Promise<void> };
+  intents: { append(row: IntentRow): Promise<IntentRow> };
+  evidence: { append(row: EvidenceRow): Promise<EvidenceRow> };
+  now: () => Date;
+  trace?: (event: string) => void;
+};
+
+/**
+ * The governed door (DSoR). Every command runs one pipeline, in order:
+ * identity (from the tenant module's caller), authority re-checked in the database,
+ * rules, approval when a rule demands one, idempotency, the decision recorded before
+ * any answer (refusals included), the intent recorded before any side effect, the
+ * port call, and the evidence. An unknown outcome is reported as OUTCOME_UNKNOWN,
+ * never as success or failure.
+ */
+export class Door {
+  private sequence = 0;
+
+  constructor(private readonly deps: DoorDeps) {}
+
+  /** Reads go through the same door and the same port, with the caller's company. */
+  async listAccounts(caller: Caller): Promise<AccountRow[]> {
+    await this.requireRole(caller, "read_books");
+    return this.deps.adapterFor(caller.companyId).listAccounts(caller);
+  }
+
+  async readTransactions(caller: Caller, period: string): Promise<TransactionRow[]> {
+    await this.requireRole(caller, "read_books");
+    return this.deps.adapterFor(caller.companyId).listTransactions(caller, period);
+  }
+
+  private async requireRole(caller: Caller, action: Action): Promise<Role> {
+    const role = await this.deps.memberships.roleOf(caller.userId, caller.companyId);
+    if (!role || !can(role, action)) throw new Refused("forbidden", `The ${role ?? "unknown"} role may not ${action}.`);
+    return role;
+  }
+
+  async execute(caller: Caller, rawCommand: unknown, idempotencyKey: string): Promise<DoorOutcome> {
+    const command = commandSchema.safeParse(rawCommand);
+    if (!command.success) {
+      const decisionId = await this.recordDecision(caller, "unknown", "refused", "invalid-command");
+      return {
+        status: "refused",
+        code: "invalid-command",
+        reason: "The command is not valid. A company id is never part of a command: the company comes from the caller.",
+        decisionId,
+      };
+    }
+
+    const parsed = command.data;
+    const action: Action = parsed.kind === "approve" ? "approve_close" : "post_entries";
+
+    // Authority re-checked in the database, not taken from the caller's word.
+    const role = await this.deps.memberships.roleOf(caller.userId, caller.companyId);
+    if (!role || !can(role, action)) {
+      const decisionId = await this.recordDecision(caller, action, "refused", "forbidden");
+      return { status: "refused", code: "forbidden", reason: `The ${role ?? "unknown"} role may not ${action}.`, decisionId };
+    }
+
+    if (parsed.kind === "approve") {
+      await this.deps.approvals.add(caller.companyId, parsed.intentId, caller.userId);
+      await this.recordDecision(caller, action, "allowed");
+      const evidence = await this.deps.evidence.append(this.evidenceRow(caller, parsed.intentId, "approval recorded"));
+      return { status: "committed", evidenceId: evidence.id, result: { approved: parsed.intentId } };
+    }
+
+    if (parsed.kind === "post_entries") {
+      const claimed = await this.deps.idempotency.claim(caller.companyId, idempotencyKey);
+      if (claimed === "done") {
+        const saved = await this.deps.idempotency.result(caller.companyId, idempotencyKey);
+        return { status: "committed", evidenceId: saved?.evidenceId ?? "replayed", result: saved?.result ?? null };
+      }
+
+      const total = parsed.entries.reduce((sum, entry) => sum + entry.amountMinor, 0n);
+      if (total >= this.deps.rules.approvalThresholdMinor && !(await this.deps.approvals.has(caller.companyId, idempotencyKey))) {
+        const decisionId = await this.recordDecision(caller, action, "refused", "approval-required");
+        return {
+          status: "refused",
+          code: "approval-required",
+          reason: "The amount is over the approval threshold and no reviewer has approved it.",
+          decisionId,
+        };
+      }
+    }
+
+    await this.recordDecision(caller, action, "allowed");
+    const intent = await this.deps.intents.append({
+      id: `intent-${++this.sequence}`,
+      companyId: caller.companyId,
+      action,
+      key: idempotencyKey,
+      at: this.deps.now().toISOString(),
+    });
+
+    try {
+      const adapter = this.deps.adapterFor(caller.companyId);
+      let result: unknown;
+      if (parsed.kind === "post_entries") {
+        this.deps.trace?.("port.postEntries");
+        result = await adapter.postEntries(caller, parsed.entries, idempotencyKey);
+      } else {
+        this.deps.trace?.("port.closePeriod");
+        await adapter.closePeriod(caller, parsed.period);
+        result = { closed: parsed.period };
+      }
+
+      const evidence = await this.deps.evidence.append(this.evidenceRow(caller, intent.id, "port call succeeded"));
+      if (parsed.kind === "post_entries") {
+        await this.deps.idempotency.complete(caller.companyId, idempotencyKey, { result, evidenceId: evidence.id });
+      }
+      return { status: "committed", evidenceId: evidence.id, result };
+    } catch {
+      // The call may or may not have happened. Never say success or failure.
+      return { status: "outcome_unknown", intentId: intent.id };
+    }
+  }
+
+  private async recordDecision(caller: Caller, action: string, outcome: "allowed" | "refused", code?: string): Promise<string> {
+    const id = `decision-${++this.sequence}`;
+    await this.deps.decisions.append({
+      id,
+      companyId: caller.companyId,
+      userId: caller.userId,
+      action,
+      outcome,
+      code,
+      ksorVersions: [], // no rule is admitted yet; a decision names only admitted rules
+      at: this.deps.now().toISOString(),
+    });
+    return id;
+  }
+
+  private evidenceRow(caller: Caller, intentId: string | null, summary: string): EvidenceRow {
+    return {
+      id: `evidence-${++this.sequence}`,
+      companyId: caller.companyId,
+      intentId,
+      summary,
+      at: this.deps.now().toISOString(),
+    };
+  }
+}
+
+/** In-memory stores with the same interfaces as their Neon tables; `events` records the order. */
+export function memoryDoorStores(events: string[]) {
+  const decisions: DecisionRow[] = [];
+  const intents: IntentRow[] = [];
+  const evidence: EvidenceRow[] = [];
+  const approvals: Array<{ companyId: string; intentId: string; by: string }> = [];
+  const idempotency = new Map<string, { result: unknown; evidenceId: string }>();
+
+  return {
+    memberships: (rows: Membership[]) => memoryMemberships(rows),
+    rules: (rules: { approvalThresholdMinor: bigint }) => rules,
+    approvals: () => ({
+      async add(companyId: string, intentId: string, by: string) {
+        approvals.push({ companyId, intentId, by });
+      },
+      async has(companyId: string, intentId: string) {
+        return approvals.some((row) => row.companyId === companyId && row.intentId === intentId);
+      },
+    }),
+    idempotency: () => ({
+      async claim(companyId: string, key: string): Promise<"new" | "done"> {
+        return idempotency.has(`${companyId}:${key}`) ? "done" : "new";
+      },
+      async complete(companyId: string, key: string, result: { result: unknown; evidenceId: string }) {
+        idempotency.set(`${companyId}:${key}`, result);
+      },
+      async result(companyId: string, key: string) {
+        return idempotency.get(`${companyId}:${key}`);
+      },
+    }),
+    decisions: () => ({
+      rows: decisions,
+      async append(row: DecisionRow) {
+        decisions.push(row);
+        events.push("decision");
+      },
+    }),
+    intents: () => ({
+      rows: intents,
+      async append(row: IntentRow) {
+        intents.push(row);
+        events.push("intent");
+        return row;
+      },
+    }),
+    evidence: () => ({
+      rows: evidence,
+      async append(row: EvidenceRow) {
+        evidence.push(row);
+        events.push("evidence");
+        return row;
+      },
+    }),
+  };
+}
