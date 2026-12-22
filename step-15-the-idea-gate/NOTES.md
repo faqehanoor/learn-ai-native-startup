@@ -1,5 +1,7 @@
 # Step 15: The Idea Gate
 
+**Defence 2 (recorded 22 Dec 2026):** https://youtu.be/VTIKpqjzJno
+
 **Done when (drafted with my AI, confirm it is yours):** `venture/docs/idea-gate.md` has the four gates with linked evidence for and against, the exit questions answered, my decision with what would reverse it, the vertical decision checked against interview evidence, and one thing I had missed; a second AI has reviewed it, Defence 2 is recorded, and the step is tagged `step-15-done`.
 
 ## What I did (with my AI, 19 Dec 2026)
@@ -23,9 +25,10 @@
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Record **Defence 2** (up to 5 minutes), and put the link at the top of this file.
+1. ~~Record **Defence 2** (up to 5 minutes), and put the link at the top of this file.~~ Done 22 Dec 2026: https://youtu.be/VTIKpqjzJno
 2. Commit, tag `step-15-done`, push (practice questions are done: 11/11).
-3. Optional: retest the v2 changes in another round of prototype sessions (the five real sessions are done).
+3. ~~Optional: retest the v2 changes in another round of prototype sessions (the five real sessions are done).~~ Still open as evidence for gate 2 (not done).
+4. Gate 3 still needs a real customer action (pilot, letter of intent or referral).
 
 ## Gilsdorf rounds
 

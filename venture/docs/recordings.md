@@ -7,7 +7,7 @@ recording exists.
 | Step | Defence | Recorded | Link |
 | --- | --- | --- | --- |
 | 06 | Defence 1 - Measure an AI Worker | 22 Dec 2026 | https://youtu.be/guANAUxz_Cg |
-| 15 | Defence 2 - Idea gate | not recorded | - |
+| 15 | Defence 2 - Idea gate | 22 Dec 2026 | https://youtu.be/VTIKpqjzJno |
 | 24 | Defence 3 - Security review | not recorded | - |
 | 27 | Defence 4 - PMF verdict | not recorded | - |
 | 35 | Defence 5 - Production ready | not recorded | - |

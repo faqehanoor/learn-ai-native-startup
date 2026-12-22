@@ -228,15 +228,15 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** retest with a person; measure a real expert review time; retag `step-14-done` (the existing tag points at `e52deb2`, before the write-up); reflection.
 
 ### Step 15 - The Idea Gate (Defence 2)
-- **Status:** IMPLEMENTED, NOT VERIFIED (defence not recorded; gate 3 unmet)
-- **Requirements / acceptance:** `idea-gate.md` with four gates marked honestly with evidence both ways, the decision and what would reverse it, final vertical decision, second-AI review, Defence 2.
+- **Status:** IMPLEMENTED, NOT VERIFIED (Defence 2 recorded 22 Dec 2026: https://youtu.be/VTIKpqjzJno; gate 3 unmet)
+- **Requirements / acceptance:** `idea-gate.md` with four gates marked honestly with evidence both ways, the decision and what would reverse it, final vertical decision, second-AI review, Defence 2 recorded and linked.
 - **Existing implementation and evidence:** gate document with gates 1 partly, 2 partly, 3 unmet, 4 partly; decision "Proceed with accepted risk"; second-AI findings fixed.
 - **Work still required (agent):** none in code.
 - **Dependencies:** steps 07–14.
 - **Changes made this session:** none.
 - **Tests and verification:** practice 11/11; Gilsdorf 9.5/10.
-- **Blockers:** gate 3 (customer action) needs a real customer signal; Defence 2 is a recorded video.
-- **Human tasks:** one real customer action; record Defence 2; tag `step-15-done`.
+- **Blockers:** gate 3 (customer action) needs a real customer signal; Defence 2 is recorded (`venture/docs/recordings.md`).
+- **Human tasks:** one real customer action; commit, tag `step-15-done`, push.
 
 ---
 

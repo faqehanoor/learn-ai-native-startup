@@ -79,8 +79,8 @@ cannot be finished without it.
 
 ## Step 15 - The Idea Gate
 1. **One real customer action.** Original: gate 3 needs a customer action (pilot, letter of intent, referral, time given), not compliments. Why you: it is a real person. Action: get one written signal. Blocks: yes for gate 3.
-2. **Defence 2 (recorded).** Original: up to five minutes in your own words; link at the top of NOTES. Why you: assesses your judgment. Action: record and link. Blocks: yes.
-3. **Tag `step-15-done`.**
+2. **Defence 2 (recorded 22 Dec 2026).** Link: https://youtu.be/VTIKpqjzJno - at the top of `step-15-the-idea-gate/NOTES.md`. Done.
+3. **Tag `step-15-done`.** Commit, tag, push (founder only).
 
 ## Step 16 - Choose the Foundation
 1. **The foundation decision.** Original: you choose; the co-founder only argues. Why you: a founder decision. Prepared: the memo with estimated costs. Action: decide (the open stack is recorded as provisional) and log it in `venture/docs/decision-log.md`. Blocks: yes (`step-16-done` tag missing).
