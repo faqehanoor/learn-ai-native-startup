@@ -38,8 +38,21 @@
 
 ## Practice questions
 
-PENDING (mine): answer all eleven on my own first, then record the score and the domains I missed.
+Practice: 10 of 11 (1 B, 2 A D, 3 C, 4 D, 5 C, 6 B, 7 B, 8 D, 9 B, 10 A, 11 B)
+Missed: 6 (Domain 4, 4.14, re-read Key concepts)
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 10 of 11). Question 6's mistake: a scripted HTTP client skips the model's tool choice,
+which is what the connector eval measures.
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would get the Claude API key and staging token before writing the workflow, so the eval is actually run and the target is a measurement rather than a proposal. I would rewrite the 46 rows in my customers' words and own every expected outcome before scoring them. I would then do the manual pass in Claude on the web, Claude Desktop and ChatGPT, save the three screenshots, and show the gate blocking once with a deliberately broken tool description.
 
 ## Reflection
 
-PENDING (mine, three lines in my own words): what I learned; what was hard and how I got past it; what I will learn next on my own.
+1. I learned that connector reliability depends on automated evals, cross-client testing, client matrices, and CI release gates to catch regressions before deployment.
+2. The hardest part was understanding how the eval set tests a deployed connector. I got past it by reviewing the difference between calling the connector through its `/mcp` endpoint and testing tool functions directly.
+3. Next, I will learn more about MCP protocol testing, automated connector evaluations, model updates, and building reliable cross-client release pipelines.

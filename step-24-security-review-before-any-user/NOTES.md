@@ -20,6 +20,7 @@
 - The Promptfoo red-team run has not run: it needs staging deployed and a model key.
 - No person has reviewed the sign-in, secrets and data-handling code (section 4 is empty).
 - Defence 3 has not been recorded.
+- **Review pass (22 Dec 2026):** F5 (one message for an unknown or someone else's confirmation code) is fixed in `src/confirmations/confirmations.ts` and now has a test: `test/long-work/tasks-events-confirmations.test.ts` checks that an unknown code and someone else's code give the identical refusal.
 
 ## NEEDS HUMAN (exactly what I must do)
 
@@ -35,8 +36,20 @@
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 11 of 11 (1 B, 2 D, 3 C, 4 A, 5 D, 6 A C, 7 B, 8 D, 9 A, 10 C, 11 C)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 5: 11 of 11).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would run the red-team config against staging before finishing, because it needs a deployed staging and a model key and has not run yet. I would ask a person who knows security to review the sign-in, secrets and data-handling code and record the findings in section 4. I would also fill the provider list and retention periods and have a lawyer read the privacy notice and pilot terms, then record Defence 3.
 
 ## Reflection
 
-Pending: three lines in my own words.
+1. I learned how to review an AI application's security using threat models, AI reviews, human checks, least privilege, and automated red-team testing.
+2. The hardest part was understanding how to identify security risks and decide whether to fix or formally accept them. I got past it by connecting each risk with the correct defence and verification test.
+3. Next, I will independently explore Promptfoo, practical threat modelling, and continuous security testing to make AI applications safer.

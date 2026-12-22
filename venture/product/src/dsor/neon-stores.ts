@@ -9,23 +9,65 @@ export function neonDoorStores(client: SqlClient) {
   return {
     approvals: {
       async add(companyId: string, intentId: string, by: string) {
-        await client.transaction(companyId, (query) =>
-          query.query("insert into door_approvals (company_id, intent_id, approved_by) values ($1, $2, $3) on conflict do nothing", [companyId, intentId, by]),
-        );
+        await client.transaction(companyId, async (query) => {
+          // The human decision replaces the 'requested'/'claimed' sentinel if one is there.
+          const updated = await query.query(
+            "update door_approvals set approved_by = $3 where company_id = $1 and intent_id = $2 and approved_by in ('requested', 'claimed')",
+            [companyId, intentId, by],
+          );
+          if (updated.rows.length === 0) {
+            await query.query("insert into door_approvals (company_id, intent_id, approved_by) values ($1, $2, $3) on conflict do nothing", [companyId, intentId, by]);
+          }
+        });
       },
       async has(companyId: string, intentId: string) {
         return client.transaction(companyId, async (query) => {
-          const { rows } = await query.query("select 1 from door_approvals where company_id = $1 and intent_id = $2", [companyId, intentId]);
+          const { rows } = await query.query(
+            "select 1 from door_approvals where company_id = $1 and intent_id = $2 and approved_by not in ('requested', 'claimed')",
+            [companyId, intentId],
+          );
           return rows.length === 1;
         });
       },
       async claim(companyId: string, intentId: string) {
         return client.transaction(companyId, async (query) => {
-          const { rows } = await query.query(
-            "insert into door_approvals (company_id, intent_id, approved_by) values ($1, $2, 'door') on conflict do nothing returning intent_id",
+          const updated = await query.query(
+            "update door_approvals set approved_by = 'claimed' where company_id = $1 and intent_id = $2 and approved_by = 'requested' returning intent_id",
             [companyId, intentId],
           );
-          return rows.length === 1;
+          if (updated.rows.length === 1) return true;
+          const inserted = await query.query(
+            "insert into door_approvals (company_id, intent_id, approved_by) values ($1, $2, 'claimed') on conflict do nothing returning intent_id",
+            [companyId, intentId],
+          );
+          return inserted.rows.length === 1;
+        });
+      },
+      async request(companyId: string, intentId: string, commandHash: string, expiresAt: string) {
+        await client.transaction(companyId, (query) =>
+          query.query(
+            "insert into door_approvals (company_id, intent_id, approved_by, command_hash, expires_at) values ($1, $2, 'requested', $3, $4) on conflict do nothing",
+            [companyId, intentId, commandHash, expiresAt],
+          ),
+        );
+      },
+      async consume(companyId: string, intentId: string, commandHash: string, now: Date) {
+        return client.transaction(companyId, async (query) => {
+          const updated = await query.query(
+            "update door_approvals set consumed_at = $5 where company_id = $1 and intent_id = $2 and approved_by not in ('requested', 'claimed') and command_hash = $3 and consumed_at is null and expires_at > $4 returning intent_id",
+            [companyId, intentId, commandHash, now.toISOString(), now.toISOString()],
+          );
+          if (updated.rows.length === 1) return "ok" as const;
+          const { rows } = await query.query(
+            "select approved_by, command_hash, expires_at, consumed_at from door_approvals where company_id = $1 and intent_id = $2",
+            [companyId, intentId],
+          );
+          const row = rows[0] as { approved_by?: string; command_hash?: string | null; expires_at?: string | null; consumed_at?: string | null } | undefined;
+          if (!row || row.approved_by === "requested" || row.approved_by === "claimed") return "not-approved" as const;
+          if (!row.command_hash) return "not-bound" as const;
+          if (row.consumed_at) return "already-used" as const;
+          if (row.command_hash !== commandHash) return "changed-command" as const;
+          return "expired" as const;
         });
       },
     },

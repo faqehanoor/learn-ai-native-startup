@@ -181,10 +181,13 @@ export class PiLedger {
       return { status: "nothing-pending", intentId: approval.intentId };
     }
 
-    const tools = deps.toolsFor(caller);
-    // Record the approval in the door first (its own claim-once), then post with the SAME key.
-    const approved = await tools.door.execute(caller, { kind: "approve", intentId: approval.intentId }, `approve:${approval.intentId}`);
+    // The approval is the REVIEWER's act, recorded as theirs; the post keeps the
+    // owner's authority (a reviewer may approve but not post). The door re-reads
+    // each role, so a removed reviewer is refused at the approve call.
+    const reviewer = { userId: signedInUserId, companyId: deps.companyId, role: "viewer" as const };
+    const approved = await deps.toolsFor(reviewer).door.execute(reviewer, { kind: "approve", intentId: approval.intentId }, `approve:${approval.intentId}`);
     if (approved.status === "refused") throw new Error(`The approval did not commit (${approved.code}).`);
+    const tools = deps.toolsFor(caller);
     const outcome = await tools.door.execute(
       caller,
       { kind: "post_entries", entries: pending.entries.map((entry) => ({ ...entry, amountMinor: BigInt(entry.amountMinor) })) },

@@ -25,6 +25,7 @@
 - **The real MCP extension:** the app-facing Skills over MCP transport is not built; the two tools are the standard-MCP fallback. The client support matrix was not read here, so no app's support is claimed.
 - **A real app test and `skills.png`:** needs the founder's Claude/ChatGPT accounts.
 - **The shared skill's expert approval** and the KSoR document/version it encodes: the expert's act.
+- **Review pass (22 Dec 2026):** `canConnect` (owner-controlled connection) is enforced inside `SkillsService` and covered by tests only; no deployment constructs `SkillsService` yet and the sign-in path does not call `canConnect`, so the rule is not live. Step 33's audit log is still not wired into approvals.
 
 ## NEEDS HUMAN (exactly what I must do)
 
@@ -36,8 +37,19 @@
 
 ## Practice questions
 
-PENDING (mine): answer all ten on my own first, then record the score and the domains I missed.
+Practice: 10 of 10 (1 B, 2 A C, 3 D, 4 C, 5 A, 6 D, 7 B, 8 C, 9 B, 10 A)
+Missed: none
+
+Answered on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script.
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would build the app-facing Skills over MCP transport rather than stopping at the two standard-MCP tools, because that extension is not built yet. I would test it in a real AI app, record what the app supported and save `skills.png`, and read the client support matrix before claiming anything. I would also get the expert to approve the shared skill and its KSoR document and version, since that is not mine to approve.
 
 ## Reflection
 
-PENDING (mine, three lines in my own words): what I learned; what was hard and how I got past it; what I will learn next on my own.
+1. I learned the difference between shared skills and company-specific skills. I also understood the importance of private caching, approval workflows, and connection rules when building AI-powered business systems.
+2. Understanding where skills should be shared and where they should remain private was challenging. I approached it by thinking about company-specific information, permissions, and reusable instructions separately.
+3. I will explore MCP integrations, reusable agent skills, private caching, and permission management.

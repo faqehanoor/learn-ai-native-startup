@@ -21,7 +21,7 @@
 
 1. ~~Run five sessions~~ done 20 Dec (PS-01 to PS-05).
 2. ~~Write solution-concept v2~~ done 20 Dec.
-3. Gilsdorf round 2: accepted at 9/10 with the two gaps documented. Remaining: reflection, then commit, tag `step-14-done`, push.
+3. Gilsdorf round 2: accepted at 9/10 with the two gaps documented. ~~Remaining: reflection, then commit, tag `step-14-done`, push.~~ Reflection is written below and `step-14-done` exists (the tag's commit is the founder's to check in GitHub Desktop).
 
 ## Gilsdorf rounds
 
@@ -32,6 +32,13 @@
 
 Practice: 10/10
 Missed: none (answered on my own, all ten, before opening the answers)
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would test the four v2 changes in another round of sessions before treating them as findings, because only names-with-codes had support from more than one or two people. I would also measure how long an expert's review really takes, since the step 13 review line is still guessed. I would finish the three interviews that are still templates, and keep the two documented gaps open until they are closed.
+
 ## Reflection
 
 ### The three lines

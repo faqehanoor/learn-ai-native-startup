@@ -25,8 +25,20 @@
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 11 of 11 (1 B, 2 C D, 3 A, 4 D, 5 B, 6 A, 7 C, 8 D, 9 C, 10 B, 11 B)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 6: 11 of 11).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would not treat the verdict document as done until the pilot has run its three cycles, because every number is still empty and a verdict step with no verdict cannot score more. Once the data exists I would fill sections 1 to 4 against the targets committed before the first user, without moving a target. Then I would have my AI write the strongest case against, answer it and decide myself, get the second AI review and record Defence 4.
 
 ## Reflection
 
-Pending: three lines in my own words.
+1. I learned how to evaluate product-market fit using real pilot evidence, compare results against pre-defined targets, and make an honest decision to launch, adjust, pivot, or return to the Idea stage.
+2. The hardest part was understanding how to interpret mixed results without changing the original targets. I got past it by comparing every metric with its target and considering both positive and negative evidence.
+3. Next, I will independently explore product-market fit diagnostics, customer loyalty, and evidence-based product decisions.

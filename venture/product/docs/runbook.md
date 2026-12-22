@@ -7,6 +7,14 @@ follow it.
 **Where access is kept:** in my password manager and the Cloudflare, Neon and Stripe dashboards, signed in
 with my account; the vault item names live there, never in this repo.
 
+## Demo mode (staging only)
+
+`DEMO_MODE=staging` uses fixed demo tokens for made-up companies. **Turn demo mode off** (and have
+Better Auth in place) **before any real data or pilot touches staging.** With any other value the
+deployed Workers already refuse demo tokens (`403 demo-disabled`; proven live on 19 Dec and by
+`test/demo-connector.test.ts`), but that refusal is not a substitute for removing the variable in
+the dashboard.
+
 ## First five minutes
 
 1. **Open an incident note.** Date and time, who is on call, and one sentence of what a customer sees.

@@ -68,6 +68,8 @@ export class ApprovalService {
       store: ApprovalStore;
       memberships: MembershipStore;
       now: () => Date;
+      /** Optional: proves the intent exists for this company before a link is minted. */
+      intentExists?: (companyId: string, intentId: string) => Promise<boolean>;
     },
   ) {
     // Fail closed: an empty or missing secret would make links anyone can forge.
@@ -76,6 +78,10 @@ export class ApprovalService {
     }
   }
 
+  /**
+   * The raw signer: it checks nothing about who is asking. Tests and
+   * `mintFor` use it; an HTTP route must call `mintFor`, never this.
+   */
   create(companyId: string, intentId: string, reviewerUserId: string, ttlMs = 7 * 24 * 3600 * 1000): string {
     return signApprovalLink(this.deps.secret, {
       companyId,
@@ -83,6 +89,26 @@ export class ApprovalService {
       reviewerUserId,
       expiresAt: this.deps.now().getTime() + ttlMs,
     });
+  }
+
+  /**
+   * The checked mint for a route: the person asking must be an owner or reviewer of
+   * that company, and the named reviewer must be a member who may approve. When the
+   * deployment can check it, the intent must exist for that company (never another's).
+   */
+  async mintFor(creatorUserId: string, companyId: string, intentId: string, reviewerUserId: string, ttlMs?: number): Promise<string> {
+    const creatorRole = await this.deps.memberships.roleOf(creatorUserId, companyId);
+    if (creatorRole !== "owner" && creatorRole !== "reviewer") {
+      throw new Refused("forbidden", "Only an owner or reviewer of this company may ask for an approval link.");
+    }
+    const reviewerRole = await this.deps.memberships.roleOf(reviewerUserId, companyId);
+    if (reviewerRole !== "owner" && reviewerRole !== "reviewer") {
+      throw new Refused("not-a-reviewer", "The named reviewer must be a member of this company who may approve.");
+    }
+    if (this.deps.intentExists && !(await this.deps.intentExists(companyId, intentId))) {
+      throw new Refused("unknown-intent", "That intent does not belong to this company.");
+    }
+    return this.create(companyId, intentId, reviewerUserId, ttlMs);
   }
 
   async decide(token: string, decision: "approved" | "rejected", signedInUserId: string): Promise<Approval> {

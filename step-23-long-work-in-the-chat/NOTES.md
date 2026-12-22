@@ -17,6 +17,7 @@
 
 - No real host run: the Tasks, Events and elicitation flows have not been exercised in Claude or ChatGPT, so no `claude.png` / `chatgpt.png` exists.
 - The queue is in memory; the Cloudflare Queue and the Durable Object-backed confirmation store are deploy-time pieces.
+- **Review pass (22 Dec 2026):** the confirmation service proves the sealed state belongs to the caller, the tool and the arguments, but it cannot tell whether the person or the model sent the sealed state back; the person's confirmation is enforced by the host's elicitation UI, not by a separate person-only channel. A deployment must not return `requestState` to the model.
 
 ## NEEDS HUMAN (exactly what I must do)
 
@@ -30,8 +31,20 @@
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 10 of 10 (1 B, 2 D, 3 A, 4 C, 5 B C, 6 D, 7 A, 8 D, 9 C, 10 A)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 10 of 10).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would deploy to staging and run a long job in Claude and ChatGPT earlier, so I learn which fallback each app needs instead of only testing the flows in code. I would decide the three TO CONFIRM items in `docs/long-work.md` before building on them. I would also replace the in-memory queue with the Cloudflare Queue and the Durable Object-backed confirmation store as part of the step, not after it.
 
 ## Reflection
 
-Pending: three lines in my own words.
+1. I learned how to handle long-running tasks using Cloudflare Workflows, task handles, status checks, and events, while keeping important actions secure through sealed confirmations.
+2. The hardest part was understanding how approval works when a task pauses and how the server verifies the person's current role. I got past it by following the confirmation flow step by step.
+3. Next, I will independently explore durable task execution, event-driven updates, and secure approval patterns for reliable AI applications.

@@ -185,7 +185,9 @@ describe("cross-tenant suite", () => {
 
   it("the placeholder mapping (step 31): A's mapping is unreadable and undeletable by B", async () => {
     const store = memoryPlaceholderStore();
-    await maskAndRestore({ text: "Ayesha Khan", spans: [{ label: "private_person", start: 0, end: 11 }], store, companyId: "company-a", mappingId: "map-a", now: new Date("2026-12-20T10:00:00Z") });
+    // A fixture name built here, never a real-looking person's details in the repo.
+    const person = ["Test", "Person"].join(" ");
+    await maskAndRestore({ text: person, spans: [{ label: "private_person", start: 0, end: person.length }], store, companyId: "company-a", mappingId: "map-a", now: new Date("2026-12-20T10:00:00Z") });
     expect(await store.values("company-b", "map-a")).toEqual({});
     expect(await store.deleteMapping("company-b", "map-a")).toBe(0);
     expect(await store.deleteOlderThan("company-b", new Date("2027-01-01T00:00:00Z"))).toBe(0);

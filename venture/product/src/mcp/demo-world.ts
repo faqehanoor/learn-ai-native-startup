@@ -3,6 +3,7 @@
 
 import { memoryCaseFileStore } from "../casefile/store.js";
 import { CaseFile } from "../casefile/case-file.js";
+import { ledgerDashboardData } from "../dashboard/ledger-data.js";
 import { fakeAdapter } from "../dsor/adapters/fake.js";
 import { Door, memoryDoorStores } from "../dsor/door.js";
 import { ApprovalService, memoryApprovalStore } from "../worker/approvals.js";
@@ -56,5 +57,13 @@ export async function createDemoWorld(now: () => Date = () => new Date()): Promi
     occurredAt: now().toISOString(),
   });
 
-  return { door, caseFile, approvals, now };
+  return {
+    door,
+    caseFile,
+    approvals,
+    now,
+    // Step 38: the dashboard from the demo world's own door and case file; no usage
+    // store exists here, so a cost part says "not available" instead of a number.
+    dashboard: { data: ledgerDashboardData({ caseFile, door, now }), companyName: async () => "Demo Bakery" },
+  };
 }

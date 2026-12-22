@@ -52,3 +52,41 @@ export function createAuth(env: AuthEnv) {
 }
 
 export type Auth = ReturnType<typeof createAuth>;
+
+// ---------------------------------------------------------------------------
+// Enterprise single sign-on (step 47)
+// ---------------------------------------------------------------------------
+// Follows https://better-auth.com/docs/plugins/sso. The SSO plugin is linked to
+// the organization plugin: a provider is registered under one company's
+// organization id, so a sign-in through it joins that company only. The company
+// and role are still resolved by src/tenant/, and src/sso/ decides admission
+// (a disabled provider admits nobody, an ambiguous domain is refused).
+//
+// The better-auth installed here (1.7.31) does not ship the SSO plugin yet (no
+// better-auth/plugins/sso export), so this wiring is kept commented instead of
+// importing a missing module. It is verified only when deployed on the founder's
+// account, once the plugin is installed.
+//
+// import { sso } from "better-auth/plugins";
+//
+// // In createAuth's plugins array, after organization({ ac, roles, creatorRole: "owner" }):
+// //
+// //   sso({
+// //     // The provider is the company's: sign-in provisions the user into that
+// //     // organization, and the organization plugin supplies the role.
+// //     organizationProvisioning: { disabled: false, defaultRole: "viewer" },
+// //   }),
+// //
+// // Registering a provider (owner only), through the plugin's API:
+// //
+// //   await auth.api.registerSSOProvider({
+// //     body: {
+// //       providerId: "acme-oidc",
+// //       issuer: "https://idp.example.com",
+// //       domain: "example.com",
+// //       organizationId: session.session.activeOrganizationId,
+// //       oidcConfig: { clientId, clientSecret, discoveryEndpoint },
+// //     },
+// //     headers,
+// //   });
+// ---------------------------------------------------------------------------

@@ -45,7 +45,7 @@ The sentence above was drafted with my AI. I have not yet confirmed it in my own
 The DO ran with SQLite storage and alarms on a real workerd process, and survived a real kill/restart. Still not tested: hibernation between requests without a process restart, and the deployed Cloudflare runtime.
 
 **NOT verified (do not claim these):**
-- The deployed Cloudflare runtime (the workerd driver runs locally, `wrangler dev`). A real deployment needs the founder's account.
+- ~~The deployed Cloudflare runtime (the workerd driver runs locally, `wrangler dev`).~~ Updated 20 Dec 2026: the deployed Worker `ledger-desk-pi-staging` was verified (see the deployment section above). The workerd kill/restart driver also ran locally.
 - Hibernation and alarms on a real Durable Object.
 - Receipt reading (unreadable/duplicate photos) at the Pi level: that logic is still in the core `Conversation` and its tests, not re-wired into the Pi shell. The Pi shell accepts a receipt's text.
 - Real-model behaviour: the tests use pi-ai's faux provider (recorded answers), which is the real Harness but not a real model.
@@ -73,6 +73,10 @@ The DO ran with SQLite storage and alarms on a real workerd process, and survive
 
 ## Deployment and R2 receipts
 
+- **Review fix (21 Dec 2026):** an approval is now bound to the exact command it authorises - a hash of the entries, kept from the first request, expiring (7 days), and consumed once. Changed entries, an unbound approval and an expired one are each refused with their own code, and each has a test (`test/dsor.test.ts`). The memory and Neon stores both implement it, and `migrations/0010_approval_binding.sql` is applied on the Neon dev branch. The full suite: 478 passed, 16 skipped, typecheck clean.
+- **Review fix (22 Dec 2026):** the approval is recorded as the REVIEWER's act - the door's approve call runs as the signed-in reviewer (role re-checked), while the post keeps the owner's authority, since a reviewer may approve but not post. `test/pi-harness.test.ts` (10), `test/screens/review.test.ts` and `test/dsor.test.ts` pass: 39 in all.
+- Still open from the same review: the approval link payload does not carry the command hash, and the approval page does not show the entries (it has no route yet).
+
 - **VERIFIED, deployed (20 Dec):** `ledger-desk-pi-staging` on Cloudflare, `https://ledger-desk-pi-staging.learn-mcp-step-14.workers.dev`, version `021eff35` after the receipt-hash fix (first version `c27033fa`). Real Cloudflare runtime, real Durable Object, SQLite storage, alarm handler, Neon dev branch.
   - `GET /health` → `{"status":"ok"}`.
   - Tenant isolation: a `company-b` conversation with a `company-a` token → **403**.
@@ -80,8 +84,8 @@ The DO ran with SQLite storage and alarms on a real workerd process, and survive
   - The model called `record_expense`; the door wrote a decision, an intent, evidence and an idempotency row to Neon, and one `entries` row (all counted in the database).
   - Approval: a second expense over the threshold was refused `approval-required`; the signed link posted it once (`{"status":"posted","outcome":"committed"}`) and a second use was refused `already-used`. `door_approvals` and `approvals` each hold the row.
   - **Bug found and fixed by this test:** the model had been supplying `receiptSha256` itself, so the approval intent id did not match the real receipt. The host now records the receipt's true hash in a conversation document and a `beforeTool` hook overwrites the model's value; a Node test covers it.
-- **BLOCKED, R2:** the account refuses bucket creation ("Please enable R2 through the Cloudflare Dashboard"). The code stores a receipt under `company:<companyId>:receipts:<sha256>` when a `RECEIPTS` binding exists. The exact remaining steps:
-  1. Enable R2 on the Cloudflare account (dashboard → R2; a payment method may be required).
+- **BLOCKED, R2 (confirmed 21 Dec):** the founder has no payment card, and R2's activation form requires one even at $0/month, so R2 cannot be enabled for now. The code stores a receipt under `company:<companyId>:receipts:<sha256>` when a `RECEIPTS` binding exists. When a card exists:
+  1. Enable R2 on the Cloudflare account (dashboard → R2).
   2. `npx wrangler r2 bucket create ledger-desk-receipts`
   3. Uncomment the `r2_buckets` line in `wrangler.pi.jsonc`.
   4. `npx wrangler deploy --config wrangler.pi.jsonc`
@@ -103,10 +107,10 @@ My AI fixed the local findings on 20 Dec; that is not me checking. I go through 
 
 1. Enable R2 in the Cloudflare dashboard and store the receipts (the deploy and its hard tests are done and recorded above).
 2. Run the fifty-job measurement with a real model key and fill `docs/cost-report.md` and the cost model with measured numbers.
-3. Load the admitted KSoR rules in the worker and record each rule's document and version in every decision.
-4. Answer the 11 practice questions on my own, without AI, and record the score and missed domains.
+3. ~~Load the admitted KSoR rules in the worker and record each rule's document and version in every decision~~ done: see "KSoR verification" above (20 rules admitted, versions in `build.lock.json`, decision rows carry them).
+4. ~~Answer the 11 practice questions on my own, without AI, and record the score and missed domains~~ done: 11 of 11 recorded below.
 5. Check the five mistakes above by hand.
-6. Write my three reflection lines.
+6. ~~Write my three reflection lines~~ done: see Reflection below.
 7. Confirm the "Done when" sentence as mine.
 8. Commit, tag `step-18-done`, push - only after the above.
 
@@ -116,8 +120,20 @@ The first round was 9/10. A final round needs: the full suite green with the dat
 
 ## Practice questions
 
-PENDING (mine): answer all 11 on my own first, then record the score and the domains I missed here. An AI's answers are not my score.
+Practice: 11 of 11 (1 D, 2 C, 3 B, 4 A D, 5 B, 6 C, 7 A, 8 D, 9 C, 10 B, 11 C)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 9 of 9, Domain 5: 1 of 1, Domain 7: 1 of 1).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would measure the fifty jobs on the deployed worker earlier, instead of having one real data point and leaving `docs/cost-report.md` on the estimated model. I would check earlier whether R2 needs a payment card, because the receipts could not be stored at all and R2 stayed blocked. I would also do the five-mistakes check by hand and have the qualified expert confirm the draft action-to-rule mapping, and keep the "Done when" sentence marked pending until those are closed.
 
 ## Reflection
 
-PENDING (mine, three lines in my own words): what I learned; what was hard and how I got past it; what I will learn next on my own.
+1. **What I learned:** I learned how Durable Workers save progress, recover from crashes, and prevent duplicate actions using idempotency keys.
+2. **What was hard:** Understanding replay safety and durable waiting was challenging, but I understood it by learning how saved state and retries work.
+3. **What I will learn next:** I will independently explore Cloudflare Workflows, Durable Objects, and how to build reliable long-running AI agents.

@@ -36,7 +36,10 @@ Date: 21 December 2026
 > "Review Confirmation: Reviewed all 20 bookkeeping test cases (C01–C20), covering account classification, ASK decisions, and human-review requirements."
 
 Transcribed by the AI agent from the reviewer's message, supplied by the founder.
-The original message is kept by the founder in `venture/evidence/`.
+The original message is not in this repository: the founder keeps it outside Git
+(no real person's details are committed), and the reviewer's name, qualification and
+firm stay out of the repo too. Corrected 22 Dec 2026: an earlier line here said the
+original was in `venture/evidence/`, which was wrong.
 
 **Scope:** this covers the 20 golden rows only. It does not cover account 2100
 Sales Tax Payable (still pending her review), a version 2 chart of accounts, or
@@ -44,7 +47,7 @@ any approval of the product for customers.
 
 ## Changes (21 Dec 2026)
 
-- C04 `POS CARD SETTLEMENT 8,640.00 CR`: `4000` -> `ASK` (a settlement is not a sale; C04 is held out and was decided before any worker result).
+- C04 `POS CARD SETTLEMENT 8,640.00 CR`: `4000` -> `ASK` (a settlement is not a sale; C04 is held out. The founder says it was decided before any worker result for it - the repo cannot show that timing, so it is attributed to her).
 - C15 `CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR`: `5100` -> `ASK` (match the supplier invoice first; the chart has no payable account).
 - C09 `CASH DEPOSIT FROM COUNTER 1,500.00 CR`: `4000` -> `ASK` (the founder: the sales may already be recorded, or the money may be the owner's).
 

@@ -3,6 +3,7 @@
 // Mask-and-restore numbers each value and keeps the mapping in the company's
 // database, so code - never the model - can put the real value back afterwards.
 
+import { createHash } from "node:crypto";
 import type { PlaceholderStore } from "./store.js";
 import type { PrivacySpan } from "./types.js";
 
@@ -38,7 +39,8 @@ export async function maskAndRestore(input: {
   mappingId: string;
   now: Date;
 }): Promise<MaskedWithMapping> {
-  const nonce = input.mappingId.slice(0, 6);
+  // Derived from the whole mapping id, so two ids that share a prefix never share a nonce.
+  const nonce = createHash("sha256").update(input.mappingId).digest("hex").slice(0, 8);
   const counters = new Map<string, number>();
   const rows: Array<{ placeholder: string; value: string }> = [];
   let out = "";

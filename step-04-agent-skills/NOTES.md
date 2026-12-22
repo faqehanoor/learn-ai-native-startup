@@ -24,7 +24,7 @@
 - Did not commit, tag or push; that is mine to do in GitHub Desktop.
 
 ## What could not be done honestly (and stays open)
-- **Fresh-session trigger tests:** still pending. The eight inputs ran in one OpenCode session where neither skill is registered, so none loaded; the positives were handled by reading SKILL.md manually. That cannot show whether the descriptions trigger the skills. One fresh Claude Code or Codex session per input is still needed. Matching was later tested in fresh contexts (18 Dec 2026); tool-level loading was not. **Update (18 Dec 2026):** one fresh OpenCode session at the fork root advertised both skills and the actual skill tool loaded both (base directories under `.agents/skills/`); loading in Claude Code or Codex remains untested.
+- **Fresh-session trigger tests:** open for Claude Code and Codex only - OpenCode is verified below. The eight inputs first ran in one OpenCode session where neither skill is registered, so none loaded; the positives were handled by reading SKILL.md manually. Matching was later tested in fresh contexts (18 Dec 2026). **Update (18 Dec 2026):** one fresh OpenCode session at the fork root advertised both skills and the actual skill tool loaded both (base directories under `.agents/skills/`); loading in Claude Code or Codex remains untested.
 - **The expert hour:** no human expert worked with me directly. The marks are source-checked and the founder confirmed them, and the founder reports an accountant reviewed the rules (15 Dec 2026). No corrections were reported to me, so any the accountant made are not yet applied.
 - **The accountant's sign-off:** the skill says no rule is approved for a customer until a qualified accountant signs it. That has not happened.
 - **Real inputs:** the six test inputs are SYNTHETIC fixtures (fictional), not real interview notes or receipts. Real, anonymized inputs have not been collected yet.
@@ -35,7 +35,7 @@
 - **Round 2 (rules checked one by one against official sources): 9/10.** Rules 2 and 3 were confirmed with scope caveats (US tax sources; business meals differ), and rules 1, 4, 5, 6, 7 were rewritten where the source only partly supported them. The founder confirmed the marks on 15 Dec 2026 and reports an accountant reviewed them; the trigger tests still have not run.
 - **Round 3 (fresh-session trigger tests and skill fixes): 9/10.** Both skills now load for their three inputs and not for the look-alike in fresh-context sessions, every rule has a worked example and a source, and the debrief's privacy rules no longer contradict each other. What keeps it below 10: the test inputs are examples, my tool's own skill loading is untried, the accountant has not signed the expert skill, and the practice questions were not answered independently.
 
-After round 3, the founder replaced Inputs 1-3 with six SYNTHETIC fixtures, so round 3's fresh-context results no longer apply to them. The eight inputs then ran in one OpenCode session: no skill loaded, the positives were followed manually and the negatives correctly got nothing. Fresh-session runs are still pending.
+After round 3, the founder replaced Inputs 1-3 with six SYNTHETIC fixtures, so round 3's fresh-context results no longer apply to them. The eight inputs then ran in one OpenCode session: no skill loaded, the positives were followed manually and the negatives correctly got nothing. Fresh-session runs came later in OpenCode (Runs 4-6 in the skill's `TESTS.md`); Claude Code and Codex are still pending.
 
 ## Practice questions
 Practice: 11 of 11 (Domain 4)

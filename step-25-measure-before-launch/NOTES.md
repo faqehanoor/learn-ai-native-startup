@@ -15,23 +15,49 @@
 ## What is not proven yet
 
 - The report has run on made-up jobs only: the real baseline starts with the first pilot.
-- `usage` has not run against Neon; the RLS integration test needs my Neon branch.
 - The correlation id is carried in the MCP logs and the usage rows; the worker and Workflow stores do not yet record it on every line.
+
+## Agent run on the dev branch (21 Dec 2026)
+
+The `usage` table exists on the Neon dev branch (migration 0003 applied). Inside one
+transaction I inserted 50 made-up jobs for 3 companies, read them back per company,
+rolled the transaction back, and printed the report with the real
+`weeklyReport`/`formatReport` code. Nothing was left in the table (0 rows after).
+
+- **The tenant wall, tested as `ledger_worker` (not the owner):** company A saw its
+  17 rows, B its 17, C its 16; no company saw another's row. Note for future tests:
+  `neondb_owner` has `BYPASSRLS`, so a row-level-security test run as the owner proves
+  nothing.
+- **The report output (made-up data):**
+
+```text
+Weekly report, as of 2026-12-21T08:13:07.415Z
+Active companies: 3 (activated: 3)
+Jobs: 50; cost per job: 0.0007 USD
+Accepted without correction: 77.3%
+Weekly cohorts:
+  2026-W48: 3 companies; Day 7: 3; Day 30: 0
+```
+
+- The 77.3% is 34 accepted of 44 judged (6 rows still pending were left out), which is
+  the behaviour the step asks for.
 
 ## NEEDS HUMAN (exactly what I must do)
 
 1. Confirm or change the proposed targets in `metrics.md` and commit it **before** the first user.
-2. Apply `migrations/0003_usage.sql` on the Neon branch; deploy.
-3. Run the weekly report on the dev branch and keep the output.
-4. Practice questions; commit, tag `step-25-done`, push.
+2. Practice questions; commit, tag `step-25-done`, push.
 
 ## Gilsdorf rounds
 
-- **Round 1 (my AI's review of this step's work): 8/10.** Strong: the report is pure and tested with fifty made-up jobs, the usage row can't carry a company, and the targets are marked as proposals instead of being silently chosen for me. Below 10: the targets are not confirmed, the correlation id is not yet on every line, and the Neon run is missing.
+- **Round 1 (my AI's review of this step's work): 8/10.** Strong: the report is pure and tested with fifty made-up jobs, the usage row can't carry a company, and the targets are marked as proposals instead of being silently chosen for me. Below 10: the targets are not confirmed, the correlation id is not yet on every line, and the Neon run is missing. *(Updated 21 Dec 2026: the Neon dev-branch run was completed - see the Neon run section above.)*
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 11 of 11 (1 A, 2 C D, 3 B, 4 C, 5 D, 6 B, 7 A, 8 B, 9 D, 10 C, 11 A)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 6: 11 of 11).
 
 ## Predictions before the data (to fill with my co-founder)
 
@@ -40,6 +66,14 @@ Pending: to be answered on my own.
 - Revenue: _pending_
 - Referral: _pending_
 
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would confirm the proposed targets in `metrics.md` before building the report, since the targets are mine to set and they are still marked proposed. I would put the correlation id on every worker and Workflow line from the start, not only in the MCP logs. I would also fill the predictions before the first pilot, because the report has only run on made-up jobs so far.
+
 ## Reflection
 
-Pending: three lines in my own words.
+1. I learned how to measure product-market fit using activation, retention, revenue, referrals, and verified autonomy instead of relying only on sign-ups.
+2. The hardest part was understanding how to identify false positives and calculate meaningful product metrics. I got past it by focusing on real customer value, repeat usage, and reliable data.
+3. Next, I will independently explore cohort analysis, product analytics dashboards, and ways to measure customer retention and product-market fit.

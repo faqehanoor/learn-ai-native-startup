@@ -60,3 +60,38 @@ describe("the approval link is used once", () => {
     expect((await store.get("company-a", "i-1"))?.decision).toBe("approved");
   });
 });
+
+describe("the checked mint (mintFor)", () => {
+  function mintSetup() {
+    const memberships = memoryDoorStores([]).memberships([
+      { userId: "owner-a", companyId: "company-a", role: "owner" },
+      { userId: "reviewer-a", companyId: "company-a", role: "reviewer" },
+      { userId: "viewer-a", companyId: "company-a", role: "viewer" },
+      { userId: "owner-b", companyId: "company-b", role: "owner" },
+    ]);
+    const now = () => new Date("2026-12-19T10:00:00Z");
+    const service = new ApprovalService({ secret, store: memoryApprovalStore(), memberships, now, intentExists: async (companyId, intentId) => companyId === "company-a" && intentId.startsWith("intent-a") });
+    return { service };
+  }
+
+  it("mints for an owner naming a reviewer of the same company", async () => {
+    const { service } = mintSetup();
+    await expect(service.mintFor("owner-a", "company-a", "intent-a1", "reviewer-a")).resolves.toEqual(expect.any(String));
+  });
+
+  it("refuses a creator who is not a member of that company", async () => {
+    const { service } = mintSetup();
+    await expect(service.mintFor("owner-b", "company-a", "intent-a1", "reviewer-a")).rejects.toThrow(/owner or reviewer/);
+  });
+
+  it("refuses a viewer as creator or as named reviewer", async () => {
+    const { service } = mintSetup();
+    await expect(service.mintFor("viewer-a", "company-a", "intent-a1", "reviewer-a")).rejects.toThrow(/owner or reviewer/);
+    await expect(service.mintFor("owner-a", "company-a", "intent-a1", "viewer-a")).rejects.toThrow(/named reviewer/);
+  });
+
+  it("refuses an intent that does not belong to the company", async () => {
+    const { service } = mintSetup();
+    await expect(service.mintFor("owner-a", "company-a", "intent-b1", "reviewer-a")).rejects.toThrow(/does not belong/);
+  });
+});

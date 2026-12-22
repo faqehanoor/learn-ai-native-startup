@@ -15,6 +15,15 @@ import { searchAnswerSchema, type SearchService } from "../search/service.js";
 import type { SkillsService } from "../skills/service.js";
 import { privateSkillSchema, privateSkillsSchema } from "../skills/types.js";
 import {
+  DASHBOARD_SCREEN_MIME,
+  DASHBOARD_SCREEN_URI,
+  buildDashboard,
+  dashboardTextAnswer,
+  layoutSchema,
+  periodSchema,
+  type DashboardDeps,
+} from "../dashboard/index.js";
+import {
   reviewPayloadSchema,
   reviewTextAnswer,
   submitReview,
@@ -42,6 +51,13 @@ export type ToolDeps = {
   confirmations?: ConfirmationService;
   search?: SearchService;
   skills?: SkillsService;
+  /** Step 38: the dashboard data port, wired by the deployment. Absent means not configured. */
+  dashboard?: Omit<DashboardDeps, "now">;
+  /**
+   * Step 37: the paid check, set by the deployment. It is called once on the one
+   * action that costs money to serve (starting a close); absent means not wired yet.
+   */
+  paidCheck?: (caller: Caller) => Promise<void>;
 };
 
 export type ToolDefinition = {
@@ -444,6 +460,22 @@ const getSkill = defineTool({
   },
 });
 
+const showDashboard = defineTool({
+  name: "show_dashboard",
+  description:
+    "Show a dashboard for the caller's own shop, built only from approved parts: status_board, comparison, trend, list and figure. You choose the LAYOUT only - which approved part shows which approved data query, and in what order - never a value, a company or a permission; the server fetches every value as the signed-in person. Use it when the request needs a view no fixed screen answers. Each part takes one to six cards. It never changes anything.",
+  input: z.object({ period: periodSchema, layout: layoutSchema }).strict(),
+  output: z.object({ text: z.string(), payload: z.unknown() }),
+  annotations: { readOnlyHint: true, destructiveHint: false },
+  action: "read_books",
+  screen: { resourceUri: DASHBOARD_SCREEN_URI, mimeType: DASHBOARD_SCREEN_MIME },
+  async handle(caller, input, deps) {
+    if (!deps.dashboard) throw new Error("Dashboard is not configured in this deployment.");
+    const payload = await buildDashboard(caller, input.layout, input.period, { ...deps.dashboard, now: deps.now });
+    return { text: dashboardTextAnswer(payload), payload };
+  },
+});
+
 export const TOOLS: ToolDefinition[] = [
   getCloseStatus,
   listOpenQuestions,
@@ -459,6 +491,7 @@ export const TOOLS: ToolDefinition[] = [
   searchDocuments,
   listSkills,
   getSkill,
+  showDashboard,
 ];
 
 export function toolByName(name: string): ToolDefinition | undefined {
@@ -477,6 +510,18 @@ export async function callTool(name: string, caller: Caller, rawInput: unknown, 
   }
   if (!can(caller.role, tool.action)) {
     return { ok: false, error: { code: "forbidden", message: `The ${caller.role} role may not ${tool.action}.`, next: "Ask an owner for a role that may." } };
+  }
+  // Starting work is the one place that costs money to serve: check it once here,
+  // so the worker, the MCP server and the public API all get the same rule.
+  if (tool.action === "start_close" && deps.paidCheck) {
+    try {
+      await deps.paidCheck(caller);
+    } catch (error) {
+      if (error instanceof Refused) {
+        return { ok: false, error: { code: error.code, message: error.message, next: "Pay or renew through the payment link, then start again." } };
+      }
+      throw error;
+    }
   }
   const input = tool.input.safeParse(rawInput);
   if (!input.success) {

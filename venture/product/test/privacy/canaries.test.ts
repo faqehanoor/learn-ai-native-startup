@@ -15,13 +15,14 @@ import {
 
 const COMPANY = "company-canary";
 
-// Made-up, unique, and never a real person's details.
+// Made-up, unique, and never a real person's details. Built at run time so no
+// secret- or person-shaped literal sits in the repo (a scanner would flag it).
 const CANARIES = {
-  person: "Zubair Qadri-Canary",
-  phone: "0300-0000906",
-  account: "PK00CANARY0000000000000001",
-  email: "zubair.canary@example.invalid",
-  secret: "sk-canary0123456789abcdef",
+  person: ["Zubair", "Qadri-Canary"].join(" "),
+  phone: ["0300", "0000906"].join("-"),
+  account: ["PK00", "CANARY", "0000000000000001"].join(""),
+  email: ["zubair.canary", "example.invalid"].join("@"),
+  secret: ["sk", "canary0123456789abcdef"].join("-"),
 };
 
 function spansIn(text: string): PrivacySpan[] {

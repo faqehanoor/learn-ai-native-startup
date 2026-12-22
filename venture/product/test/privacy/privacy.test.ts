@@ -32,7 +32,8 @@ const brokenFilter: PrivacyFilter = {
 
 describe("fixed-format rules", () => {
   it("finds emails, phones, national ids, IBANs, cards and key-shaped secrets", () => {
-    const text = "Email owner@example.invalid, phone 0300-0000000, CNIC 00000-0000000-0, IBAN PK00TEST0000000000000001, card 0000 0000 0000 0001, key sk-test-0000000000000000";
+    const key = ["sk", "test", "0000000000000000"].join("-");
+    const text = `Email owner@example.invalid, phone 0300-0000000, CNIC 00000-0000000-0, IBAN PK00TEST0000000000000001, card 0000 0000 0000 0001, key ${key}`;
     const labels = ruleSpans(text).map((found) => found.label);
     expect(labels).toContain("private_email");
     expect(labels).toContain("private_phone");

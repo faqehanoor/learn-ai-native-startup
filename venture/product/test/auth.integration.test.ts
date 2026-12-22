@@ -174,10 +174,14 @@ suite("the customer door on real Better Auth and Neon", () => {
     const reviewerSession = await auth.api.getSession({ headers: headersReviewer });
     expect(reviewerSession?.session.activeOrganizationId).toBe(orgA);
     expect(await neonMemberships(tenantClient(worker)).roleOf(reviewerId, orgA)).toBe("reviewer");
+    // Approval is permitted for reviewer/owner, but this REST route has no door wired:
+    // it answers 501 rather than pretending a close was approved.
     const reviewerApprove = await api(headersReviewer, { method: "POST", path: "/api/v1/closes/approve", body: { period: "2026-11" } });
-    expect(reviewerApprove.result.status).toBe(200);
+    expect(reviewerApprove.result.status).toBe(501);
+    expect(reviewerApprove.result.body).toMatchObject({ error: "not-implemented" });
     const ownerApprove = await api(headersA, { method: "POST", path: "/api/v1/closes/approve", body: { period: "2026-11" } });
-    expect(ownerApprove.result.status).toBe(200);
+    expect(ownerApprove.result.status).toBe(501);
+    expect(ownerApprove.result.body).toMatchObject({ error: "not-implemented" });
   });
 
   it("invitations: unauthorized accept is refused, a duplicate doesn't duplicate the membership, an expired one is refused", async () => {
@@ -244,9 +248,12 @@ suite("the customer door on real Better Auth and Neon", () => {
       path: "/api/v1/expenses",
       body: { companyId: orgB, note: "this is for company B", amount: "100.00" },
     });
-    expect(written.result.status).toBe(201);
-    expect(JSON.stringify(written.result.body)).toContain(orgA);
+    // The route has no recorder wired yet (501) and never echoes company B. Recording
+    // expenses goes through the record_expense tool and the door, not this route.
+    expect(written.result.status).toBe(501);
+    expect(written.result.body).toMatchObject({ error: "not-implemented", companyId: orgA });
     expect(JSON.stringify(written.result.body)).not.toContain(orgB);
+    // The tenant context is still set from the session, never from the body.
     expect(written.setCompany).toEqual([orgA]);
   });
 });

@@ -20,7 +20,7 @@
 1. ~~Replace the guessed anchor with interview quotes~~ done 20 Dec: INT-03 (12,000) and INT-05 (15,000); the price stayed 2,500 by my decision.
 2. Time one real review (the prototype or an expert) to replace the 30 minutes, and get a real accountant fee quote - the investor line I would attack is the review (96% of cost).
 3. An accountant to commit to the review the promise names.
-4. Practice questions (11); then commit, tag `step-13-done`, push.
+4. ~~Practice questions (11); then commit, tag `step-13-done`, push~~ done: practice 11/11 and `step-13-done` exists.
 
 ## Gilsdorf rounds
 
@@ -30,6 +30,12 @@
 
 Practice: 11/11
 Missed: none (answered on my own, all eleven, before opening the answers)
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would time one real review and get a real accountant fee quote before trusting the margin, because the review line at 96% decides it and both inputs are still guesses. I would replace the guessed model token counts with measured ones. I would still treat PKR 2,500 as a hypothesis and test it with an owner before moving it, since two quoted anchors are not a decision.
 
 ## Reflection
 

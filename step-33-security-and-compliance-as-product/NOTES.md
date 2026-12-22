@@ -46,8 +46,21 @@
 
 ## Practice questions
 
-PENDING (mine): answer all eleven on my own first, then record the score and the domains I missed here.
+Practice: 10 of 11 (1 B, 2 A C, 3 D, 4 B, 5 C, 6 A, 7 D, 8 C, 9 D, 10 C, 11 A)
+Missed: 10 (Domain 5, 5.2, re-read Key concepts)
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 5: 10 of 11). Question 10's mistake: I put "build controls" before the review; the order is
+review against the framework, plan the gaps, build, then describe.
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would wire the audit events, the monthly access review and the daily retention job into the worker and its Cron Trigger as part of the step, because the controls exist but nothing calls them yet. I would decide the framework and the retention periods first, so the job is not left deleting nothing under a proposal. I would also get a qualified person to review the mapping and sign the DPAs before showing anything to a customer, and I would review the order of compliance work (review against the framework, plan the gaps, build, then describe) before answering the practice questions.
 
 ## Reflection
 
-PENDING (mine, three lines in my own words): what I learned; what was hard and how I got past it; what I will learn next on my own.
+1. I learned that security and compliance should be treated as ongoing product work, with controls like audit logging, access reviews, data retention, and accurate subprocessor records.
+2. The hardest part was remembering the correct order of compliance work. I got past it by reviewing the sequence: review against the buyer's framework, plan the gaps, build, then describe.
+3. Next, I will learn more about security frameworks, access reviews, audit logging, and keeping compliance evidence updated with every release.

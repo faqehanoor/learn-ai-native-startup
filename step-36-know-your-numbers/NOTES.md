@@ -41,8 +41,19 @@
 
 ## Practice questions
 
-PENDING (mine): answer the ten in the step README on my own first, then record the score and the domains I missed.
+Practice: 10 of 10 (1 B, 2 D, 3 C, 4 A D, 5 C, 6 B, 7 A, 8 C, 9 D, 10 A)
+Missed: none
+
+Answered on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script.
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would get the reviewer's rate and the review minutes measured before building the statement, because both are still guesses. I would run it on the first pilot month's real usage rows and the downloaded provider bills and explain every difference over five percent, since the statement has only seen made-up rows. I would also decide the price against the 50 and 70 percent floors, because PKR 2,500 sits below both at the estimated cost, and fill CAC, LTV and payback only when there are records to fill them from.
 
 ## Reflection
 
-PENDING (mine, three lines in my own words): what I learned; what was hard and how I got past it; what I will learn next on my own.
+1. I learned how contribution margin, CAC, LTV, payback period, and price floors help founders understand whether their business model is financially sustainable. I also learned why sensitivity analysis matters.
+2. Understanding how these numbers connect was challenging. I approached them by looking at each metric separately and understanding how changes in costs, pricing, and customer acquisition affect profitability.
+3. I will practise calculating CAC, LTV, contribution margins, and payback periods using realistic business examples.

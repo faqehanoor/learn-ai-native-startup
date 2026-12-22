@@ -1,5 +1,13 @@
 # Steps 00–46 Execution Tracker
 
+> **Update, 21 Dec 2026:** the agent slices of steps 41–46 have since been built (see each step's `NOTES.md` and the files under `venture/`): step 41 experiment plans; step 42 operations docs and the weekly brief (8 tests); step 43 the learning module (36 tests); step 44 releases, canary, budget and a typed tool (39 tests); step 45 the edge-case harness (15 tests); step 46 internal worker contracts (7 tests). The rows for 41–46 below are from 20 Dec and are superseded.
+>
+> **Update, 22 Dec 2026 (this session):** step 47 is built (SSO module 14 tests, sandbox 6, enterprise docs and 8 customer docs in `venture/docs/`, see `step-47-enterprise-ready/NOTES.md`). Two earlier-step fixes landed: the door refuses mixed currencies and measures the approval threshold on the exposure, and the approval-link route uses a checked mint (`mintFor`). The full suite at that point was 506 passed / 16 skipped / 0 failed (superseded by the review-pass count in the summary table below).
+>
+> **Update, 22 Dec 2026 (later):** the agent side of steps 48-54 is now built too: step 48 GTM docs, brand-voice skill and a tested pipeline (26 tests); step 49 the financial model (36 tests) and four finance documents; steps 50-51 the story, gate, trail, three questions, five tests, ninety days and traction documents; step 52 the exam scorer (36 tests, six founder skeletons); steps 53-54 drills, templates, tally tool and founder skeletons. What remains is the founder's: practice questions, reflections, decision-log rows, the defence recordings, the week away, the pilot, and the exam sittings.
+>
+> **Update, 22 Dec 2026 (review pass):** the rows for steps 37-46 below were from 20 Dec and said NOT STARTED; they are superseded by each step's `NOTES.md` (the agent slices were built 21 Dec). Earlier fixes confirmed in the working tree: the 04 skill copies in `.claude/` and `.agents/` now match `venture/skills/`; `review-contract.md` has an honest expert line (`signed: no`); the step 06 category check compares by account code, not exact spelling; the golden README no longer claims the reviewer's original is in `venture/evidence/`. This pass added small honest fixes: the small REST API returns 501 instead of fake 200/201 for approve/expense; raw error text no longer reaches the HTTP boundary; the tiny-worker cost is integer micro-dollars; WhatsApp link codes are random, expire after 10 minutes and lock after 5 wrong tries; placeholder mappings are per document with a full-id nonce; step 24 F5 now has its one-message test. Each affected step's NOTES records the limits found in this pass (hidden-tool calls, step 23 confirmation path, step 16 SDK shell, step 31 canary scope, step 32 ingest runner/HNSW post-filter, step 35 memory-only load harness, step 39 unwired skills/connection rule, step 37 dormant `paidCheck`). What is still not done is listed under each step and in `docs/MY-HUMAN-TASKS-00-46.md`.
+
 Maintained by the engineering agent on 20 Dec 2026. This is the living record of
 Steps 00–46 (Founder's Toolkit, Idea, MVP, First users, Hardened, Business, Scale
 through Step 46). It records what the instructions require, what exists, what was
@@ -31,6 +39,14 @@ part that its acceptance criteria depend on.
 - **Concurrency note:** a second OpenCode session was editing the same workspace
   during this session (auth test and scratch files). Agent work here avoids files
   that session owns; the tracker is re-read before later edits.
+
+**Repository baseline re-checked (22 Dec 2026, review pass):** branch `main`, latest
+commit `fa3413d`; tags exist for 00-05, 07-14, 17, 19 (+`step-19-verify`); missing:
+06, 15, 16, 18 and 20-54; `step-14-done` points at `e52deb2` (before its write-up).
+Working tree is large and uncommitted (178 changed paths, steps 20-54 plus the
+review-pass fixes); `.eval-build` is still tracked in the index (deleted in the
+working tree) and the founder must commit its deletion. Nothing in this review pass
+was committed, tagged or pushed.
 
 **Baseline test run** (`venture/product`, with the dev database wired,
 20 Dec 22:39): **193 passed, 3 failed, 16 skipped** (29 files: 25 passed, 1
@@ -98,25 +114,25 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** the expert hour and sign-off of each rule; real anonymized inputs; practice 11/11 already done; reflection.
 
 ### Step 05 - The Cloud in an Afternoon
-- **Status:** VERIFIED
+- **Status:** PARTIAL (the deploy and the wall are proven; cleanup is deliberately incomplete)
 - **Requirements / acceptance:** `<venture>-toolkit` Worker with `/hello`, a Durable Object counter and a Neon `/rows` route under forced RLS; isolation tests red when RLS is not forced and green restored; `cloud.png`; `CLEANUP.md` with every resource deleted.
-- **Existing implementation and evidence:** all done against real Cloudflare and Neon; `cloud.png` committed; `CLEANUP.md`.
-- **Work still required (agent):** none.
+- **Existing implementation and evidence:** all done against real Cloudflare and Neon; `cloud.png` committed; `CLEANUP.md` says the Neon table, the Neon role, the budget alert and local `.dev.vars` are kept on purpose.
+- **Work still required (agent):** none in code; the tracker's earlier "every resource deleted" was wrong.
 - **Dependencies:** step 04.
-- **Changes made this session:** none.
+- **Changes made this session:** the status corrected, and the superseded block in NOTES marked.
 - **Tests and verification:** 16/16 against real Postgres (from NOTES); live routes verified; tag `step-05-done`.
 - **Blockers:** none.
-- **Human tasks:** screenshot and cleanup were done by the learner.
+- **Human tasks:** decide when to delete the kept Neon resources (or keep them for grading) and update `CLEANUP.md`; the screenshot and cleanup were done by the learner.
 
 ### Step 06 - Measure an AI Worker (Defence 1)
-- **Status:** IMPLEMENTED, NOT VERIFIED (defence not recorded)
+- **Status:** IMPLEMENTED, NOT VERIFIED (defence not recorded; the held-out score is stale)
 - **Requirements / acceptance:** 20-case golden set with 5 held out and answers written by the learner/expert, Promptfoo eval with code assertions then a judge, cost per case and job, a second model compared, `eval-report.md`, Defence 1 recorded and linked.
-- **Existing implementation and evidence:** golden set, two-model eval, `eval-report.md`, model choice and quality bar; economy model scored 7/15 vs frontier 5/15; held-out 2/5 both; cost/job $0.000290 vs $0.000487.
-- **Work still required (agent):** none in code; a replay of the eval needs a model key and quota.
+- **Existing implementation and evidence:** golden set, two-model eval, `eval-report.md`, model choice and quality bar; economy model scored 7/15 vs frontier 5/15; held-out 2/5 both; cost/job $0.000290 vs $0.000487. On 21 Dec an accountant reviewed all 20 rows (name not recorded); her verbatim confirmation is transcribed in `golden/README.md`. C04, C09 and C15 changed to `ASK` on that review. The founder says C04 was decided before any worker result was seen for it; the repo cannot show that timing (the earlier outputs are in `results.json`), so `NOTES.md` attributes it to her rather than stating it as fact.
+- **Work still required (agent):** none in code; the eval must be re-run because C04 changed (commands in NOTES). Defence 1 is the founder's.
 - **Dependencies:** step 05.
-- **Changes made this session:** none.
-- **Tests and verification:** 76 tests pass (from NOTES); real eval on the free Gemini tier.
-- **Blockers:** Defence 1 is a recorded video; the accountant's sign-off of the golden answers is external.
+- **Changes made this session:** golden README review record, C04/C09/C15, proposed chart doc, decision-log rows, NOTES refresh commands and the Defence 1 checklist. Review pass (22 Dec): category check now compares by code (`sameCategory`, no format-only failures), costs are integer micro-dollars, the judge-same-as-economy-worker limit and the stale-score note are in NOTES.
+- **Tests and verification:** tiny-worker **79 passed**, typecheck 0 (22 Dec). The earlier eval on the free Gemini tier stands but the scores (dev and held-out) predate C04/C15 changing to `ASK` and are stale.
+- **Blockers:** Defence 1 is a recorded video; the reviewer's name/role/date is not recorded; the held-out eval needs a model key and quota.
 - **Human tasks:** record Defence 1; qualified accountant signs the answers; practice; reflection; tag `step-06-done`.
 
 ---
@@ -137,10 +153,10 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 ### Step 08 - The Founding Pair
 - **Status:** IMPLEMENTED, NOT VERIFIED
 - **Requirements / acceptance:** `founders.md`; KSoR initialized with `human:expert` as the only rule approver; 20 admitted rule documents; `instance.md`; signed `review-contract.md` v1.
-- **Existing implementation and evidence:** KSoR initialized; 20 rules drafted and approved by the founder; `founders.md`; review contract v1 founder-signed; `ksor build` admits 20 documents (build.lock.json has 20 admitted entries).
-- **Work still required (agent):** correct the contract's expert line (it records `signed: yes` while no expert signed) so it is honest; then it stays open until an expert signs.
+- **Existing implementation and evidence:** KSoR initialized; 20 rules drafted and approved by the founder; `founders.md`; review contract v1 founder-signed, expert line `signed: no - awaiting a committed expert`; `ksor build` admits 20 documents (build.lock.json has 20 admitted entries).
+- **Work still required (agent):** none; it stays open until an expert reads and signs the 20 rules (13 still marked not verified against the primary text).
 - **Dependencies:** step 07.
-- **Changes made this session:** none yet.
+- **Changes made this session:** the contract's expert line was corrected in commit `be69100` (it had recorded `signed: yes` with no expert); confirmed in the 22 Dec review pass.
 - **Tests and verification:** `ksor build` 20 admitted (from NOTES + lock file); practice 10/10; Gilsdorf 9/10.
 - **Blockers:** no committed human expert.
 - **Human tasks:** expert review/re-approval of the 20 rules; expert signature; lawyer for equity questions; practice; reflection; tag `step-08-done`.
@@ -209,7 +225,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Changes made this session:** none.
 - **Tests and verification:** 6 prop tests pass; practice 10/10; Gilsdorf round 2 accepted 9/10.
 - **Blockers:** real people for another session.
-- **Human tasks:** retest with a person; measure a real expert review time; tag `step-14-done`; reflection.
+- **Human tasks:** retest with a person; measure a real expert review time; retag `step-14-done` (the existing tag points at `e52deb2`, before the write-up); reflection.
 
 ### Step 15 - The Idea Gate (Defence 2)
 - **Status:** IMPLEMENTED, NOT VERIFIED (defence not recorded; gate 3 unmet)
@@ -271,15 +287,15 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** commit/tag/push the latest verification; reflection (done).
 
 ### Step 20 - The Customer Door
-- **Status:** IMPLEMENTED, NOT VERIFIED (Better Auth integration in progress; Meta app absent)
+- **Status:** IMPLEMENTED, NOT VERIFIED (auth integration green; Meta app absent; the founder's replay and reflection pending)
 - **Requirements / acceptance:** Better Auth + organization plugin (owner/reviewer/viewer, invitations) in the Worker; one tenant module; role checks in code on every tool/process start; approval links need the named reviewer; `/api/v1`; WhatsApp channel that cannot escalate; cross-tenant tests; three live break-in attempts.
-- **Existing implementation and evidence:** tenant module + memberships + API; one role table; reviewer-bound approval links; WhatsApp signature/one-time-code logic with tests; tenant wall deployed and verified on staging (A sees only A, `?companyId` ignored, viewer 403, no session 401); Better Auth tables and `auth.integration.test.ts` exist (in progress by another session).
-- **Work still required (agent):** deploy the Better Auth worker entry when the founder approves it (needs the two Worker secrets set by the founder).
+- **Existing implementation and evidence:** tenant module + memberships + API; one role table; reviewer-bound approval links; WhatsApp signature/one-time-code logic with tests; tenant wall deployed and verified on staging (A sees only A, `?companyId` ignored, viewer 403, no session 401); Better Auth integration test green; the Meta webhook GET handshake (`hub.mode`/`hub.verify_token`/`hub.challenge`) added with tests in `src/channels/whatsapp.ts` (no deploy worker mounts `/channels/whatsapp` yet).
+- **Work still required (agent):** mount the `/channels/whatsapp` GET+POST route in a deploy shell when the founder approves; deploy the Better Auth worker entry.
 - **Dependencies:** step 19.
-- **Changes made this session:** see below (auth test investigation; the three break-in attempts run and recorded).
-- **Tests and verification:** wall tests 5/5 on real Neon (4 RED broken, 5 GREEN restored); the Better Auth integration test (`test/auth.integration.test.ts`, real sessions, organizations, invitations, roles and the tenant wall on the Neon dev branch) is now green in the full suite run of 21 Dec 01:02 (237 passed, 0 failed); **the three live break-in attempts passed on staging (21 Dec)**: a changed URL -> 403 `wrong-company`; a body/header naming company B -> ignored, B got 0 governed rows and empty usage; a document claiming company B -> treated as data for A, B unchanged.
+- **Changes made this session:** the three break-in attempts run and recorded; the webhook handshake with tests; the staging demo-mode warning in NOTES and the runbook.
+- **Tests and verification:** wall tests 5/5 on real Neon (4 RED broken, 5 GREEN restored); `test/auth.integration.test.ts` green in the full suite; **the three live break-in attempts passed on staging (21 Dec)**: a changed URL -> 403 `wrong-company`; a body/header naming company B -> ignored, B got 0 governed rows and empty usage; a document claiming company B -> treated as data for A, B unchanged. The handshake tests prove the right token echoes the challenge, a wrong one gets 403, and POST still needs a valid signature.
 - **Blockers:** the Better Auth worker entry is not deployed; the Meta app / WhatsApp test number / business verification is not set up.
-- **Human tasks:** deploy the auth worker with your secrets and approve it; Meta app + test number + webhook + business verification; practice; reflection; tag `step-20-done`.
+- **Human tasks:** replay attempt 1 yourself and write one line; the reflection; deploy the auth worker with your secrets and approve it; set `WHATSAPP_APP_SECRET` and `WHATSAPP_VERIFY_TOKEN` in your terminal; Meta app + test number + webhook + business verification; practice; tag `step-20-done`.
 
 ### Step 21 - Your Product as an MCP Connector
 - **Status:** IMPLEMENTED, NOT VERIFIED in real hosts
@@ -470,26 +486,26 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** download the bills; fill CAC/LTV/payback; decide the price against the floors; practice; reflection; tag `step-36-done`.
 
 ### Step 37 - Get Paid
-- **Status:** NOT STARTED (no NOTES; no payments code)
+- **Status:** IMPLEMENTED, NOT VERIFIED (fake gateway only; no sandbox, no deployment passes `paidCheck`)
 - **Requirements / acceptance:** Stripe test mode products/prices, a customer per company, usage reported per accepted result with idempotency; a paid check on every API/MCP call and process start; payment by elicitation to your own page, never card details in chat; disputes and credits; the five billing tests; `pricing.md`, `order-form.md`, `terms.md`, `renewal.md`, `payments-from-abroad.md`.
-- **Existing implementation and evidence:** none for this step (pricing exists in `first-price.md`).
-- **Work still required (agent):** the payments port with a fake gateway, the paid check in the tenant module, the five tests.
+- **Existing implementation and evidence (built 21-22 Dec; supersedes the 20 Dec row):** `src/payments/` library with exact bigint money, fake gateway, Stripe adapter skeleton (throws), pricing config, billing/credits/payment-link; 10 billing tests; `paidCheck` hook in `callTool` for `start_close` (2 tests) and in `close-api.ts`/`monthly-close.ts`. Documents drafted, pricing decision blank.
+- **Work still required (agent):** none in the library; the paid-check call sites are wired but no deployment supplies a billing record, so the hook stays dormant until the pricing/storage decision and sandbox exist.
 - **Dependencies:** steps 30 and 36.
-- **Changes made this session:** none.
-- **Tests and verification:** none.
-- **Blockers:** a Stripe (or local) sandbox account is not configured here.
+- **Changes made this session:** the paid check was wired into the registry, close API and Workflow on 22 Dec (see step 37 NOTES "Applied 22 Dec 2026").
+- **Tests and verification:** `test/payments` 10 passed, `test/tools/paid-check.test.ts` 2 passed; typecheck clean.
+- **Blockers:** a Stripe (or local) sandbox account is not configured here; no Neon billing store or migration.
 - **Human tasks:** create the sandbox; the founder's pricing decision; lawyer read of terms; practice; reflection; tag `step-37-done`.
 
 ### Step 38 - Generative UI
-- **Status:** NOT STARTED (no NOTES; no dashboard)
+- **Status:** IMPLEMENTED, NOT VERIFIED (no real host render or screenshots; built 21-22 Dec)
 - **Requirements / acceptance:** `parts.md` with 4–6 parts from real questions; a React parts library in one `ui://` bundle; `show_dashboard` taking approved part names and a fixed data-query enum, values fetched by the server; links to the review screen and task status; the step 22 screen rebuilt from the parts; an intent eval of 20 with ≥17; screenshots in Claude, ChatGPT and text.
-- **Existing implementation and evidence:** the step 22 review screen (HTML) exists; no dashboard.
-- **Work still required (agent):** the parts library, `show_dashboard`, intent eval file and tests.
+- **Existing implementation and evidence (built 21-22 Dec; supersedes the 20 Dec row):** `src/dashboard/` (types, service, ledger data port, status screen), `show_dashboard` in the registry, `docs/parts.md` (six confirmed parts, four data queries), `evals/intents.jsonl` (20 intents) and the intent-set check; dashboard data port wired into `deploy/pi-worker.ts` and the demo connector; 20 dashboard tests.
+- **Work still required (agent):** none known; host screenshots need the founder's accounts.
 - **Dependencies:** steps 22 and 32.
 - **Changes made this session:** none.
-- **Tests and verification:** none.
+- **Tests and verification:** `test/dashboard` 20 passed (21 Dec); part of the full suite on 22 Dec.
 - **Blockers:** real customer questions; host runs for screenshots.
-- **Human tasks:** collect real questions; decide the data-query list; deploy and screenshot in both hosts; practice; reflection; tag `step-38-done`.
+- **Human tasks:** confirm the parts/query list; rewrite the intents; deploy and screenshot in both hosts; practice; reflection; tag `step-38-done`.
 
 ### Step 39 - Skills over MCP
 - **Status:** IMPLEMENTED, NOT VERIFIED (the MCP extension transport and host test are pending)
@@ -503,10 +519,10 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** expert/owner approvals; test in a real app and save `skills.png`; practice; reflection; tag `step-39-done`.
 
 ### Step 40 - Plugins and the Directories
-- **Status:** NOT STARTED (no NOTES; no plugin package)
+- **Status:** IMPLEMENTED, NOT VERIFIED (plugin and listings built 21 Dec; no host run, no submissions)
 - **Requirements / acceptance:** `venture/plugin/` with a shared skill, 2–3 commands, the connector, a version and CHANGELOG; `distribution.md`; a listing package per directory with dated rule checklists; `customer-setup.md` walked through; a paid-check test for every command/tool.
-- **Existing implementation and evidence:** none for this step.
-- **Work still required (agent):** the plugin files and the distribution/listing documents.
+- **Existing implementation and evidence:** `venture/plugin/` (manifest 0.1.0, connector, three commands, usage skill), `docs/distribution.md`, draft listings for Claude and ChatGPT, `docs/customer-setup.md`; see step 40 NOTES.
+- **Work still required (agent):** the paid-path test for the plugin commands against the now-wired `paidCheck` hook; real host run needs the founder's accounts.
 - **Dependencies:** steps 37–39.
 - **Changes made this session:** none.
 - **Tests and verification:** none.
@@ -514,10 +530,10 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** read each directory's guide and date it; submit; walk through with a customer; practice; reflection; tag `step-40-done`.
 
 ### Step 41 - A Repeatable Channel
-- **Status:** NOT STARTED (no NOTES; no channel experiments)
+- **Status:** IMPLEMENTED, NOT VERIFIED (plans only; no experiment has run)
 - **Requirements / acceptance:** `channel.md` choosing one channel from evidence; ≥3 experiments with hypotheses written first; scheduled outreach with per-batch approval and no contact details in Git; `funnel.md` with conversion and CAC.
-- **Existing implementation and evidence:** none for this step.
-- **Work still required (agent):** the funnel template and the scheduling design; real experiments need people.
+- **Existing implementation and evidence:** `venture/docs/channel.md`, `funnel.md` and three experiment plan files in `venture/evidence/channel/` (title/date only; hypotheses and results are the founder's); see step 41 NOTES.
+- **Work still required (agent):** none in code; real experiments need people.
 - **Dependencies:** step 40.
 - **Changes made this session:** none.
 - **Tests and verification:** none.
@@ -525,10 +541,10 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** send messages, check local rules, run experiments, commit to a channel; practice; reflection; tag `step-41-done`.
 
 ### Step 42 - The Founder Operating System (Defence 6)
-- **Status:** NOT STARTED (no NOTES; no operations docs)
+- **Status:** IMPLEMENTED, NOT VERIFIED (docs and weekly brief built 21 Dec; no Cron Trigger, time log or Defence 6)
 - **Requirements / acceptance:** `founder-audit.md`, `cadence.md`, `spec-template.md`, `bug-triage.md`; a weekly metrics brief run by a Cron Trigger from usage, contribution and funnel rows, delivered Monday without anyone starting it; `launch-gate.md` with evidence and the go-to-Scale decision; Defence 6.
-- **Existing implementation and evidence:** none for this step (weekly report exists).
-- **Work still required (agent):** the four documents and the weekly-brief code with tests.
+- **Existing implementation and evidence:** `docs/operations/` (founder-audit, cadence, spec-template, bug-triage) and `src/operations/weekly-brief.ts` with 8 tests (21 Dec); the Cron Trigger is documented, not added.
+- **Work still required (agent):** add the Cron Trigger when the founder sets where the brief is delivered; the four documents' founder sections stay blank.
 - **Dependencies:** steps 36–41.
 - **Changes made this session:** none.
 - **Tests and verification:** none.
@@ -540,10 +556,10 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 ## Milestone 7 - Scale (Steps 43–46)
 
 ### Step 43 - The Worker That Learns
-- **Status:** NOT STARTED (no NOTES; no learning code)
+- **Status:** IMPLEMENTED, NOT VERIFIED (built 21 Dec with fakes; no real model, no dream run, no journal tables applied)
 - **Requirements / acceptance:** an `experience` table per finished assignment under RLS; a `memory` table with pgvector and provenance/scope/status, filtered by company before similarity; a weekly `Dream` Workflow writing only candidates with evidence; recurring procedures only as KSoR drafts; a Promptfoo gate with held-out cases, code checks first, a non-proposer judge, a pass bar set in advance; `learning-rules.md` committed before the first dream; cross-tenant test.
-- **Existing implementation and evidence:** none for this step.
-- **Work still required (agent):** the tables, the Dream Workflow and the gate in core with fake model/store.
+- **Existing implementation and evidence (built 21 Dec; supersedes the 20 Dec row):** `src/learning/` (experience/memory records with provenance and scope, the dream/gate module with a non-proposer judge and held-out bar, `learning-rules.md` template) and `test/learning/` (36 tests); see `step-43-.../NOTES.md`. The real model run and the DB migration stay open.
+- **Work still required (agent):** none in the core with fakes; the real Dream Workflow on Neon needs the founder's model access and `learning-rules.md`.
 - **Dependencies:** steps 32 and 42.
 - **Changes made this session:** none.
 - **Tests and verification:** none.
@@ -551,10 +567,10 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** write `learning-rules.md`; choose the dream model; judge three lessons; expert approves KSoR drafts; practice; reflection; tag `step-43-done`.
 
 ### Step 44 - Releases and Typed Tools
-- **Status:** NOT STARTED (no NOTES; no release code)
+- **Status:** IMPLEMENTED, NOT VERIFIED (built 21 Dec; 39 tests; no real release or canary run)
 - **Requirements / acceptance:** candidate states and immutable releases with manifests (per company and shared); a canary of ~1 in 10 with comparison and automatic + manual rollback; one typed tool specified by the founder in `docs/typed-tools/`, built with tests, calling no model; a learning budget with stop rules; `learning-report.md` with autonomy rate and cost before/after.
-- **Existing implementation and evidence:** none for this step (the control plane has worker versions, not releases).
-- **Work still required (agent):** the release/canary/rollback/budget module with tests; the typed-tool framework.
+- **Existing implementation and evidence (built 21 Dec; supersedes the 20 Dec row):** `src/releases/` (`types.ts` candidate states, `canary.ts` deterministic ~10% assignment with per-company scoping and comparison, `budget.ts` exact bigint caps and stop rules, `typed-tool.ts` `add_days` example as a typed tool calling no model, `index.ts`) and `test/releases/` (39 tests); see `step-44-.../NOTES.md`.
+- **Work still required (agent):** none in the module; the canary share, rollback numbers, budget and the founder's own typed tool are founder decisions.
 - **Dependencies:** step 43.
 - **Changes made this session:** none.
 - **Tests and verification:** none.
@@ -562,10 +578,10 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** choose the canary share; write the typed-tool spec; approve the tool and releases; practice; reflection; tag `step-44-done`.
 
 ### Step 45 - Your Moat
-- **Status:** NOT STARTED (no NOTES; no edge cases, no external adapter)
+- **Status:** IMPLEMENTED, NOT VERIFIED (edge-case runner built 21 Dec; no real expert cases, no QBO/Xero adapter)
 - **Requirements / acceptance:** ≥20 expert edge cases in CI with `docs/edge-cases.md`; failed cases turned into approved KSoR documents and skills naming document+version; accept/reject signals in experience records; `integration-audit.md`; a QuickBooks Online (then Xero) DSoR adapter in the vendor sandbox with per-company OAuth, rate limits, no double posting, re-read before write, `OUTCOME_UNKNOWN` reconciliation, cross-tenant suite; one deep integration on the public API; `growth-and-platform-risk.md` with a cut-off rehearsal; `moat.md` scorecard with pivot triggers.
-- **Existing implementation and evidence:** the DSoR port with `native-neon` and `fake` adapters exists; no external adapter.
-- **Work still required (agent):** the edge-case harness and a QBO adapter contract implementation (the sandbox and OAuth are external).
+- **Existing implementation and evidence (built 21 Dec; supersedes the 20 Dec row):** `src/moat/edge-cases.ts` loader/runner, `test/moat/edge-cases.test.ts` (15 tests), `evals/edge-cases.jsonl` (three labelled synthetic examples) and `docs/edge-cases.md`; the DSoR port with `native-neon` and `fake` adapters. No external adapter. See `step-45-.../NOTES.md`.
+- **Work still required (agent):** a QBO adapter needs the founder's vendor sandbox and OAuth credentials; the real edge cases need the founder and expert.
 - **Dependencies:** steps 43–44.
 - **Changes made this session:** none.
 - **Tests and verification:** none.
@@ -573,10 +589,10 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** expert sessions and approvals; vendor account actions; score the moats yourself first; customer conversations; practice; reflection; tag `step-45-done`.
 
 ### Step 46 - The Company Runs on Workers
-- **Status:** NOT STARTED (no NOTES)
+- **Status:** IMPLEMENTED, NOT VERIFIED (internal worker runner 7 tests and templates built 21 Dec; the week away has not happened)
 - **Requirements / acceptance:** `bottleneck-map.md`; at least two of the founder's operations as AI Workers on the platform in the founder's own tenant, each with a role contract and escalation tests from recorded answers; `internal-workers.md`; `week-away.md` from a real five-working-day absence.
-- **Existing implementation and evidence:** none for this step.
-- **Work still required (agent):** the internal-worker definitions and tests can be prepared; the week away cannot.
+- **Existing implementation and evidence (built 21 Dec; supersedes the 20 Dec row):** `src/internal/worker.ts` (role contract + dispatcher that checks the contract in code), `test/internal/worker.test.ts` (7 tests), `docs/operations/bottleneck-map.md`, `internal-workers.md`, `week-away.md` (templates, founder sections blank); see `step-46-.../NOTES.md`.
+- **Work still required (agent):** none in code; the founder's two worker contracts and the real week away cannot be done by the agent.
 - **Dependencies:** step 45.
 - **Changes made this session:** none.
 - **Tests and verification:** none.
@@ -585,25 +601,47 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 
 ---
 
-## Cross-cutting summary (21 Dec 2026)
+## Cross-cutting summary (22 Dec 2026, review pass)
 
 | Steps | Status | Main blocker |
 | --- | --- | --- |
-| 00-03, 05, 07, 09, 11-14, 17, 19 | VERIFIED (tags mostly present) | none |
-| 04, 06, 10, 15, 16, 18, 20-25, 28-30 | IMPLEMENTED, NOT VERIFIED | host runs, real people, model keys, R2, Neon/R2/DO adapters |
+| 00-03, 05, 07, 09, 11-14, 17, 19 | VERIFIED (tags mostly present) | none; 14 tag points at an earlier commit (founder to retag) and tag missing for 06, 15, 16, 18, 20-54 |
+| 04, 06, 10, 15, 16, 18 | IMPLEMENTED, NOT VERIFIED | host runs, real people, model keys, R2, expert sign-off |
+| 20-25, 28-30 | IMPLEMENTED, NOT VERIFIED | real Meta/WhatsApp app, host runs, Neon/R2/DO adapters, founder decisions |
 | 26-27 | BLOCKED | no pilot company / no production deploy |
-| 31-32 | IMPLEMENTED, NOT VERIFIED (built this session) | real privacy model and Container; real `bge-m3` and host runs |
-| 33-36, 39 | IMPLEMENTED, NOT VERIFIED (built this session) | host runs, real bills, the load run, the drills, expert approvals |
-| 37-38, 40-46 | NOT STARTED (product primitives for some exist) | the steps are unbuilt; many need real people and accounts |
+| 31-32 | IMPLEMENTED, NOT VERIFIED (built 21 Dec) | real privacy model and Container; real `bge-m3` and host runs; HNSW post-filter note and `pass` flow recorded in NOTES |
+| 33-36, 39 | IMPLEMENTED, NOT VERIFIED (built 21 Dec) | host runs, real bills, the load run, the drills, expert approvals; audit log not emitted, retention Cron unscheduled, connection rule tested only |
+| 37-46 | IMPLEMENTED, NOT VERIFIED (agent slices built 21-22 Dec; see each step's NOTES) | host runs, real people, accounts, approvals; `paidCheck` hook wired but no deployment supplies a billing record |
+| 47 | IMPLEMENTED, NOT VERIFIED (built 22 Dec) | SSO deploy with a real identity provider, prospect conversations, founder decisions |
+| 48-54 | IMPLEMENTED, NOT VERIFIED (agent slices built 22 Dec; see each step's NOTES) | founder practice, reflections, decision-log rows, real data, Defence 7 and the exam sittings |
 
-**Product test suite (21 Dec 01:02):** 237 passed, 16 skipped, 0 failed
-(39 files: 36 passed, 3 skipped). Typecheck clean.
+**Product test suite (22 Dec 2026, review pass):** 574 passed, 16 skipped, 0 failed
+(71 passed + 3 skipped files; 590 tests total). Typecheck clean. tiny-worker:
+8 files, 79 passed; typecheck clean.
 
 **Human-only load (see `docs/MY-HUMAN-TASKS-00-46.md`):** practice questions and
-reflections in every step, Gilsdorf rounds, commits/tags/pushes, Defence 1-6
+reflections in every step, Gilsdorf rounds, commits/tags/pushes, Defence 1-7
 recordings, real interviews, experts, pilots, Meta/WhatsApp verification, Stripe
 sandbox, R2 enablement, directory submissions, the week away, and every founder
 decision.
+
+**Known limits recorded in the review pass (22 Dec 2026), not fixed here:**
+- Built-but-unwired controls: `SkillsService`, `SearchService`, the compliance audit log,
+  the access-review schedule and retention Cron, the platform control plane and
+  `handlePublicApi` are not constructed in any `deploy/*` or `src/mcp/*` file; no
+  production ingest/publish runner exists. Step 33's audit events are not emitted.
+- `paidCheck` is hooked in `callTool`, `close-api.ts` and `monthly-close.ts`, but no
+  deployment passes it and there is no Neon billing table (migration 0012 written, not
+  applied), so the paid check is dormant in every shipped Worker.
+- `hiddenFromModel` tools are hidden from listings and the public API, but `callTool` /
+  MCP `tools/call` still accepts them (needed by the screen); recorded in step 22 NOTES.
+- `scripts/delete-company.ts` deployment targets still throw (no deployed deletion
+  adapters); only the made-up world dry run works.
+- CI's real RLS/cross-tenant integration tests skip silently without DB secrets; `.github`
+  workflows were not re-run in this pass.
+- Step 06's held-out eval score predates C04/C15 changing to `ASK`; re-run commands are
+  in `step-06-measure-an-ai-worker/NOTES.md`.
+- `docs/MY-HUMAN-TASKS-00-46.md` lists the remaining founder work for steps 47-54.
 
 ## Changes made this session (21 Dec 2026)
 

@@ -20,6 +20,7 @@
 
 - The screen has not been rendered by a real host: no Claude or ChatGPT run, no `claude.png`, `chatgpt.png` or `text.png`.
 - The standard MCP Apps messaging is written and inspected by tests on the HTML, not exercised against a host.
+- **Review pass (22 Dec 2026):** `hiddenFromModel` tools (`submit_review`, `save_review_draft`) are excluded from `tools/list`, the Worker's model tools and the public API, but `callTool` / MCP `tools/call` itself does not refuse them: the screen submits them by name through the same endpoint (the review-screen test expects this). A model that knows the name could call it if a host exposed unlisted tools; separating screen-origin calls from model-origin calls needs a token and is still open.
 
 ## NEEDS HUMAN (exactly what I must do)
 
@@ -33,8 +34,20 @@
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 10 of 10 (1 B, 2 D, 3 C, 4 A C, 5 B, 6 A, 7 D, 8 A, 9 D, 10 C)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 9 of 9, Domain 5: 1 of 1).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would decide the three TO CONFIRM items in `docs/screens.md` before building, because the React choice shapes the screen. I would deploy to staging early and render the screen in a real host, since the MCP Apps messaging is only tested against the HTML and not exercised against Claude or ChatGPT. I would also review a made-up company by text alone and save `claude.png`, `chatgpt.png` and `text.png` before calling the step done.
 
 ## Reflection
 
-Pending: three lines in my own words.
+1. I learned how to build MCP Apps with interactive screens that work inside AI conversations, while keeping server-side authorization and customer data secure.
+2. The hardest part was understanding how the app screen communicates with the server and verifies user permissions. I got past it by breaking the approval flow into clear steps.
+3. Next, I will independently explore MCP Apps UI design, secure tool interactions, and how to make apps portable across different MCP hosts.

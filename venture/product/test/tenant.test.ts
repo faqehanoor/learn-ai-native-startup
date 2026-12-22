@@ -64,4 +64,20 @@ describe("the API: the company comes from the session, never from the request", 
     // Either refused, or recorded for company A: never company B.
     expect(JSON.stringify(result.body)).not.toContain("company-b");
   });
+
+  it("never pretends a close was approved or an expense recorded when no door is wired", async () => {
+    const approve = await handleApi(
+      { method: "POST", path: "/api/v1/closes/approve", body: { period: "2026-11" }, headers: {} },
+      { session: session("user-a", "company-a"), memberships, tx },
+    );
+    expect(approve.status).toBe(501);
+    expect(approve.body).toMatchObject({ error: "not-implemented" });
+
+    const expense = await handleApi(
+      { method: "POST", path: "/api/v1/expenses", body: { amount: "100.00" }, headers: {} },
+      { session: session("user-a", "company-a"), memberships, tx },
+    );
+    expect(expense.status).toBe(501);
+    expect(expense.body).toMatchObject({ error: "not-implemented" });
+  });
 });

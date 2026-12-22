@@ -32,6 +32,12 @@
 - **Round 1: 9/10.** Strong: each gate has evidence for and against (or says none exists), compliments are not counted as signals, the exits have pre-agreed evidence and reversal conditions, and the decision is left where it belongs. Below 10: no evidence yet, no second opinion, no defence.
 - **Round 2 (20 Dec): 9.5/10.** Strong: the gate now rests on ten interviews, the second AI's findings were fixed (gate 1 partly passed, sharing 9 of 10), the decision is recorded with its accepted risk and no invented evidence, and practice is 11/11. Below 10: Defence 2 is not recorded, the v2 changes are not retested, and no buyer action.
 
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would write the gate 1 pass test before looking at the interviews and hold myself to it, instead of calling it passed on a looser reading and fixing that only after the second AI review. I would get one real customer action, such as a pilot, a letter of intent or a referral, before deciding, because gate 3 is still unmet. I would retest the v2 changes in another prototype round and record Defence 2 before tagging the step.
+
 ## Reflection
 
 - **What I learned:** a gate is only as strong as the line behind it. Calling gate 1 "passed" on a looser reading was not honest against the test I had written in advance.

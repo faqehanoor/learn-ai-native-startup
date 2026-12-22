@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { Caller } from "../core/context.js";
 import { Refused } from "../core/errors.js";
@@ -24,6 +24,18 @@ export const commandSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("approve"), intentId: z.string() }).strict(),
 ]);
 export type Command = z.infer<typeof commandSchema>;
+
+/** How long an approval stays valid after it is requested. */
+export const APPROVAL_TTL_MS = 7 * 24 * 3600 * 1000;
+
+/**
+ * What the approval is FOR: a hash of the exact entries (bigint written exactly,
+ * order kept). An approval granted for one command can never authorise another.
+ */
+export function commandHash(entries: z.infer<typeof entrySchema>[]): string {
+  const canonical = JSON.stringify(entries, (_key, value: unknown) => (typeof value === "bigint" ? `${value}n` : value));
+  return createHash("sha256").update(canonical).digest("hex");
+}
 
 export type DoorOutcome =
   | { status: "committed"; evidenceId: string; result: unknown }
@@ -55,6 +67,10 @@ export type DoorDeps = {
     has(companyId: string, intentId: string): Promise<boolean>;
     /** Claims an intent for approval exactly once; false if it was claimed before. */
     claim(companyId: string, intentId: string): Promise<boolean>;
+    /** Records what an approval would authorise; the FIRST binding wins. */
+    request(companyId: string, intentId: string, commandHash: string, expiresAt: string): Promise<void>;
+    /** Consumes the approval for this exact command, once. Anything else is refused. */
+    consume(companyId: string, intentId: string, commandHash: string, now: Date): Promise<"ok" | "not-approved" | "not-bound" | "already-used" | "changed-command" | "expired">;
   };
   idempotency: {
     claim(companyId: string, key: string): Promise<"new" | "done">;
@@ -65,6 +81,8 @@ export type DoorDeps = {
   intents: { append(row: IntentRow): Promise<IntentRow> };
   evidence: { append(row: EvidenceRow): Promise<EvidenceRow> };
   now: () => Date;
+  /** How long an approval stays valid; tests set a negative value to prove expiry. */
+  approvalTtlMs?: number;
   trace?: (event: string) => void;
 };
 
@@ -153,15 +171,45 @@ export class Door {
 
     if (parsed.kind === "post_entries") {
       // The controls come first: a refused command must not reserve its key.
-      const total = parsed.entries.reduce((sum, entry) => sum + entry.amountMinor, 0n);
-      if (total >= this.deps.rules.approvalThresholdMinor && !(await this.deps.approvals.has(caller.companyId, idempotencyKey))) {
-        const decisionId = await this.recordDecision(caller, action, "refused", "approval-required");
+      // One command is one currency: minor units of PKR and USD are not a number.
+      const currencies = new Set(parsed.entries.map((entry) => entry.currency));
+      if (currencies.size > 1) {
+        const decisionId = await this.recordDecision(caller, action, "refused", "mixed-currencies");
         return {
           status: "refused",
-          code: "approval-required",
-          reason: "The amount is over the approval threshold and no reviewer has approved it.",
+          code: "mixed-currencies",
+          reason: "One command must be in one currency. Split it by currency.",
           decisionId,
         };
+      }
+      // The threshold measures the exposure, not the net: a credit never hides a debit.
+      const exposure = parsed.entries.reduce((sum, entry) => sum + (entry.amountMinor < 0n ? -entry.amountMinor : entry.amountMinor), 0n);
+      if (exposure >= this.deps.rules.approvalThresholdMinor) {
+        const hash = commandHash(parsed.entries);
+        if (!(await this.deps.approvals.has(caller.companyId, idempotencyKey))) {
+          // Record what an approval would authorise BEFORE anyone approves it.
+          const expiresAt = new Date(this.deps.now().getTime() + (this.deps.approvalTtlMs ?? APPROVAL_TTL_MS)).toISOString();
+          await this.deps.approvals.request(caller.companyId, idempotencyKey, hash, expiresAt);
+          const decisionId = await this.recordDecision(caller, action, "refused", "approval-required");
+          return {
+            status: "refused",
+            code: "approval-required",
+            reason: "The amount is over the approval threshold and no reviewer has approved it.",
+            decisionId,
+          };
+        }
+        // The approval must be for THIS command, unexpired, and used once.
+        const consumed = await this.deps.approvals.consume(caller.companyId, idempotencyKey, hash, this.deps.now());
+        if (consumed !== "ok") {
+          const code = `approval-${consumed}`;
+          const decisionId = await this.recordDecision(caller, action, "refused", code);
+          return {
+            status: "refused",
+            code,
+            reason: `The approval cannot be used (${consumed}). Ask the reviewer for a new approval link.`,
+            decisionId,
+          };
+        }
       }
 
       // Then the idempotency claim, atomically reserved before any side effect.
@@ -245,7 +293,7 @@ export function memoryDoorStores(events: string[]) {
   const decisions: DecisionRow[] = [];
   const intents: IntentRow[] = [];
   const evidence: EvidenceRow[] = [];
-  const approvals: Array<{ companyId: string; intentId: string; by: string }> = [];
+  const approvals = new Map<string, { commandHash?: string; expiresAt?: string; approvedBy?: string; consumedAt?: string }>();
   const claimed = new Set<string>();
   // A key is reserved the moment it is claimed ("pending"), so two concurrent copies
   // can never both see "new" and both run the side effect.
@@ -256,16 +304,33 @@ export function memoryDoorStores(events: string[]) {
     rules: (rules: { approvalThresholdMinor: bigint }) => rules,
     approvals: () => ({
       async add(companyId: string, intentId: string, by: string) {
-        approvals.push({ companyId, intentId, by });
+        const key = `${companyId}:${intentId}`;
+        approvals.set(key, { ...approvals.get(key), approvedBy: by });
       },
       async has(companyId: string, intentId: string) {
-        return approvals.some((row) => row.companyId === companyId && row.intentId === intentId);
+        return Boolean(approvals.get(`${companyId}:${intentId}`)?.approvedBy);
       },
       async claim(companyId: string, intentId: string) {
         const key = `${companyId}:${intentId}`;
         if (claimed.has(key)) return false;
         claimed.add(key);
         return true;
+      },
+      async request(companyId: string, intentId: string, commandHash: string, expiresAt: string) {
+        const key = `${companyId}:${intentId}`;
+        const row = approvals.get(key);
+        // The first binding wins: a later request can't move the approval to other entries.
+        if (!row?.commandHash) approvals.set(key, { ...row, commandHash, expiresAt });
+      },
+      async consume(companyId: string, intentId: string, commandHash: string, now: Date) {
+        const row = approvals.get(`${companyId}:${intentId}`);
+        if (!row?.approvedBy) return "not-approved" as const;
+        if (!row.commandHash) return "not-bound" as const;
+        if (row.consumedAt) return "already-used" as const;
+        if (row.commandHash !== commandHash) return "changed-command" as const;
+        if (row.expiresAt && now.getTime() > new Date(row.expiresAt).getTime()) return "expired" as const;
+        row.consumedAt = now.toISOString();
+        return "ok" as const;
       },
     }),
     idempotency: () => ({

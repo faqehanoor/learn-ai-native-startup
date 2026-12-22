@@ -133,7 +133,8 @@ export default {
         const status = error.code === "not-signed-in" || error.code === "not-a-member" ? 401 : 403;
         return Response.json({ error: error.code, message: error.message }, { status });
       }
-      return Response.json({ error: "exception", message: (error as Error).message }, { status: 500 });
+      // Raw error text never leaves the Worker.
+      return Response.json({ error: "exception", message: "Something went wrong." }, { status: 500 });
     }
   },
 };

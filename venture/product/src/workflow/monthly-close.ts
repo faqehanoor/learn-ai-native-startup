@@ -54,6 +54,8 @@ export class MonthlyClose {
       steps: CloseSteps;
       /** The current membership, read fresh: a person removed mid-run can't approve. */
       authority?: (person: { userId: string; companyId: string }) => Promise<boolean>;
+      /** The paid check: refuses an unpaid company before the first step runs. */
+      paidCheck?: (companyId: string) => Promise<void>;
     },
   ) {}
 
@@ -67,6 +69,8 @@ export class MonthlyClose {
 
   async start(companyId: string, period: string, actor?: { userId: string }): Promise<CloseState> {
     const processId = this.processId(companyId, period);
+    // The deepest guard: no Workflow step runs for a company whose plan is not paid.
+    if (this.deps.paidCheck) await this.deps.paidCheck(companyId);
     let state = await this.deps.store.load(processId);
     if (!state) {
       const at = this.deps.now().toISOString();

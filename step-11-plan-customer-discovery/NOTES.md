@@ -16,8 +16,8 @@
 
 ## NEEDS HUMAN
 
-1. Send outreach, keep the real contact list outside the repo, interview, and track it here.
-2. Commit, tag `step-11-done`, push (practice questions are done: 10/10).
+1. ~~Send outreach, keep the real contact list outside the repo, interview, and track it here~~ done: the interviews ran in step 12 (INT-01 to INT-10, two syntheses) and the tracker lists exactly these ten rows. The real contact list stayed outside the repo.
+2. Commit, tag `step-11-done`, push (practice questions are done: 10/10) - done (`step-11-done`).
 
 ## Gilsdorf rounds
 

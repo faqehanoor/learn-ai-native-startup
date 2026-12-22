@@ -59,7 +59,9 @@ export async function ingestDocument(caller: Caller, raw: IngestInput, deps: Ing
     deps.privacy.policy,
     {
       filter: deps.privacy.filter,
-      ...(deps.privacy.mapping ? { store: deps.privacy.mapping.store, companyId: caller.companyId, mappingId: deps.privacy.mapping.mappingId } : {}),
+      // One mapping per document: a shared mapping id would make a second document's
+      // placeholders collide with the first document's values in the store.
+      ...(deps.privacy.mapping ? { store: deps.privacy.mapping.store, companyId: caller.companyId, mappingId: `${deps.privacy.mapping.mappingId}:${input.id}` } : {}),
       now: deps.now(),
     },
     text,

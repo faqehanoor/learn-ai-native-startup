@@ -29,8 +29,20 @@
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 11 of 11 (1 C, 2 B D, 3 A, 4 D, 5 A, 6 B, 7 C, 8 D, 9 A, 10 C, 11 C)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 3 of 3, Domain 5: 1 of 1, Domain 6: 7 of 7).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would start finding two pilot companies earlier, because the step's real evidence is missing until a sponsor signs a contract of success. I would deploy to production with staging in front first, since the checklist exists but has never been run. I would then onboard the pilots and log three iteration cycles from what really happened, and not write any of it until it happens.
 
 ## Reflection
 
-Pending: three lines in my own words.
+1. I learned how to run a successful customer pilot by defining clear success criteria, choosing the right sponsor, managing feedback, and measuring each iteration.
+2. The hardest part was understanding how to control pilot scope while handling customer requests and keeping changes safe. I got past it by following the evidence rules and using a staging environment before production.
+3. Next, I will independently explore customer onboarding, feedback-driven product development, and how to manage multiple pilot customers securely.

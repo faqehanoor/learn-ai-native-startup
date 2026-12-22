@@ -29,6 +29,8 @@ export type CloseApiDeps = {
   approvals: {
     decide(token: string, decision: "approved" | "rejected", signedInUserId: string): Promise<{ companyId: string; intentId: string }>;
   };
+  /** The paid check, set by the deployment: refuses an unpaid company before a Workflow starts. */
+  paidCheck?: (caller: CloseCaller) => Promise<void>;
   now: () => Date;
 };
 
@@ -69,6 +71,7 @@ export async function handleClose(url: URL, request: Request, deps: CloseApiDeps
       const body = (await request.json().catch(() => ({}))) as { period?: string; companyId?: string };
       const period = String(body.period ?? "");
       if (!PERIOD.test(period)) throw new Refused("bad-period", "period (YYYY-MM) is required.");
+      await deps.paidCheck?.(caller);
       const id = platformId(caller.companyId, period);
       try {
         const instance = await deps.binding.create({ id, params: { companyId: caller.companyId, period } });
@@ -101,6 +104,8 @@ export async function handleClose(url: URL, request: Request, deps: CloseApiDeps
       const approvalToken = request.headers.get("x-approval-token") ?? "";
       const approval = await deps.approvals.decide(approvalToken, "approved", caller.userId);
       if (approval.companyId !== caller.companyId) throw new Refused("wrong-company", "That approval belongs to another company.");
+      // The instance named by the token must be this company's too, not just the approval.
+      if (!belongsTo(approval.intentId, caller.companyId)) throw new Refused("wrong-company", "That close belongs to another company.");
       const instance = await deps.binding.get(approval.intentId);
       await instance.sendEvent({ type: "approval", payload: { approved: true, by: caller.userId } });
       return Response.json({ sent: "approval", id: instance.id });

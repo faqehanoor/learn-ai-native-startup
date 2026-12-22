@@ -17,6 +17,7 @@
 ## What is not proven yet
 
 - No crash test on real Pi Durable or the SDK (no deploy), no economy-model score (no key), and the comparison worker was not built twice for real. The memo's numbers are estimated.
+- **Review pass (22 Dec 2026):** the OpenAI Agents SDK comparison is a plan only (`crash-test-plan.md` section 6 and the pinned `@openai/agents` version); no SDK worker exists, so the comparison table compares a measured Pi with an unbuilt estimate. Stated here so the memo is not read as a measured comparison.
 
 ## NEEDS HUMAN (exactly what I must do)
 
@@ -33,6 +34,12 @@
 
 Practice: 11/11
 Missed: none
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would get the Cloudflare CLI and a model key before writing the memo, so the kill tests and the economy-model score are measured rather than estimated. I would build the comparison worker on both foundations and kill each mid-run, as the step asks. Then I would read the memo and make the foundation decision myself; the draft is still the open stack and the numbers are estimated.
 
 ## Reflection
 

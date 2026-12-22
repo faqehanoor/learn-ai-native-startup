@@ -141,5 +141,5 @@ ask what the dashboard must show first. No description change was needed.
 
 ## What the founder must do
 - Replace the SYNTHETIC fixtures with real, anonymized notes when you have them.
-- Run each input in a fresh session of your own tool (Claude Code or Codex) and record the actual answer: in the OpenCode environment this skill is not registered, so tool-level loading is still unproven.
+- Run each input in a fresh session of your own tool (Claude Code or Codex) and record the actual answer: tool-level loading is proven in OpenCode (Runs 4-6 above), but Claude Code and Codex have not been tested.
 - If any input misses or misuses the skill, rewrite the description and re-run all four.

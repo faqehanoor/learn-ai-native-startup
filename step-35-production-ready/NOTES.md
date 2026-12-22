@@ -24,7 +24,7 @@
 
 ## What is not proven yet
 
-- **The real load run at ten times pilot volume, with model calls.** Not run: it spends money and needs my approval and cap. `docs/load-report.md` (what held, what broke first, with traces, a fix for each break) is not written. The harness here replays recorded answers, so it proves the harness and the in-process close state machine, **not** Cloudflare Workflows, Durable Objects, Neon connections or AI Gateway under load.
+- **The real load run at ten times pilot volume, with model calls.** Not run: it spends money and needs my approval and cap. **Review pass (22 Dec 2026):** the load harness runs in-process with memory stores and no model calls, so its numbers are not production evidence, and `docs/load-report.md` stays empty until the real run. `docs/load-report.md` (what held, what broke first, with traces, a fix for each break) is not written. The harness here replays recorded answers, so it proves the harness and the in-process close state machine, **not** Cloudflare Workflows, Durable Objects, Neon connections or AI Gateway under load.
 - **The Neon restore.** Not run; `restore-drill.md` has no result.
 - **The incident drill.** Not run with a partner or friend; `incident-drill.md` has no result.
 - **The status page.** Not set up.
@@ -46,8 +46,19 @@
 
 ## Practice questions
 
-PENDING (mine): answer all ten on my own first, then record the score and the domains I missed.
+Practice: 10 of 10 (1 A, 2 B, 3 D, 4 C D, 5 B, 6 C, 7 A, 8 B, 9 D, 10 A)
+Missed: none
+
+Answered on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script.
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would set the budget cap first and run the real load test on staging at ten times pilot volume with model calls, because the harness here only replays recorded answers and proves the in-process close. I would then write `docs/load-report.md` and fix what broke first. I would also run the restore drill and the incident drill with someone following only the runbook, set up the status page and record Defence 5; none of those is done yet.
 
 ## Reflection
 
-PENDING (mine, three lines in my own words): what I learned; what was hard and how I got past it; what I will learn next on my own.
+1. I learned that making a product work is not enough. A production-ready system also needs load testing, alerts, restore drills, runbooks, and incident response plans. Reliability must be tested before real customers depend on the product.
+2. The difficult part was understanding how to prepare for failures before they happen. I understood this by separating monitoring, recovery, and incident response into clear responsibilities.
+3. I will explore load-testing tools, monitoring systems, alert configuration, and backup restoration practices.

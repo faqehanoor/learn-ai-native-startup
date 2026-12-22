@@ -22,6 +22,7 @@ import { nativeNeonAdapter } from "../src/dsor/adapters/native-neon.js";
 import { Door } from "../src/dsor/door.js";
 import { neonDoorStores } from "../src/dsor/neon-stores.js";
 import { resolveCaller, type Session } from "../src/tenant/module.js";
+import { ledgerDashboardData } from "../src/dashboard/ledger-data.js";
 import { ApprovalService } from "../src/worker/approvals.js";
 import { neonApprovalStore } from "../src/worker/neon-approval-store.js";
 import { PiLedger, type PiLedgerDeps } from "../src/worker/pi-runtime.js";
@@ -159,19 +160,32 @@ export class LedgerConversationDO extends DurableObject<Env> {
         throw new Error("Removing members is Better Auth's job.");
       },
     };
+    const door = new Door({
+      port,
+      adapterFor: () => port,
+      memberships,
+      rules: { approvalThresholdMinor: BigInt(env.APPROVAL_THRESHOLD_MINOR ?? "100000") },
+      ksor: { versionsFor: ruleVersionsForAction },
+      ...stores,
+      now,
+    });
+    const caseFile = new CaseFile(neonCaseFileStore(c), now);
     return {
-      door: new Door({
-        port,
-        adapterFor: () => port,
-        memberships,
-        rules: { approvalThresholdMinor: BigInt(env.APPROVAL_THRESHOLD_MINOR ?? "100000") },
-        ksor: { versionsFor: ruleVersionsForAction },
-        ...stores,
-        now,
-      }),
-      caseFile: new CaseFile(neonCaseFileStore(c), now),
+      door,
+      caseFile,
       approvals: new ApprovalService({ secret: env.APPROVAL_LINK_SECRET, store: neonApprovalStore(c), memberships, now }),
       now,
+      // Step 38: the dashboard's data port. The door, the case file and the signed-in
+      // person's own company; no usage store is wired here yet, so cost says
+      // "not available" rather than a made-up number.
+      dashboard: {
+        data: ledgerDashboardData({ caseFile, door, now }),
+        companyName: async (companyId2: string) =>
+          c.transaction(companyId2, async (query) => {
+            const { rows } = await query.query("select name from organization where id = $1", [companyId2]);
+            return rows[0]?.name ?? "Your company";
+          }),
+      },
     };
   }
 
@@ -261,12 +275,9 @@ export class LedgerConversationDO extends DurableObject<Env> {
       if (url.pathname === "/approval-link" && request.method === "POST") {
         const body = (await request.json()) as { intentId?: string; reviewerUserId?: string };
         if (caller.role !== "owner") throw new Refused("forbidden", "Only an owner asks for an approval link.");
-        const link = (await import("../src/worker/approvals.js")).signApprovalLink(this.env.APPROVAL_LINK_SECRET, {
-          companyId,
-          intentId: String(body.intentId),
-          reviewerUserId: String(body.reviewerUserId),
-          expiresAt: Date.now() + 7 * 24 * 3600 * 1000,
-        });
+        // The checked mint: the named reviewer must be a member who may approve,
+        // and the intent must belong to this company (never another's).
+        const link = await ledger.approvals.mintFor(caller.userId, companyId, String(body.intentId), String(body.reviewerUserId));
         return Response.json({ token: link, url: `${this.env.APPROVAL_BASE_URL ?? ""}?token=${encodeURIComponent(link)}` });
       }
 
@@ -282,11 +293,10 @@ export class LedgerConversationDO extends DurableObject<Env> {
 
       return new Response("not found", { status: 404 });
     } catch (error) {
-      const refused = error instanceof Refused;
-      return Response.json(
-        { error: refused ? error.code : "exception", message: (error as Error).message },
-        { status: refused ? 403 : 500 },
-      );
+      // A refusal is ours and safe to show. Anything else stays internal: raw library
+      // or database error text is never returned at the HTTP boundary.
+      if (error instanceof Refused) return Response.json({ error: error.code, message: error.message }, { status: 403 });
+      return Response.json({ error: "exception", message: "Something went wrong." }, { status: 500 });
     }
   }
 }

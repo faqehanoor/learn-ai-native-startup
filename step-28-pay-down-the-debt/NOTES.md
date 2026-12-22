@@ -36,8 +36,20 @@
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 10 of 10 (1 D, 2 B C, 3 A, 4 D, 5 A, 6 C, 7 B, 8 A, 9 D, 10 B)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 1: 1 of 1, Domain 4: 9 of 9).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would read and confirm the triage before the sprint starts, so sprint 1 fixes the items I actually agreed with. I would push early so the CI workflow runs on GitHub and make the check required before merging to `main` in the fork's settings. I would also schedule sprints 2 and 3 from the start instead of leaving them as planned items.
 
 ## Reflection
 
-Pending: three lines in my own words.
+1. I learned how to audit technical debt, prioritize risks, prevent new debt with automated checks, and manage fixes across multiple sprints.
+2. The hardest part was understanding how to prioritize different types of debt and decide which shortcuts could be accepted. I got past it by focusing on risk, writing tests before fixes, and documenting decisions.
+3. Next, I will independently explore automated code audits, regression testing, and ways to prevent architectural drift in AI-built applications.

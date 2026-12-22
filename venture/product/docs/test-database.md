@@ -130,3 +130,66 @@ psql "$ADMIN_URL" -c "drop role ledger_worker;"
 - Drop the role only if no other database uses it (`drop role` fails safely if it does).
 - Refuse to drop if the database name does not contain `test` or the address is not the one you wrote down in section 0.
 - Known limits of the grants guard: it groups grants by table name, not schema; and it does not check membership in another role with BYPASSRLS (reachable with `SET ROLE`).
+
+## 7. Neon route (PowerShell): a disposable branch for the skipped tests
+
+The three integration files above also run on a **Neon branch**: it copies the dev
+branch's schema and data, so no migration is needed on it. The commands are
+prepared, **not run** by the AI. `neonctl` authenticates as you; nothing is stored
+in this repo, and the connection string is never printed.
+
+```powershell
+# 0. Sign in and identify the project and the source branch.
+npx neonctl auth
+npx neonctl projects list
+$ProjectId = '<your Neon project id>'
+npx neonctl branches list --project-id $ProjectId
+
+# The branch is copied from dev, NEVER from production.
+$SourceBranch = 'dev'
+if ($SourceBranch -match '^(production|main|primary)$') { throw "refusing: $SourceBranch looks like a production branch" }
+
+# 1. Create the disposable branch.
+$BranchName = "test-$((Get-Date).ToString('yyyyMMdd-HHmmss'))"
+if ($BranchName -match 'prod') { throw 'refusing: the branch name looks like production' }
+npx neonctl branches create --project-id $ProjectId --name $BranchName --parent $SourceBranch
+
+# 2. Put the branch's two connection strings in the environment for this window only.
+#    Keep the current ones so they can be restored in step 4.
+$OldDatabaseUrl = $env:DATABASE_URL
+$OldTestDatabaseUrl = $env:TEST_DATABASE_URL
+$env:DATABASE_URL      = (npx neonctl connection-string $BranchName --project-id $ProjectId --role-name neondb_owner --database-name neondb).Trim()
+$env:TEST_DATABASE_URL = (npx neonctl connection-string $BranchName --project-id $ProjectId --role-name ledger_worker --database-name neondb).Trim()
+
+# 3. Confirm the target before running anything: the branch is not production,
+#    and both URLs point at the SAME host and database (the test branch).
+$branch = (npx neonctl branches get $BranchName --project-id $ProjectId --output json | ConvertFrom-Json)
+if ($branch.name -match 'production') { throw 'refusing: this branch is production' }
+foreach ($name in 'DATABASE_URL', 'TEST_DATABASE_URL') {
+  $u = [uri](Get-Item "Env:$name").Value
+  "check $name -> host=$($u.Host) db=$($u.AbsolutePath.Trim('/')) user=$($u.UserInfo.Split(':')[0])"
+}
+$ownerHost = ([uri]$env:DATABASE_URL).Host
+$workerHost = ([uri]$env:TEST_DATABASE_URL).Host
+if ($ownerHost -ne $workerHost) { throw 'refusing: the owner and the worker are not on the same branch' }
+# Also confirm the branch's endpoint host appears in the URLs (the field name is
+# checked with: npx neonctl branches get $BranchName --project-id $ProjectId --output json)
+if ($ownerHost -notlike "*$($branch.endpoints[0].host)*" -and $ownerHost -notmatch $branch.id) { throw 'refusing: the URL does not belong to the test branch' }
+
+# 4. Run the tests that skip without TEST_DATABASE_URL, then restore and delete.
+cd venture\product
+npx vitest run test/rls.product.integration.test.ts test/neon-atomicity.integration.test.ts test/worker-grants.integration.test.ts
+cd ..
+$env:DATABASE_URL = $OldDatabaseUrl
+$env:TEST_DATABASE_URL = $OldTestDatabaseUrl
+npx neonctl branches delete $BranchName --project-id $ProjectId
+```
+
+- The first two tests read `DATABASE_URL` (owner: setup and cleanup) **and**
+  `TEST_DATABASE_URL` (worker: the assertions); the grants guard reads the worker
+  one. Point both at the same branch, as above.
+- If `neonctl` reports a different JSON shape, read it with
+  `npx neonctl branches get $BranchName --project-id $ProjectId --output json`
+  and adjust the endpoint check - do not skip the production check.
+- The branch is disposable: deleting it deletes everything written on it.
+

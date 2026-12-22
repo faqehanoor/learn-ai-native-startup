@@ -71,7 +71,7 @@ take them?"* Then: *"What did you pay for that?"* The answer replaces the two gu
 
 ## What would change the price
 
-- Owners who spend far less than PKR 2,500 today (none in the interviews so far: the two who named a figure pay 12,000 and 15,000).
+- Owners who spend far less than PKR 2,500 today (none in the interviews so far: the three who named a figure pay 12,000, 15,000 and 12,000 - INT-03, INT-05 and INT-10).
 - A quoted review cost much lower (or higher) than $10/hour.
 - A measured review time from the prototype sessions (step 14).
 - The founder's answer on whether to price near the anchor - the one decision this document leaves open.

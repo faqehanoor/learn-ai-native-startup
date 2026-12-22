@@ -33,20 +33,33 @@
 - **The Container.** This Cloudflare account is on the free plan: `wrangler containers list` was refused ("Deploying containers requires the Workers Paid plan"). Production needs the paid plan; local evaluation is the free-plan route the step allows.
 - **Wiring into every live flow.** The module and its tests exist; the worker and MCP paths have not been changed to call it (the durable-worker files are being worked on concurrently).
 - **Worker accuracy with/without masking** (needs the golden set and a model key) and **cost per 1,000 messages** (needs a Container run).
+- **Review pass (22 Dec 2026):** the canary tests verify the rule-based mask/refuse paths with the test filter only (no model was reachable, as above); the eval scorer and the 100-case corpus exist but have not been run against the real model.
 
 ## NEEDS HUMAN (exactly what I must do)
 
 1. Fill the action column in `docs/personal-data-flows.md` (one action + one line per flow) and the retention line; record the two hardest choices in the decision log.
 2. Choose the operating point per flow once the model is measured.
-3. Enable the Workers Paid plan for the Container, or accept the free-plan limitation in writing.
+3. ~~Enable the Workers Paid plan for the Container, or accept the free-plan limitation in writing.~~ Accepted in writing on 21 Dec 2026: staying on the free plan (decision log, 21 Dec). The filter is tested locally only.
 4. Have a qualified expert confirm the field's personal-data claims.
 5. Answer the ten practice questions on my own and write the three reflection lines.
 6. Commit, tag `step-31-done`, push.
 
 ## Practice questions
 
-PENDING (mine): answer all ten on my own first, then record the score and the domains I missed here.
+Practice: 10 of 10 (1 C, 2 A D, 3 B, 4 D, 5 A, 6 C, 7 B, 8 D, 9 A D, 10 B)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 6 of 6, Domain 5: 4 of 4).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would check that the model weights could be reached from this machine before building the eval around them, because the 100-case corpus never ran through the real Privacy Filter. I would fill the action column in `docs/personal-data-flows.md` myself first, since the module cannot be wired into the live flows until each flow has an action. I would then wire the module into the worker and MCP paths, and record plainly that the Container and the real model are not verified on the free plan.
 
 ## Reflection
 
-PENDING (mine, three lines in my own words): what I learned; what was hard and how I got past it; what I will learn next on my own.
+1. I learned how privacy filters protect sensitive information by detecting and removing personal data before it is shared with AI systems or external services.
+2. The hardest part was understanding where privacy filters should be applied, but I got past it by reviewing how data moves through the system and identifying sensitive information.
+3. Next, I will learn more about privacy-preserving AI, data anonymization, and testing privacy filters in real-world applications.

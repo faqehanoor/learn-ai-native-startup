@@ -29,6 +29,7 @@
 - **The question set** is a draft written by the AI; the founder owns it and the targets.
 - **The threshold** per flow is the founder's choice.
 - **Embedding cost** for a typical customer (for step 36) is not measured.
+- **Review pass (22 Dec 2026):** the production ingest/publish runner does not exist yet (`ingestDocument` and `publish` have tests only) and no deployment constructs `SearchService`; and the HNSW index is filtered after the ANN scan (pgvector post-filter), so on a large corpus a company could receive fewer than `k` rows even when matches exist - a tenant wall that is safe, with a recall limit to measure. Placeholder mappings are now one per document with a hashed nonce, avoiding collisions across documents.
 
 ## NEEDS HUMAN (exactly what I must do)
 
@@ -39,8 +40,20 @@
 
 ## Practice questions
 
-PENDING (mine): answer all eleven on my own first, then record the score and the domains I missed.
+Practice: 11 of 11 (1 D, 2 C, 3 A, 4 B D, 5 A, 6 C, 7 B, 8 C, 9 A, 10 B, 11 C)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 11 of 11).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would deploy early so the retrieval set runs on the real `bge-m3` embedder, since the score so far measures the plumbing with the test embedder, not meaning quality. I would write the retrieval question set and set the targets myself before running it, because the draft was written by my AI. I would also choose the threshold per flow and run the connector in Claude and ChatGPT to save the screenshots, which are still open.
 
 ## Reflection
 
-PENDING (mine, three lines in my own words): what I learned; what was hard and how I got past it; what I will learn next on my own.
+1. I learned how semantic search with pgvector helps find relevant information based on meaning, while hybrid search improves results for exact names and codes. I also learned why citations, approved rules, tenant isolation, and correct abstention are important.
+2. The hardest part was understanding how to balance finding relevant passages with avoiding unsupported answers, but I got past it by comparing retrieval results and learning when the system should abstain.
+3. Next, I will learn more about pgvector, hybrid search, retrieval evaluation, and building reliable document-search systems with secure background processing.

@@ -8,7 +8,7 @@ import { memoryDoorStores, Door } from "../src/dsor/door.js";
 const ownerA: Caller = { userId: "user-a", companyId: "company-a", role: "owner" };
 const viewerA: Caller = { userId: "viewer-a", companyId: "company-a", role: "viewer" };
 
-function setup(options: { adapterThrows?: boolean; memberships?: Array<{ userId: string; companyId: string; role: "owner" | "reviewer" | "viewer" }> } = {}) {
+function setup(options: { adapterThrows?: boolean; approvalTtlMs?: number; memberships?: Array<{ userId: string; companyId: string; role: "owner" | "reviewer" | "viewer" }> } = {}) {
   const events: string[] = [];
   const stores = memoryDoorStores(events);
   const port = fakeAdapter(
@@ -37,6 +37,7 @@ function setup(options: { adapterThrows?: boolean; memberships?: Array<{ userId:
     intents: stores.intents(),
     evidence: stores.evidence(),
     now: () => new Date("2026-12-19T10:00:00Z"),
+    ...(options.approvalTtlMs !== undefined ? { approvalTtlMs: options.approvalTtlMs } : {}),
     trace: (event) => events.push(event),
   });
   return { door, events, port };
@@ -143,6 +144,50 @@ describe("the governed door", () => {
     await door.execute(ownerA, { kind: "approve", intentId: "key-5" }, "key-6");
     const approved = await door.execute(ownerA, { kind: "post_entries", entries: [big] }, "key-5");
     expect(approved.status).toBe("committed");
+  });
+
+  it("refuses an approval that was granted for different entries", async () => {
+    const { door } = setup();
+    const big = { ...entry, amountMinor: 200_000n };
+    expect(await door.execute(ownerA, { kind: "post_entries", entries: [big] }, "key-bind")).toMatchObject({ status: "refused", code: "approval-required" });
+    await door.execute(ownerA, { kind: "approve", intentId: "key-bind" }, "key-bind-approve");
+    // The reviewer approved the 200,000 command; a different one under the same key is refused.
+    const changed = { ...big, amountMinor: 300_000n };
+    expect(await door.execute(ownerA, { kind: "post_entries", entries: [changed] }, "key-bind")).toMatchObject({ status: "refused", code: "approval-changed-command" });
+  });
+
+  it("refuses an approval with no recorded binding (a link minted for an arbitrary intent)", async () => {
+    const { door } = setup();
+    const big = { ...entry, amountMinor: 200_000n };
+    await door.execute(ownerA, { kind: "approve", intentId: "key-unbound" }, "key-unbound-approve");
+    expect(await door.execute(ownerA, { kind: "post_entries", entries: [big] }, "key-unbound")).toMatchObject({ status: "refused", code: "approval-not-bound" });
+  });
+
+  it("refuses an expired approval", async () => {
+    const { door } = setup({ approvalTtlMs: -1000 });
+    const big = { ...entry, amountMinor: 200_000n };
+    expect(await door.execute(ownerA, { kind: "post_entries", entries: [big] }, "key-exp")).toMatchObject({ status: "refused", code: "approval-required" });
+    await door.execute(ownerA, { kind: "approve", intentId: "key-exp" }, "key-exp-approve");
+    expect(await door.execute(ownerA, { kind: "post_entries", entries: [big] }, "key-exp")).toMatchObject({ status: "refused", code: "approval-expired" });
+  });
+
+  it("refuses a command that mixes currencies instead of adding PKR to USD", async () => {
+    const { door, port } = setup();
+    const pkr = { ...entry, currency: "PKR", amountMinor: 50_000n };
+    const usd = { ...entry, currency: "USD", amountMinor: 50_000n };
+    const outcome = await door.execute(ownerA, { kind: "post_entries", entries: [pkr, usd] }, "key-mixed");
+    expect(outcome).toMatchObject({ status: "refused", code: "mixed-currencies" });
+    expect(port.postedEntries()).toHaveLength(0);
+  });
+
+  it("measures the approval threshold on the exposure, so a credit cannot hide a debit", async () => {
+    const { door, port } = setup();
+    const debit = { ...entry, amountMinor: 90_000n };
+    const credit = { ...entry, amountMinor: -90_000n };
+    // The net is zero; the exposure is 180,000, over the 100,000 threshold.
+    const outcome = await door.execute(ownerA, { kind: "post_entries", entries: [debit, credit] }, "key-credit");
+    expect(outcome).toMatchObject({ status: "refused", code: "approval-required" });
+    expect(port.postedEntries()).toHaveLength(0);
   });
 
   it("[DSOR-EXE-01a] refuses a command that carries a company id (the company comes from the caller)", async () => {

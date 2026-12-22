@@ -62,8 +62,8 @@ If I cannot argue one out with evidence, it becomes a question for the pilot.
 
 1. Have the qualified accountant review the spec's rules.
 2. Send the permission requests and paste redacted replies into `data-permission.md`.
-3. Write "What I would do differently" and the reflection in my own words.
-4. Commit, tag `step-17-done`, push.
+3. ~~Write "What I would do differently" and the reflection in my own words~~ done: both sections are below.
+4. Commit, tag `step-17-done`, push - `step-17-done` exists.
 
 ## Gilsdorf rounds
 

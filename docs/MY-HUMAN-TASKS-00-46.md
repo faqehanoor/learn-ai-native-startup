@@ -14,7 +14,7 @@ cannot be finished without it.
 3. Steps 08, 13, 17, 18, 24: a qualified accountant's review (rules, spec, golden answers, security notes).
 4. Steps 06, 15, 24, 27, 35, 42: Defence recordings 1-6.
 5. Steps 26-27: two pilot companies with signed contracts.
-6. Steps 31-46: the founder decisions and real people each step needs (the steps are not built yet).
+6. Steps 31-54: the founder decisions and real people each step needs (all of 31-54 now have their agent-side slice built; each step's `NOTES.md` lists what is still yours). Steps 47-54 are at the end of this file.
 
 ---
 
@@ -43,7 +43,7 @@ cannot be finished without it.
 
 ## Step 06 - Measure an AI Worker
 1. **Defence 1 (recorded).** Original: up to five minutes - the worker runs; one call from the trace with its cost worked out aloud; one failed case and what you changed; one thing Claude wrote that you changed or refused. Why you: it assesses your understanding. Prepared: the eval report and model comparison. Action: record it, put the link at the top of `step-06-measure-an-ai-worker/NOTES.md`. Blocks: yes (`step-06-done` tag is missing).
-2. **Qualified accountant signs the golden answers.** Original: the expected answers are filled by you and your expert. Why you: a professional must confirm what customers rely on. Action: get the sign-off. Blocks: yes for charging.
+2. **The accountant's review record.** Original: the expected answers are filled by you and your expert. A real accountant reviewed all 20 rows on 21 December 2026 (name not recorded); her words are transcribed in `golden/README.md`, which now states that the original message is kept outside Git (it is not in the repo, by the founder's choice - see the golden README). Why you: only she can supply her name, role and date. Action: if she agrees and it is safe to do so, record her name/role/date, and keep the original message wherever you decided it belongs. Blocks: yes before customers rely on the rules.
 3. **Tag `step-06-done`.**
 
 ## Step 07 - Choose Your Vertical
@@ -51,7 +51,7 @@ cannot be finished without it.
 2. **Tag exists** (`step-07-done`).
 
 ## Step 08 - The Founding Pair
-1. **Expert re-approval of the 20 KSoR rules.** Original: a person (never Claude) approved each rule, and NOTES says how. Why you: the rules are domain policy a customer relies on. Prepared: 20 rule documents, `ksor build` admitting 20. Action: have the expert read and approve them; update `venture/docs/review-contract.md` (its expert line currently records `signed: yes` without an expert - the agent has queued an honesty fix). Blocks: yes (`step-08-done` tag missing).
+1. **Expert re-approval of the 20 KSoR rules.** Original: a person (never Claude) approved each rule, and NOTES says how. Why you: the rules are domain policy a customer relies on. Prepared: 20 rule documents, `ksor build` admitting 20. The contract's expert line was corrected in commit `be69100` and now reads `signed: no - awaiting a committed expert` (13 rules are still marked not verified against the primary text). Action: have the expert read and approve them and sign the contract. Blocks: yes (`step-08-done` tag missing).
 2. **Lawyer for equity questions.** Original: equity needs a lawyer. Action: only if you split equity. Blocks: no.
 3. **Tag `step-08-done`.**
 
@@ -75,7 +75,7 @@ cannot be finished without it.
 ## Step 14 - The Prototype as a Prop
 1. **Retest the v2 changes with a person** (optional). Original: five sessions; one change made. Action: one more session if you want the change tested. Blocks: no.
 2. **Measure a real expert review time.** Blocks: no.
-3. **Tag `step-14-done`** (missing).
+3. **Retag `step-14-done`.** The tag exists but points at `e52deb2`, which is before the step 14 write-up; in GitHub Desktop delete and recreate it on the commit that includes the NOTES (the agent does not tag).
 
 ## Step 15 - The Idea Gate
 1. **One real customer action.** Original: gate 3 needs a customer action (pilot, letter of intent, referral, time given), not compliments. Why you: it is a real person. Action: get one written signal. Blocks: yes for gate 3.
@@ -91,7 +91,7 @@ cannot be finished without it.
 2. **Written data permissions.** Original: a redacted written permission per pilot customer, or pending requests recorded. Action: send the permission requests. Blocks: yes for real data.
 
 ## Step 18 - Build the Durable Worker
-1. **Enable R2 in the Cloudflare dashboard.** Original: receipts in R2 as evidence. Why you: the account owner must enable R2 ("Please enable R2 through the Cloudflare Dashboard"); the agent cannot. Prepared: the code stores receipts under `company:<companyId>:receipts:<sha256>` when the `RECEIPTS` binding exists. Action: Dashboard → R2 → enable, then tell the agent to re-add the binding to `wrangler.pi.jsonc`. Blocks: yes.
+1. **Enable R2 in the Cloudflare dashboard.** Original: receipts in R2 as evidence. Why you: the account owner must enable R2 ("Please enable R2 through the Cloudflare Dashboard"); the agent cannot. Prepared: the code stores receipts under `company:<companyId>:receipts:<sha256>` when the `RECEIPTS` binding exists. Action: Dashboard → R2 → enable, then run `npx wrangler r2 bucket create ledger-desk-receipts`, then tell the agent to re-add the binding to `wrangler.pi.jsonc`. Blocks: yes.
 2. **The fifty-job cost measurement.** Original: fifty jobs priced and compared with step 13. Why you: it needs a paid/real model key with quota (~50 runs). Prepared: `scripts/price-jobs.ts`. Action: provide a key with quota and approve the run. Blocks: yes.
 3. **Your own check of the five mistakes of 33.8.** Original: you go through invented API, lost work, doubled side effect, waiting cost, blind retry by hand. Why you: the README says it must not be the AI's check. Prepared: the five-item checklist in NOTES with the files to read. Action: read and tick them. Blocks: yes.
 4. **Practice questions (11) and reflection (3 lines).** Why you: assessed understanding. Action: answer in `step-18-build-the-durable-worker/NOTES.md`. Blocks: yes for the tag.
@@ -103,10 +103,11 @@ cannot be finished without it.
 
 ## Step 20 - The Customer Door
 1. **Meta app, WhatsApp test number, webhook, business verification.** Original: WhatsApp Cloud API, number linked by one-time code, opt-in, 24-hour window, templates, Meta business verification. Why you: your Meta account, identity and business verification. Prepared: `src/channels/whatsapp.ts` with signature check, duplicate handling, linking and no escalation path; tests. Action: create the Meta app, add the WhatsApp test number, set the webhook URL, start business verification now (it takes weeks). Blocks: yes for the WhatsApp half.
-2. **Three live break-in attempts.** Original: changed URL, company ID in the request, a document claiming another company. Why you: you must try them and record them. Prepared: the deployed staging tenant wall. Action: run the three attempts and write each result in `step-20-the-customer-door/NOTES.md`. Blocks: yes.
-3. **Better Auth on the deployed Worker.** Prepared: `deploy/auth.ts`, `deploy/auth-worker.ts`, `migrations/0004_better_auth.sql`, integration test. Action: approve a staging deploy once the test is green. Blocks: yes.
-4. **Practice questions and reflection.** Not done. Blocks: yes for the tag.
-5. **Tag `step-20-done`.**
+2. **Replay attempt 1 yourself and write one line.** The agent ran all three attempts (all passed: changed URL -> 403; named company ignored; document treated as data), recorded in NOTES. The step wants your own run. Action: `POST /message?company=company-b&conversation=root` with A's token, then one line in NOTES. Blocks: yes for full credit.
+3. **Set the WhatsApp secrets yourself.** `cf workers secrets update WHATSAPP_APP_SECRET` and `cf workers secrets update WHATSAPP_VERIFY_TOKEN` in your terminal (the code now has the GET verification handshake; nothing is deployed). Blocks: yes for the Meta webhook.
+4. **Better Auth on the deployed Worker.** Prepared: `deploy/auth.ts`, `deploy/auth-worker.ts`, `migrations/0004_better_auth.sql`, integration test. Action: approve a staging deploy once the test is green. Blocks: yes.
+5. **Practice questions and reflection.** Not done. Blocks: yes for the tag.
+6. **Tag `step-20-done`.**
 
 ## Step 21 - Your Product as an MCP Connector
 1. **Connect in Claude and ChatGPT; screenshots.** Original: `claude.png`, `chatgpt.png`. Why you: your accounts. Prepared: the `/mcp` endpoint and demo connector. Action: add the connector, capture both. Blocks: yes.
@@ -268,11 +269,59 @@ cannot be finished without it.
 
 ---
 
+## Steps 47-54 (agent slices built 22 Dec 2026; each step's `NOTES.md` is the detailed list)
+
+## Step 47 - Enterprise Ready
+1. **Deploy SSO** with a real identity provider and capture the proof. The migration `0011_sso.sql` was applied to the Neon dev branch by the agent without asking first; `0012_usage_columns.sql` is written but not applied - review/approve both. Blocks: yes.
+2. **Deploy the sandbox Cron** (`"crons": ["0 3 * * *"]`) and wire its Neon store. Blocks: yes.
+3. **Prospect conversations:** replace the public-source gap analysis with what real buyers say (anonymized). Blocks: yes.
+4. **Decide** support hours, time zone, retention periods, service-level numbers; get a lawyer's read of the remedy wording. Blocks: yes before enterprise customers.
+5. **Decision-log row** (which gaps to build first, sandbox policy), **Gilsdorf grades** of the documents, **reflection**, tag `step-47-done`.
+
+## Step 48 - Build Go-to-Market
+1. **Decision-log row:** which segments to open, and whether an accounting firm is a channel, a reviewer or a customer. The step 41 channel choice in `venture/docs/channel.md` is still blank. Blocks: yes.
+2. **Gilsdorf grades** of the drafts, **reflection**, tag `step-48-done`.
+3. Practice questions are recorded as 11/11 in NOTES - confirm that is your own score.
+
+## Step 49 - The Financial Model
+1. **Decision-log row:** bootstrapping or raising, and the price question. Blocks: yes.
+2. **Your real numbers:** opening cash, your pay, real fixed costs (replace the assumed rows in `plan.md`); replace or delete the cap table's valuation figures (the agent chose round numbers). Blocks: yes.
+3. **Gilsdorf grades**, **reflection**, tag `step-49-done`.
+4. The model shows a 41.7% margin at PKR 2,500 - the price is still a hypothesis and the founder's call.
+
+## Step 50 - The Company Story
+1. **Case study approval:** none exists; send it to a real client only when there is one, and save a redacted approval. Blocks: yes for the case study.
+2. **Second-AI review** of `memo.md` and its evidence; **Gilsdorf grades**; **decision-log row** (next step); **reflection**; tag `step-50-done`.
+3. The URLs in `next.md` are marked "not checked" - check them before applying.
+
+## Step 51 - Capstone and Demo Day
+1. **Defence 7 (recorded, ten minutes)**, link at the top of NOTES. Blocks: yes.
+2. **Demo Day** present live if the cohort holds one. Blocks: yes.
+3. **Second-AI review** of `scale-gate.md` and `evidence-trail.md`; **decision-log row** (stay in Scale or not); **week away** (not happened, so the Scale gate cannot pass); **reflection**; rewrite the required-reading paragraph in your own words; tag `step-51-done`.
+
+## Step 52 - Know the Exam
+1. Read `docs/pcsf-f-exam-guide.md` and fill `exam-facts.md` **without AI**.
+2. Fill `exam/blueprint.md` and `exam/patterns.md`; answer the steps 1-51 practice questions in `my-answers.md` and run `npm run score`; sit the 35-question diagnostic with `--seed <n>` and fill `diagnostic-1.md` and `baseline.md`.
+3. **Decision-log row** (what to revise first), **reflection**, tag `step-52-done`.
+
+## Step 53 - Revise Weak Domains
+1. Write `exam/plan.md` yourself (logged in the decision log); do the case drills, fault drills on `drill/` branches (co-founder plants faults), examiner sessions and the one gap you build for real.
+2. Sit Diagnostic 2 (different seed), write `exam/progress.md`, talk it through with your co-founder.
+3. **Gilsdorf rounds and second-AI review**, **reflection**, tag `step-53-done`.
+
+## Step 54 - Timed Practice
+1. Write `work/exam-day.md` yourself; sit Mock A (180 minutes, AI closed), score it, write `work/missed-a.md`.
+2. Set the readiness gate in `work/booking.md` before Mock B; sit Mock B at least three days later, score it, run the tally, write `work/missed-b.md`.
+3. Make and write the **booking decision**, talk it through with your co-founder, record it in the decision log.
+4. **Gilsdorf rounds and second-AI review**, **reflection**, tag `step-54-done`.
+
+---
+
 ## Recurring human tasks in every step
 - **Practice questions:** answer them on your own, without AI, then record the score and missed domains in `NOTES.md` (the agent must not answer them for you).
 - **Reflection:** three lines in your own words (learned / hard / next).
 - **Gilsdorf rounds:** the agent can grade a draft with evidence, but the final judgment and the accept/reject is yours.
 - **Decision log entries:** the "who decided" column is yours for founder decisions; the agent only writes "co-founder suggestion accepted" when you accepted one.
-- **Commit, tag, push:** the AI never does it. Review in GitHub Desktop and create `step-NN-done` tags yourself (missing for steps 06, 14, 15, 16, 18 and 20-30 as of 20 Dec 2026).
+- **Commit, tag, push:** the AI never does it. Review in GitHub Desktop and create `step-NN-done` tags yourself. As of the 22 Dec 2026 review pass the tags exist for 00-05, 07-14, 17 and 19; missing for 06, 15, 16, 18 and 20-54; `step-14-done` needs to be retagged on its write-up commit. `.eval-build` is still tracked in the index (deleted in the working tree), so include that deletion in your next commit.
 - **Defences:** 1 (step 6), 2 (15), 3 (24), 4 (27), 5 (35), 6 (42), 7 (51, outside this range).
 - **Real people:** every interview, expert, pilot sponsor, customer and reviewer is a real person you bring; the agent never invents them.

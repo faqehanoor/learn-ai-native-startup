@@ -59,7 +59,8 @@ async function choose(request: string): Promise<string | null> {
       await new Promise((resolve) => setTimeout(resolve, attempt * 5000));
       continue;
     }
-    if (!response.ok) throw new Error(`HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`);
+    // Never put the provider's response body into an error: it can echo request or key context.
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const body = (await response.json()) as ChatResponse;
     return body.choices?.[0]?.message?.tool_calls?.[0]?.function?.name ?? null;
   }

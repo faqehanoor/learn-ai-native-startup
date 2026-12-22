@@ -27,15 +27,20 @@
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 9 of 10 (1 C, 2 D, 3 B, 4 A B, 5 C, 6 C, 7 D, 8 C, 9 B, 10 D)
+Missed: 6 (Domain 5, 5.1, re-read Key concepts)
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 9 of 9, Domain 5: 0 of 1). Question 6's mistake: a chat reply proves the phone, not the person's
+intent, so approvals stay on the signed-link path.
 
 ## Update (19 Dec 2026): the tenant wall ran live
 
-- Deployed the tenant module with seeded demo sessions on `ledger-desk-staging` (version `b2cd30f1`), over `memberships` and `app_rows` with forced RLS; the Worker uses `ledger_worker`.
+- Deployed the tenant module with seeded demo sessions on `ledger-desk-staging` (version `b2cd30f1`), over `memberships` and `app_rows` with forced RLS; the Worker uses `ledger_worker`. **Current staging Worker for the customer door: `ledger-desk-pi-staging` at `https://ledger-desk-pi-staging.learn-mcp-step-14.workers.dev`.** `ledger-desk-staging` is the earlier deployment name (it still hosts the `monthly-close` Workflow), and the step 5 URL `https://ledger-desk-toolkit.learn-mcp-step-14.workers.dev` is old: that Worker was deleted after its screenshot.
 - Live: a member of company A saw **only A's rows**; `?companyId=company-b` was **ignored**; a viewer got **403** for an approval; no session got **401**; a body naming company B wrote for A (`{"wroteFor":"company-a","ignoredCompanyId":"company-b"}`).
 - Fail-closed: with `DEMO_MODE=production`, a valid demo token got **403 `demo-disabled`**; restored to staging afterwards.
 - Wall tests on `ledger_worker`: **5/5** on the product tables (broken: **4 RED**, restored: **5 GREEN**), plus a grants guard (memberships: SELECT only; no DDL; no BYPASSRLS).
-- **Still NOT done:** Better Auth with the organization plugin (stage E), the Meta/WhatsApp app, the three live break-in attempts, practice and reflection. The demo sessions are made-up and gated by `DEMO_MODE`; they are not Better Auth.
+- **Still NOT done:** the Meta/WhatsApp app, the founder's own replay of attempt 1 (the agent ran the three live break-in attempts on 21 Dec - see the update below), and deploying the Better Auth Worker (built and tested on Neon; see the 20 Dec update). Practice and reflection: done below. The demo sessions are made-up and gated by `DEMO_MODE`; they are not Better Auth.
 
 ## Update (20 Dec 2026): Better Auth built and tested on the real Neon dev branch
 
@@ -58,7 +63,18 @@ Target: `https://ledger-desk-pi-staging.learn-mcp-step-14.workers.dev` (`GET /he
 
 Verdict: all three attempts fail to cross the tenant wall. None returned another company's data.
 
+- **Attempt 1, replayed by the founder: founder to write** (the agent ran it; the step asks for the founder's own run and one line in their words).
+- **Staging safety:** `DEMO_MODE=staging` means fixed demo tokens. Demo mode must be **off** (and Better Auth in place) before any real data or pilot touches staging. The deployed Worker already refuses demo tokens when `DEMO_MODE` is not staging (`403 demo-disabled`, proven live on 19 Dec and by `test/demo-connector.test.ts`), but that is a refusal, not a substitute for turning it off.
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would deploy the Better Auth worker first, so sign-in and roles are tested in a real Worker and not only on the Neon dev branch. I would connect the WhatsApp app and test the webhook with real signed payloads instead of made-up ones, and I would replay the first break-in attempt myself as the step asks. I would also plan for turning demo mode off before any real data or pilot touches staging.
+
 ## Reflection: three lines in my own words
 
-Pending.
+1. **What I learned:** I learned how to build a secure customer door using Better Auth, tenant isolation, roles, and permissions.
+2. **What was hard:** Understanding how messaging-based approvals work was challenging, especially verifying the member's identity and authority.
+3. **What I will learn next:** I will explore how to implement secure approvals through messaging channels and strengthen multi-tenant security.
 

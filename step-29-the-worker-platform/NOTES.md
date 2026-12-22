@@ -32,8 +32,20 @@
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 11 of 11 (1 B, 2 C, 3 D, 4 A, 5 B, 6 A D, 7 C, 8 D, 9 A, 10 B, 11 A)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 11 of 11).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would create the AI Gateway and send the calls through it first, because no call has gone through it yet and the trial decision is still open. I would run the open-weight trial on the same golden set and fill `model-trial.md` with measured results before deciding. I would also decide the three TO CONFIRM items in `platform-policy.md` before building the API, and move the rate limit, keys and webhooks from in-memory stores to Neon.
 
 ## Reflection
 
-Pending: three lines in my own words.
+1. I learned how to build a control plane for multiple AI workers using versioned definitions, worker assignments, model routing, usage tracking, and secure API access.
+2. The hardest part was understanding how model routing balances data privacy, quality, and cost. I got past it by comparing model capabilities, enforcing data-class rules, and calculating the cost per successful job.
+3. Next, I will independently explore AI Gateway, model evaluation, webhook security, and managing multiple AI workers through a centralized platform.

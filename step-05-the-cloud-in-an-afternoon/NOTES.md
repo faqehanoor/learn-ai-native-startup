@@ -12,7 +12,7 @@ Built locally in `venture/toolkit/cloud-afternoon/`:
 - `src/neon.ts`: the real database access: a connection per call, `begin`, `set_config('app.company_id', $1, true)`, the query, `commit` or `rollback`.
 - `src/index.ts`: the Worker entry that wires the routes to the Durable Object binding and the database.
 - `migrations/0001_notes.sql`: the table, two made-up companies, `ENABLE` + `FORCE` row-level security, one policy with `USING` and `WITH CHECK`, and a worker role with `NOBYPASSRLS`.
-- `cloudflare.config.ts`: a DRAFT config, unverified because the Cloudflare CLI was not available here; regenerate it with `cf init` on my machine.
+- `cloudflare.config.ts`: first written as a DRAFT against an older CLI shape; superseded on 19 Dec 2026 by the config checked against the installed CLI (see "Deployed half completed" below).
 - `CLEANUP.md`: every resource and how to delete it.
 - Tests: `test/app.test.ts` (keyless, with a fake store), `test/migration.test.ts` (guards on the SQL), `test/rls.integration.test.ts` (real Postgres, runs only with `TEST_DATABASE_URL`).
 
@@ -53,7 +53,7 @@ Answered on my own, closed-book (no AI help, answers not shown until the end), 1
 - The Worker connects as `ledger_worker` (LOGIN, NOBYPASSRLS, NOSUPERUSER, NOCREATEDB, NOCREATEROLE; SELECT on memberships, CRUD on app_rows and notes; no DDL). The owner role has BYPASSRLS, which is why FORCE alone did not protect it.
 - The four wall tests now run on real Postgres: setup and cleanup on the owner connection, the assertions on the worker's. The suite is **16/16**, and each wall test went **red when its guard was broken and green when restored**. (This supersedes round 1's note that nothing had run against real Postgres.)
 - The wall on `notes`, as the worker: no company set **0 rows**, as `acme` **2 rows**, as `acme` asking for `beta` **0 rows**.
-- **Still NOT done:** no Cloudflare deploy of this step's toolkit Worker, no Durable Object, no `cloud.png`, no billing notification recorded, and no CLEANUP record of deletions (nothing was created to delete except the Neon table and role, kept for grading). Practice questions and reflection: pending.
+- **Still NOT done:** no Cloudflare deploy of this step's toolkit Worker, no Durable Object, no `cloud.png`, no billing notification recorded, and no CLEANUP record of deletions (nothing was created to delete except the Neon table and role, kept for grading). Practice questions and reflection: pending. **(Superseded on 19 Dec by "Deployed half completed" below: the deploy, DO, `cloud.png`, the billing alert and the Worker cleanup were all done. The remaining kept resources are listed in `CLEANUP.md`.)**
 
 ## Deployed half completed (19 Dec 2026)
 
@@ -66,8 +66,14 @@ Answered on my own, closed-book (no AI help, answers not shown until the end), 1
 - **`cloud.png`:** a headless-Chrome screenshot of the deployed `/rows` with `x-company-id: acme` set through the DevTools protocol (a browser cannot set a header by hand), showing acme's two rows.
 - **Cleanup:** the Worker, its DO namespace and its secret were deleted (`cf workers delete ledger-desk-toolkit --force`) and the URL now answers 404. The budget alert, the Neon table and role and the local `.dev.vars` stay on purpose - recorded in `CLEANUP.md`.
 
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would prove the wall on real Postgres from the start with two connections, setup on the owner and assertions on the worker, instead of letting the FORCE test pass for the wrong reason. I would check the draft config against the installed CLI before calling the local half done, since the draft was written for an older CLI shape. Next time I would plan the cleanup and list the resources kept on purpose, like the Neon table and role kept for grading, before deploying.
+
 ## Reflection
 
 - What I learned: row-level security only protects me when it is forced AND the connection can't bypass it - the owner role could read everything despite the policy, while a worker role with NOBYPASSRLS was walled off. I also learned that the tenant must be set once per transaction from a verified source, and that isolation is proven by trying to cross the wall (0 rows when acme asks for beta), never by just seeing my own rows.
 - What was hard and how I got past it: the FORCE test kept passing for the wrong reason, because FORCE only affects the table's owner and the owner bypasses policies anyway. Two connections (setup on the owner, assertions on the worker) and re-aiming the FORCE test at the policy fixed it: each wall test went red when its guard was broken and green when restored, 16/16.
-- What I will learn next on my own: I will finish the deployed half myself - the Cloudflare billing notification, `cf init` and deploy, calling the three routes, the `/rows` screenshot as `cloud.png`, and deleting every resource with the cleanup recorded - and then move to step 6, evals.
+- What I will learn next on my own: step 6, evals - a golden set, a measured score and what one call costs.

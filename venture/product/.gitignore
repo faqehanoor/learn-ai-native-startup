@@ -4,3 +4,5 @@ node_modules/
 .wrangler/
 .cloudflare/
 .neon/
+# Compiled eval output: rebuild it from source, never commit it
+.eval-build/

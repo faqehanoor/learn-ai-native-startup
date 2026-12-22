@@ -34,13 +34,21 @@ export async function handleApi(request: ApiRequest, deps: ApiDeps): Promise<Api
 
   if (request.method === "POST" && request.path === "/api/v1/closes/approve") {
     if (!can(caller.role, "approve_close")) return { status: 403, body: { error: "forbidden", action: "approve_close" } };
-    return { status: 200, body: { approved: String(request.body.period ?? ""), companyId: caller.companyId } };
+    // Honest refusal: this small REST face has no door wired, so it must never
+    // answer 200 as if a close had been approved. Approvals go through the door.
+    return {
+      status: 501,
+      body: { error: "not-implemented", message: "Approving a close runs through the door and its approval links, not this route.", companyId: caller.companyId },
+    };
   }
 
   if (request.method === "POST" && request.path === "/api/v1/expenses") {
     if (!can(caller.role, "record_expense")) return { status: 403, body: { error: "forbidden", action: "record_expense" } };
     // body.companyId and any note are data: never the company.
-    return { status: 201, body: { recordedFor: caller.companyId, amount: String(request.body.amount ?? "") } };
+    return {
+      status: 501,
+      body: { error: "not-implemented", message: "Recording an expense runs through the record_expense tool and the door, not this route.", companyId: caller.companyId },
+    };
   }
 
   return { status: 404, body: { error: "not-found" } };

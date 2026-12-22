@@ -33,8 +33,20 @@
 
 ## Practice questions
 
-Pending: to be answered on my own.
+Practice: 11 of 11 (1 B, 2 C D, 3 A, 4 C, 5 B, 6 A, 7 D, 8 C, 9 A, 10 D, 11 D)
+Missed: none
+
+Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
+(Domain 4: 11 of 11).
+
+## What I would do differently
+
+**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+
+If I did this step again, I would build the deploy-time deletion adapters first, because the scripts only dry-run against in-memory stores today. I would run the deletion of a made-up company on a Neon branch from staging and keep the lineage output. I would also choose the retention periods in `deletion.md` myself and log them before building on them, and make the CI check required for merging.
 
 ## Reflection
 
-Pending: three lines in my own words.
+1. I learned how to maintain tenant isolation across every data store, manage customer-specific credentials, and handle secure data deletion using lineage records and erasure proofs.
+2. The hardest part was understanding that customer data can exist in many places beyond the main database, such as files, workflows, Durable Objects, and logs. I got past it by following the complete data lineage and testing every store for cross-tenant access.
+3. Next, I will independently explore data lifecycle management, automated deletion verification, and continuous cross-tenant security testing.

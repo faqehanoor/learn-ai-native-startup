@@ -195,6 +195,23 @@ describe("long work in the chat", () => {
     expect(call).toBeTruthy();
   });
 
+  it("gives one message for an unknown code and for someone else's code (F5)", async () => {
+    const { confirmations } = await setup();
+    const other = await confirmations.request(ownerB, "approve_close", { intentId: "intent-b2" }, "Approve?");
+    const capture = async (code: string) => {
+      try {
+        await confirmations.confirmByCode(reviewerA, code, "approve_close", { intentId: "intent-b2" });
+      } catch (error) {
+        return { code: (error as { code?: string }).code, message: (error as Error).message };
+      }
+      throw new Error("expected a refusal");
+    };
+    const unknown = await capture("000000");
+    const someoneElses = await capture(other.fallbackCode);
+    expect(unknown).toEqual(someoneElses);
+    expect(unknown.code).toBe("bad-code");
+  });
+
   it("works the two-call fallback for an app without elicitation", async () => {
     const { rpcDeps, call } = await setup();
     const first = answerOf(await handleMcp(call("approve_close", { intentId: "intent-4" }), rpcDeps(reviewerA)));

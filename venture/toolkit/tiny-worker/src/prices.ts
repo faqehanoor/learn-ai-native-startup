@@ -52,5 +52,13 @@ export function costMicroUsd(
   usage: { input_tokens: number; output_tokens: number },
 ): number {
   const prices = requirePrices(modelId);
-  return usage.input_tokens * prices.input + usage.output_tokens * prices.output;
+  // Price is USD per MTok, so one token costs `price` micro-dollars. Scale to
+  // integer micro-dollars per MTok and round once, so a fractional price such as
+  // $0.30 never leaves 300.00000000000006 in the total.
+  const MICRO_PER_USD = 1_000_000;
+  const inputMicroPerMTok = Math.round(prices.input * MICRO_PER_USD);
+  const outputMicroPerMTok = Math.round(prices.output * MICRO_PER_USD);
+  return Math.round(
+    (usage.input_tokens * inputMicroPerMTok + usage.output_tokens * outputMicroPerMTok) / MICRO_PER_USD,
+  );
 }

@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type { Caller } from "../src/core/context.js";
-import { handleWhatsApp, memoryLinkStore, type WhatsAppDeps } from "../src/channels/whatsapp.js";
+import { handleWhatsApp, handleWhatsAppVerification, handshakeFrom, memoryLinkStore, type WhatsAppDeps } from "../src/channels/whatsapp.js";
 import { memoryMemberships } from "../src/tenant/memberships.js";
 
 const appSecret = "app-secret";
@@ -94,5 +94,71 @@ describe("the WhatsApp channel", () => {
     const body = bodyFor("m6", "92300", "hello");
     await Promise.all([handleWhatsApp({ headers: signed(body), body }, deps), handleWhatsApp({ headers: signed(body), body }, deps)]);
     expect(calls).toHaveLength(1);
+  });
+});
+
+describe("the link code rules", () => {
+  it("is six random digits, not a sequential word", async () => {
+    const links = memoryLinkStore();
+    const code = await links.createLinkCode({ userId: "user-a", companyId: "company-a" });
+    expect(code).toMatch(/^\d{6}$/);
+  });
+
+  it("expires after ten minutes and is never reusable after expiry", async () => {
+    let at = new Date("2026-12-22T10:00:00Z").getTime();
+    const links = memoryLinkStore(() => new Date(at));
+    const code = await links.createLinkCode({ userId: "user-a", companyId: "company-a" });
+    at += 10 * 60_000; // exactly at expiry
+    expect(await links.linkWithCode("92300", code)).toBe(false);
+    expect(await links.byNumber("92300")).toBeNull();
+  });
+
+  it("locks a number after five wrong tries, even for the right code", async () => {
+    let at = new Date("2026-12-22T10:00:00Z").getTime();
+    const links = memoryLinkStore(() => new Date(at));
+    const code = await links.createLinkCode({ userId: "user-a", companyId: "company-a" });
+    for (let i = 0; i < 5; i++) expect(await links.linkWithCode("92300", "000000")).toBe(false);
+    expect(await links.linkWithCode("92300", code)).toBe(false);
+    // Another number is unaffected while this one is locked.
+    expect(await links.linkWithCode("92301", code)).toBe(true);
+    // After the ten-minute lockout the number can link again with a fresh code.
+    at += 10 * 60_000;
+    const fresh = await links.createLinkCode({ userId: "user-b", companyId: "company-b" });
+    expect(await links.linkWithCode("92300", fresh)).toBe(true);
+    expect(await links.byNumber("92300")).toEqual({ userId: "user-b", companyId: "company-b" });
+  });
+});
+
+describe("the WhatsApp webhook verification handshake (GET)", () => {
+  const url = (query: string) => new URL(`https://worker.example/channels/whatsapp?${query}`);
+
+  it("echoes the challenge for the right verify token", () => {
+    const result = handleWhatsAppVerification(handshakeFrom(url("hub.mode=subscribe&hub.verify_token=the-token&hub.challenge=12345")), "the-token");
+    expect(result).toEqual({ status: 200, body: "12345" });
+  });
+
+  it("refuses a wrong token with 403 and echoes nothing", () => {
+    const result = handleWhatsAppVerification(handshakeFrom(url("hub.mode=subscribe&hub.verify_token=wrong&hub.challenge=12345")), "the-token");
+    expect(result.status).toBe(403);
+    expect(result.body).not.toContain("12345");
+  });
+
+  it("refuses a missing mode or challenge", () => {
+    expect(handleWhatsAppVerification(handshakeFrom(url("hub.verify_token=the-token&hub.challenge=1")), "the-token").status).toBe(403);
+    expect(handleWhatsAppVerification(handshakeFrom(url("hub.mode=subscribe&hub.verify_token=the-token")), "the-token").status).toBe(403);
+    expect(handleWhatsAppVerification({ hubMode: "unsubscribe", hubVerifyToken: "the-token", hubChallenge: "1" }, "the-token").status).toBe(403);
+  });
+
+  it("refuses to verify at all with no configured token (never accepts an empty one)", () => {
+    expect(() => handleWhatsAppVerification(handshakeFrom(url("hub.mode=subscribe&hub.verify_token=&hub.challenge=1")), "")).toThrow();
+  });
+
+  it("the POST path is unchanged: no valid signature, no work", async () => {
+    const { deps, sent, calls } = setup();
+    const body = bodyFor("m7", "92300", "hello");
+    expect((await handleWhatsApp({ headers: {}, body }, deps)).status).toBe(401);
+    expect((await handleWhatsApp({ headers: { "x-hub-signature-256": "sha256=deadbeef" }, body }, deps)).status).toBe(401);
+    expect(sent).toHaveLength(0);
+    expect(calls).toHaveLength(0);
   });
 });
