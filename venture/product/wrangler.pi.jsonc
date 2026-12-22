@@ -5,6 +5,9 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Workers AI for bge-m3 embeddings (step 32). search_documents stays off until
+  // the founder sets SEARCH_THRESHOLD in vars: there is no guessed default.
+  "ai": { "binding": "AI" },
   "durable_objects": {
     "bindings": [{ "name": "LEDGER_CONVERSATIONS", "class_name": "LedgerConversationDO" }]
   },

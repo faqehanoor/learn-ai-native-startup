@@ -28,6 +28,8 @@ import { neonApprovalStore } from "../src/worker/neon-approval-store.js";
 import { PiLedger, type PiLedgerDeps } from "../src/worker/pi-runtime.js";
 import { ruleVersionsForAction } from "../src/worker/ksor.js";
 import type { ToolDeps } from "../src/tools/registry.js";
+import { tenantServices } from "../src/tools/tenant-services.js";
+import { workersAiEmbedder, type WorkersAiBinding } from "../src/search/embedder.js";
 
 export interface Env {
   LEDGER_CONVERSATIONS: DurableObjectNamespace;
@@ -39,6 +41,10 @@ export interface Env {
   MODEL_PROVIDER?: string;
   MODEL_ID?: string;
   DEMO_MODE?: string;
+  /** Workers AI, for bge-m3 embeddings (step 32). */
+  AI?: WorkersAiBinding;
+  /** The founder's chosen similarity threshold; unset keeps `search_documents` off. */
+  SEARCH_THRESHOLD?: string;
 }
 
 const SESSIONS: Record<string, Session> = {
@@ -76,6 +82,18 @@ function neonClient(connectionString: string) {
       } catch (error) {
         await db.query("rollback");
         throw error;
+      } finally {
+        await db.end();
+      }
+    },
+    /** A plain query with no company set: used only for the shared knowledge read (step 32). */
+    async query(text: string, params?: unknown[]): Promise<{ rows: Record<string, unknown>[] }> {
+      const { Client } = await import("@neondatabase/serverless");
+      const db = new Client({ connectionString });
+      await db.connect();
+      try {
+        const result = await db.query(text, params);
+        return { rows: result.rows as Record<string, unknown>[] };
       } finally {
         await db.end();
       }
@@ -170,11 +188,24 @@ export class LedgerConversationDO extends DurableObject<Env> {
       now,
     });
     const caseFile = new CaseFile(neonCaseFileStore(c), now);
+    // Steps 32/33/39: the registry's skills and search services are built from
+    // the same Neon client as the door, and skill approvals are written to the
+    // compliance audit log. Search stays off unless the founder has set a
+    // threshold and the AI binding is present; there is no guessed default.
+    const threshold = env.SEARCH_THRESHOLD === undefined || env.SEARCH_THRESHOLD.trim() === "" ? undefined : Number(env.SEARCH_THRESHOLD);
+    const services = tenantServices({
+      sql: c,
+      now,
+      ...(env.AI ? { embedder: workersAiEmbedder(env.AI) } : {}),
+      ...(threshold !== undefined ? { searchThreshold: threshold } : {}),
+    });
     return {
       door,
       caseFile,
       approvals: new ApprovalService({ secret: env.APPROVAL_LINK_SECRET, store: neonApprovalStore(c), memberships, now }),
       now,
+      skills: services.skills,
+      ...(services.search ? { search: services.search } : {}),
       // Step 38: the dashboard's data port. The door, the case file and the signed-in
       // person's own company; no usage store is wired here yet, so cost says
       // "not available" rather than a made-up number.

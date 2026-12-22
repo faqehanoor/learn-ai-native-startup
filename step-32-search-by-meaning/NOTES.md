@@ -30,6 +30,7 @@
 - **The threshold** per flow is the founder's choice.
 - **Embedding cost** for a typical customer (for step 36) is not measured.
 - **Review pass (22 Dec 2026):** the production ingest/publish runner does not exist yet (`ingestDocument` and `publish` have tests only) and no deployment constructs `SearchService`; and the HNSW index is filtered after the ANN scan (pgvector post-filter), so on a large corpus a company could receive fewer than `k` rows even when matches exist - a tenant wall that is safe, with a recall limit to measure. Placeholder mappings are now one per document with a hashed nonce, avoiding collisions across documents.
+- **Update (22 Dec 2026):** `deploy/pi-worker.ts` now constructs `SearchService` through `src/tools/tenant-services.ts` with the Workers AI `bge-m3` embedder (`workersAiEmbedder`) when the `AI` binding is present and `SEARCH_THRESHOLD` is set. Because the threshold is the founder's choice, there is no default: with `SEARCH_THRESHOLD` unset the `search_documents` tool reports "not configured". `wrangler.pi.jsonc` declares the `AI` binding. `test/tools/tenant-services.test.ts` covers construction and the invalid-threshold refusals. **Still open:** the threshold is not yet chosen or set, there is still no production ingest/publish runner or `wrangler` deploy run, and the real `bge-m3` retrieval score is unmeasured.
 
 ## NEEDS HUMAN (exactly what I must do)
 

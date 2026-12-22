@@ -430,7 +430,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Status:** IMPLEMENTED, NOT VERIFIED (real `bge-m3` and host runs pending)
 - **Requirements / acceptance:** pgvector `documents`/`passages` with forced RLS; ingest through the Workflow with embedding; `search_documents` citing document/line or abstaining; a ≥20-question retrieval set with 5 unanswerable and 2 cross-company in CI; KSoR-admitted knowledge passages with versions, drafts never found; cross-tenant test.
 - **Existing implementation and evidence (this session):** `src/search/` (embedder contract + test embedder + Workers AI adapter, memory and pgvector Neon stores, privacy-gated idempotent ingest, hybrid search with citations and abstention, knowledge publish that skips drafts); `migrations/0007_search_pgvector.sql` applied on Neon; the `search_documents` tool in the one registry; `evals/retrieval.jsonl` (21 questions), docs, targets; `step-32-.../NOTES.md`.
-- **Work still required (agent):** run the question set with real `bge-m3` once the AI binding is deployed; add the ingest Workflow shell in `deploy/`.
+- **Work still required (agent):** run the question set with real `bge-m3` once the AI binding is deployed; add the ingest Workflow shell in `deploy/`. (`SearchService` is now constructed in `deploy/pi-worker.ts` via `src/tools/tenant-services.ts`, 22 Dec; off until the founder sets `SEARCH_THRESHOLD` and the binding is deployed.)
 - **Dependencies:** step 31.
 - **Changes made this session:** the search module, migration, tool, eval files and NOTES above.
 - **Tests and verification:** `test/search` 14 passed; Neon integration 2 passed (B's closest passage never returned to A; knowledge table write refused); retrieval set recall 0.83 / abstention 1.00 with the test embedder; typecheck clean.
@@ -511,7 +511,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Status:** IMPLEMENTED, NOT VERIFIED (the MCP extension transport and host test are pending)
 - **Requirements / acceptance:** shared and per-company skills stored in Neon under RLS, listed/served through the tenant module, private caching, drafts never served, approvals in the audit log, owner-controlled connection, cross-company listing test, `skills-over-mcp.md`, `skills.png`.
 - **Existing implementation and evidence (this session):** `src/skills/` (types, memory + Neon stores, the service with a private cache and connection rules, the company-skill builder); `migrations/0009_skills.sql` applied on Neon; the `list_skills` and `get_skill` tools in the one registry; `docs/skills-over-mcp.md`; `step-39-.../NOTES.md`.
-- **Work still required (agent):** the actual Skills over MCP extension transport when the client support is settled; wire step 33's audit log into the approval hook.
+- **Work still required (agent):** the actual Skills over MCP extension transport when the client support is settled; wire step 33's audit log into the approval hook. (`SkillsService` and the audit hook are now constructed in `deploy/pi-worker.ts` via `src/tools/tenant-services.ts`, 22 Dec; `canConnect` is still not called at sign-in.)
 - **Dependencies:** steps 38-40 in the sequence (built ahead of 37-38 in this session).
 - **Changes made this session:** the skills module, migration, two tools, plan doc and NOTES.
 - **Tests and verification:** `test/skills` 10 passed; Neon integration 3 passed (A never sees B's skill, connection policies per company, worker cannot write `shared_skills`); deletion/skills/privacy/search 57 passed together; typecheck clean.
@@ -626,10 +626,17 @@ sandbox, R2 enablement, directory submissions, the week away, and every founder
 decision.
 
 **Known limits recorded in the review pass (22 Dec 2026), not fixed here:**
-- Built-but-unwired controls: `SkillsService`, `SearchService`, the compliance audit log,
-  the access-review schedule and retention Cron, the platform control plane and
-  `handlePublicApi` are not constructed in any `deploy/*` or `src/mcp/*` file; no
-  production ingest/publish runner exists. Step 33's audit events are not emitted.
+- Built-but-unwired controls: the compliance audit log's own events (sign-in,
+  role-change, export, deletion), the access-review schedule and retention Cron, the
+  platform control plane and `handlePublicApi` are not constructed in any `deploy/*` or
+  `src/mcp/*` file; no production ingest/publish runner exists. Step 33's audit events
+  other than skill approvals are not emitted. **Partly fixed (22 Dec 2026):**
+  `deploy/pi-worker.ts` now constructs `SkillsService` and `SearchService` through
+  `src/tools/tenant-services.ts`; skill approvals and connection-policy changes write
+  to `audit_log`; search stays off until the founder sets `SEARCH_THRESHOLD` and the
+  `AI` binding is deployed (no default threshold); `canConnect` is still not called at
+  sign-in because no production MCP sign-in route exists. Not deployed or verified on
+  real Neon/Workers AI. 5 new tests in `test/tools/tenant-services.test.ts`.
 - `paidCheck` is hooked in `callTool`, `close-api.ts` and `monthly-close.ts`, but no
   deployment passes it and there is no Neon billing table (migration 0012 written, not
   applied), so the paid check is dormant in every shipped Worker.

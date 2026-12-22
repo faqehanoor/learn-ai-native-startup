@@ -26,6 +26,7 @@
 - **A real app test and `skills.png`:** needs the founder's Claude/ChatGPT accounts.
 - **The shared skill's expert approval** and the KSoR document/version it encodes: the expert's act.
 - **Review pass (22 Dec 2026):** `canConnect` (owner-controlled connection) is enforced inside `SkillsService` and covered by tests only; no deployment constructs `SkillsService` yet and the sign-in path does not call `canConnect`, so the rule is not live. Step 33's audit log is still not wired into approvals.
+- **Update (22 Dec 2026):** `deploy/pi-worker.ts` now constructs `SkillsService` through `src/tools/tenant-services.ts` (Neon `neonSkillStore`), and its approval and connection-policy changes are appended to the step 33 `audit_log` through `skillsAuditHook`. Covered by `test/tools/tenant-services.test.ts` (5 tests, fake SQL: approved-only listing, audit row on approval, wiring). **Still not live:** `canConnect` is not called at sign-in because there is no production MCP connector sign-in route yet, and the deployment has not been redeployed or exercised against real Neon from this session.
 
 ## NEEDS HUMAN (exactly what I must do)
 
