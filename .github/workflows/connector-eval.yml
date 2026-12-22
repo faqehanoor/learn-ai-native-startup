@@ -39,7 +39,11 @@ jobs:
       run:
         working-directory: venture/ksor
     steps:
+      # ksor build verifies the append-only takedown ledger, which needs full
+      # history; the default shallow checkout fails with ksor-ledger-unverifiable.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
