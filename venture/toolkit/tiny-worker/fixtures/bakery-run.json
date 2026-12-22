@@ -6,16 +6,21 @@
       "content": [
         {
           "type": "tool_use",
-          "id": "call-55d1c4af-c6a7-40e6-9530-cb70703c866a",
+          "id": "call_3207937104368984643",
           "name": "lookupCategories",
           "input": {
             "business": "Sunrise Bakery"
+          },
+          "extra_content": {
+            "google": {
+              "thought_signature": "ErcBCrQBAVjVB3uhIIJCh+7E2jSg/Km1tFzBRMEQBiZeylt9AJbvUrS9bV0wSsIL16o6mZqnacthpDBN4rLhX+rMTdqsbrOUqA78MoDXMTSKC3cxECx0+qUVSrMr3itKwlnPwMPzDCLD1TRdiQwQmbZikE4+03TbgODRkqq9FXNM8c2gl9g9bmQGEDVGnxjweoHfVbAEUKct28dhATHFH+bWuV3CfLFnhyTIPFfHzUeaU4QHiqcCwhFu"
+            }
           }
         }
       ],
       "usage": {
-        "input_tokens": 407,
-        "output_tokens": 59
+        "input_tokens": 154,
+        "output_tokens": 16
       }
     },
     {
@@ -23,12 +28,12 @@
       "content": [
         {
           "type": "text",
-          "text": "**Category: 5100 – Cost of goods sold – ingredients**\n\nThe transaction is a purchase of flour from Metro Flour Supply, which is a core ingredient used in the bakery's products. In Sunrise Bakery's chart of accounts, ingredient purchases are recorded under “Cost of goods sold – ingredients” (code 5100) to properly match the cost of goods sold with the bakery’s revenue."
+          "text": "I suggest categorizing this as **5100 - Cost of goods sold - ingredients**. Since flour is a primary raw material used in the baking process, it directly contributes to the cost of your products."
         }
       ],
       "usage": {
-        "input_tokens": 577,
-        "output_tokens": 160
+        "input_tokens": 299,
+        "output_tokens": 42
       }
     }
   ]

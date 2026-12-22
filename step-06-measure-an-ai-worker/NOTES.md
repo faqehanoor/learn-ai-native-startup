@@ -1,5 +1,7 @@
 # Step 06: Measure an AI Worker
 
+**Defence 1 (recorded 22 Dec 2026):** https://youtu.be/guANAUxz_Cg
+
 **Done when (drafted with my AI, confirm it is yours):** the twenty-case golden set exists with my expert's answers, the Promptfoo eval runs the worker on two models, checks the category in code and the reason with a judge, writes `eval-report.md` with the score, the failures and the cost per case, the held-out score is reported separately, and I have chosen which model to use - all backed by Defence 1.
 
 ## What I did (with my AI, 19-20 Dec 2026)
@@ -25,7 +27,7 @@ Test results, 20 Dec 2026: **76 passed**, typecheck clean. One test failed first
 - **C09 changed from `4000` to `ASK`** by the founder: the counter sales may already be recorded, or the money may be the owner's.
 - **C04 changed from `4000` to `ASK` and C15 from `5100` to `ASK` on the accountant's advice** (`golden/README.md` records her review confirmation): a POS settlement is not a sale, and a card payment must be matched to the supplier invoice first.
 - **21 Dec 2026: an accountant reviewed all 20 golden cases** (name not recorded yet). Her confirmation is transcribed in `golden/README.md`; it covers the 20 rows only - not 2100 Sales Tax Payable, not a version 2 chart, and not the product's readiness for customers.
-- **Still open:** the held-out score in `eval-report.md` is stale (C04 changed), Defence 1 is not recorded, and `step-06-done` is NOT earned yet.
+- **Still open:** the held-out score in `eval-report.md` is stale (C04 changed), and `step-06-done` is NOT earned yet. Defence 1 was recorded on 22 Dec 2026 (link at the top of this file).
 - **C17 and C18 questions** stay open for the accountant in `golden/README.md`.
 - **The chart stays at six accounts.** The seven proposed accounts are design-only in `venture/toolkit/tiny-worker/docs/proposed-chart-of-accounts.md` (2100 is marked accountant review pending).
 - **Held-out cases:** C04 changed on domain advice; the founder says it was decided before any worker result on it, which the repo cannot show (the earlier run's outputs are in `results.json`), so it is attributed to her. The other held-out cases are untouched. The held-out score in `eval-report.md` is now stale and must be re-run.
@@ -45,19 +47,21 @@ npm run report                 # writes eval-report.md
 
 Held-out only: `npm run eval:held-out` then `npx tsx scripts/report.ts results-held-out.json eval-report.md`.
 
-### Defence 1 preparation (founder to record)
+### Defence 1 preparation (recorded 22 Dec 2026)
 
-- [ ] The worker running - **founder to record**
-- [ ] One call from the trace, with its cost worked out aloud - **founder to record**
-- [ ] One failed case, and what I changed - **founder to record**
-- [ ] One thing Claude wrote that I changed or refused - **founder to record**
+- [x] The worker running - recorded
+- [x] One call from the trace, with its cost worked out aloud - recorded
+- [x] One failed case, and what I changed - recorded
+- [x] One thing Claude wrote that I changed or refused - recorded
+
+Link: https://youtu.be/guANAUxz_Cg (at the top of this file).
 
 ## What is not proven yet
 
 - Updated 21 Dec 2026: an accountant reviewed all 20 golden cases (her words are transcribed in `golden/README.md`; her name, role and date and the saved original message are still open). The written sign-off with a named reviewer is what is still missing.
 - Both models get most `ASK` lines wrong (they force a chart code), so about a third to a half on the dev set is not yet chargeable quality against the bar.
 - The judge has not been checked against a human expert's grades.
-- Defence 1 is mine to do. The second AI review is done (its disposition is below).
+- Defence 1 was recorded on 22 Dec 2026 (link at the top of this file); the second AI review is done (its disposition is below).
 
 ## Decisions (recorded in `venture/docs/decision-log.md`)
 
@@ -72,8 +76,8 @@ Held-out only: `npm run eval:held-out` then `npx tsx scripts/report.ts results-h
 3. ~~Run the eval~~ done 20 Dec: 40 worker calls + judge, `eval-report.md` written.
 4. ~~Decide which model~~ done 20 Dec: the economy model.
 5. ~~Decide the quality bar~~ done 20 Dec: zero wrong codes in the books.
-6. **Defence 1**: up to five minutes, the worker running, one call's cost worked out, one failed case and the change, one thing the AI wrote that I changed; link at the top of this file. (The second AI review is done.)
-7. Commit, tag `step-06-done`, push - after the defence link is at the top of this file.
+6. ~~Defence 1~~ recorded 22 Dec 2026: link at the top of this file. (The second AI review is done.)
+7. Refresh the held-out score in `eval-report.md` after C04 changed (commands under "Refreshing `eval-report.md`"); commit, tag `step-06-done`, push.
 
 ## Gilsdorf rounds
 

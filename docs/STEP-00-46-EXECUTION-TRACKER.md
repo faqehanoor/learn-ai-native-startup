@@ -125,10 +125,10 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Human tasks:** decide when to delete the kept Neon resources (or keep them for grading) and update `CLEANUP.md`; the screenshot and cleanup were done by the learner.
 
 ### Step 06 - Measure an AI Worker (Defence 1)
-- **Status:** IMPLEMENTED, NOT VERIFIED (defence not recorded; the held-out score is stale)
+- **Status:** IMPLEMENTED, NOT VERIFIED (Defence 1 recorded 22 Dec 2026: https://youtu.be/guANAUxz_Cg; the held-out score is stale after C04/C15 changed to ASK)
 - **Requirements / acceptance:** 20-case golden set with 5 held out and answers written by the learner/expert, Promptfoo eval with code assertions then a judge, cost per case and job, a second model compared, `eval-report.md`, Defence 1 recorded and linked.
 - **Existing implementation and evidence:** golden set, two-model eval, `eval-report.md`, model choice and quality bar; economy model scored 7/15 vs frontier 5/15; held-out 2/5 both; cost/job $0.000290 vs $0.000487. On 21 Dec an accountant reviewed all 20 rows (name not recorded); her verbatim confirmation is transcribed in `golden/README.md`. C04, C09 and C15 changed to `ASK` on that review. The founder says C04 was decided before any worker result was seen for it; the repo cannot show that timing (the earlier outputs are in `results.json`), so `NOTES.md` attributes it to her rather than stating it as fact.
-- **Work still required (agent):** none in code; the eval must be re-run because C04 changed (commands in NOTES). Defence 1 is the founder's.
+- **Work still required (agent):** none in code; the eval must be re-run because C04 changed (commands in NOTES; needs a model key and quota from the founder). Defence 1 is recorded; commit/tag/push are the founder's.
 - **Dependencies:** step 05.
 - **Changes made this session:** golden README review record, C04/C09/C15, proposed chart doc, decision-log rows, NOTES refresh commands and the Defence 1 checklist. Review pass (22 Dec): category check now compares by code (`sameCategory`, no format-only failures), costs are integer micro-dollars, the judge-same-as-economy-worker limit and the stale-score note are in NOTES.
 - **Tests and verification:** tiny-worker **79 passed**, typecheck 0 (22 Dec). The earlier eval on the free Gemini tier stands but the scores (dev and held-out) predate C04/C15 changing to `ASK` and are stale.

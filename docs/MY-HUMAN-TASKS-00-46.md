@@ -42,7 +42,7 @@ cannot be finished without it.
 1. **Screenshot and cleanup.** Done by you (`cloud.png`, `CLEANUP.md`, tag exists).
 
 ## Step 06 - Measure an AI Worker
-1. **Defence 1 (recorded).** Original: up to five minutes - the worker runs; one call from the trace with its cost worked out aloud; one failed case and what you changed; one thing Claude wrote that you changed or refused. Why you: it assesses your understanding. Prepared: the eval report and model comparison. Action: record it, put the link at the top of `step-06-measure-an-ai-worker/NOTES.md`. Blocks: yes (`step-06-done` tag is missing).
+1. **Defence 1 (recorded 22 Dec 2026).** Link: https://youtu.be/guANAUxz_Cg — at the top of `step-06-measure-an-ai-worker/NOTES.md`. Done. What is still open for this step: refresh the held-out score after C04/C15 changed to `ASK` (needs a model key/quota, commands in NOTES) before the tag.
 2. **The accountant's review record.** Original: the expected answers are filled by you and your expert. A real accountant reviewed all 20 rows on 21 December 2026 (name not recorded); her words are transcribed in `golden/README.md`, which now states that the original message is kept outside Git (it is not in the repo, by the founder's choice - see the golden README). Why you: only she can supply her name, role and date. Action: if she agrees and it is safe to do so, record her name/role/date, and keep the original message wherever you decided it belongs. Blocks: yes before customers rely on the rules.
 3. **Tag `step-06-done`.**
 

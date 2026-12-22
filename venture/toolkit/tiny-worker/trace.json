@@ -1,26 +1,26 @@
 {
-  "task": "Suggest a category for the bank line 'METRO FLOUR SUPPLY 4,250.00 DR' and say why.",
-  "model": "nvidia/nemotron-3.5-lightning:free",
+  "task": "METRO FLOUR SUPPLY 4,250.00 DR",
+  "model": "gemini-3.1-flash-lite",
   "calls": [
     {
       "call": 1,
-      "inputTokens": 407,
-      "outputTokens": 59,
-      "costMicroUsd": 0,
-      "durationMs": 1508,
+      "inputTokens": 154,
+      "outputTokens": 16,
+      "costMicroUsd": 63,
+      "durationMs": 2021,
       "stopReason": "tool_use",
       "toolRequested": "lookupCategories"
     },
     {
       "call": 2,
-      "inputTokens": 577,
-      "outputTokens": 160,
-      "costMicroUsd": 0,
-      "durationMs": 7252,
+      "inputTokens": 299,
+      "outputTokens": 42,
+      "costMicroUsd": 138,
+      "durationMs": 10511,
       "stopReason": "end_turn",
       "toolRequested": null
     }
   ],
-  "totalCostMicroUsd": 0,
+  "totalCostMicroUsd": 201,
   "stopReason": "end_turn"
 }
