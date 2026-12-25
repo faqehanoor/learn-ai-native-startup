@@ -15,6 +15,7 @@ import stage2 from "./stage2-worker.js";
 import { handleClose, type CloseWorkflowBinding } from "../src/workflow/close-api.js";
 import { memoryMemberships, type Membership } from "../src/tenant/memberships.js";
 import { ApprovalService, memoryApprovalStore } from "../src/worker/approvals.js";
+import { newCorrelationId } from "../src/usage/usage.js";
 
 interface Stage3Env {
   MONTHLY_CLOSE: CloseWorkflowBinding;
@@ -24,7 +25,7 @@ interface Stage3Env {
   DEMO_MEMBERS?: string;
 }
 
-type CloseParams = { companyId: string; period: string };
+type CloseParams = { companyId: string; period: string; correlationId?: string };
 
 const MAX_STEPS = 12; // the code cap; wrangler.jsonc sets the platform cap too
 const APPROVAL_TIMEOUT = "60 seconds"; // short on purpose: no instance waits for days
@@ -33,12 +34,26 @@ export class MonthlyClose extends WorkflowEntrypoint {
   async run(event: { payload?: CloseParams }, step: any): Promise<unknown> {
     const { companyId, period } = event.payload ?? ({} as CloseParams);
     if (!companyId || !period) throw new Error("companyId and period are required");
+    // One correlation id follows this close through every step line and the output (step 25).
+    const correlationId = event.payload?.correlationId ?? newCorrelationId();
+    const logStep = (step: string, outcome: "done" | "failed") =>
+      console.log(JSON.stringify({ companyId, period, step, outcome, correlationId }));
 
     let used = 0;
     const cap = async (name: string, run: () => Promise<unknown>, config?: unknown) => {
       used += 1;
       if (used > MAX_STEPS) throw new Error(`step cap reached (${MAX_STEPS})`);
-      return config ? step.do(name, config, run) : step.do(name, run);
+      const logged = async () => {
+        try {
+          const result = await run();
+          logStep(name, "done");
+          return result;
+        } catch (error) {
+          logStep(name, "failed");
+          throw error;
+        }
+      };
+      return config ? step.do(name, config, logged) : step.do(name, logged);
     };
 
     // A fake ledger, in code: a made-up company, no external call.
@@ -69,13 +84,15 @@ export class MonthlyClose extends WorkflowEntrypoint {
     if (used > MAX_STEPS) throw new Error(`step cap reached (${MAX_STEPS})`);
     try {
       await step.waitForEvent("wait for the owner's approval", { type: "approval", timeout: APPROVAL_TIMEOUT });
-    } catch {
+      logStep("wait for the owner's approval", "done");
+    } catch (error) {
+      logStep("wait for the owner's approval", "failed");
       // The timeout ends the instance with a clear output; nothing waits for days.
-      return { companyId, period, timedOut: true, reconciled, flakyFailed };
+      return { companyId, period, correlationId, timedOut: true, reconciled, flakyFailed };
     }
 
     await cap("deliver reports", async () => ({ delivered: true }));
-    return { companyId, period, approved: true, reconciled, flakyFailed };
+    return { companyId, period, correlationId, approved: true, reconciled, flakyFailed };
   }
 }
 

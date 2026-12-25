@@ -151,6 +151,33 @@ describe("the conversation", () => {
     expect(port.postedEntries()).toHaveLength(2);
   });
 
+  it("stamps one correlation id on every line of a job, and a different one on the next job", async () => {
+    const { tools } = setup();
+    const { conversation: c, store } = conversation(tools);
+    await c.send({ text: "one", receipt: receipt("flour-1") });
+    await c.send({ text: "two", receipt: receipt("flour-2") });
+    const state = await store.load("company-a:conversation:1");
+    const ids = state!.history.map((line) => line.correlationId);
+    expect(ids).toHaveLength(4);
+    expect(ids.every((id) => /^job-/.test(id))).toBe(true);
+    expect(ids.slice(0, 2)).toEqual([ids[0], ids[0]]); // receipt read + posted share the job's id
+    expect(ids.slice(2)).toEqual([ids[2], ids[2]]);
+    expect(ids[0]).not.toBe(ids[2]); // the next job is a new id
+  });
+
+  it("keeps the job's correlation id through the reviewer's decision", async () => {
+    const { door, tools } = setup();
+    const { conversation: c, store } = conversation(tools);
+    await c.send({ text: "big expense", receipt: receipt("big") });
+    await door.execute(reviewerA, { kind: "approve", intentId: `expense:${sha("big")}` }, "approve-1");
+    await c.approvalDecided("approved");
+    const state = await store.load("company-a:conversation:1");
+    const ids = state!.history.map((line) => line.correlationId);
+    expect(ids.length).toBe(4); // receipt read, waiting, approval given, after approval
+    expect(new Set(ids).size).toBe(1);
+    expect(ids[0]).toMatch(/^job-/);
+  });
+
   it("never posts or approves from a chat reply", async () => {
     const { port, tools } = setup();
     const { conversation: c } = conversation(tools);

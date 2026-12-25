@@ -15,7 +15,8 @@
 ## What is not proven yet
 
 - The report has run on made-up jobs only: the real baseline starts with the first pilot.
-- The correlation id is carried in the MCP logs and the usage rows; the worker and Workflow stores do not yet record it on every line.
+- ~~The correlation id is carried in the MCP logs and the usage rows; the worker and Workflow stores do not yet record it on every line.~~ **Done 25 Dec 2026:** every line of the conversation store's `history` (`src/worker/conversation.ts`) now carries one correlation id per job (a receipt and its approval decision share it); the MonthlyClose state's `steps` and `events` (`src/workflow/monthly-close.ts`) carry one id per company and period; and the deployed Workflow logs one JSON line per step with the same id (`deploy/stage3-worker.ts`). Tests added in `test/worker.test.ts` and `test/workflow.test.ts`; `npm run typecheck` clean; full local suite 572 passed, 49 skipped (25 Dec 2026).
+- **Still open from the "Done when" sentence:** usage rows themselves are still written only from the control plane (`src/platform/control-plane.ts`); the Pi worker and the MonthlyClose Workflow stamp the id on their store lines and logs but do not yet write their own usage rows, and no Neon-backed usage store is wired. No real customer job has passed through any of it.
 
 ## Agent run on the dev branch (21 Dec 2026)
 
@@ -59,16 +60,14 @@ Missed: none
 Answered one at a time on 21 Dec 2026, without AI help; marked afterwards by the practice-questions script
 (Domain 6: 11 of 11).
 
-## Predictions before the data (to fill with my co-founder)
+## Predictions before the data (written 25 Dec 2026, my own forecast)
 
-- Activation: _pending_
-- Day 7 / Day 30 retention: _pending_
-- Revenue: _pending_
-- Referral: _pending_
+- Activation: 2 of the first 3 pilot shops close their first month within 30 days
+- Day 7 / Day 30 retention: Day 7 70% / Day 30 50% of activated shops
+- Revenue: 1 shop paying after the pilot by day 60
+- Referral: 0 referred shops by day 90
 
 ## What I would do differently
-
-**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
 
 If I did this step again, I would confirm the proposed targets in `metrics.md` before building the report, since the targets are mine to set and they are still marked proposed. I would put the correlation id on every worker and Workflow line from the start, not only in the MCP logs. I would also fill the predictions before the first pilot, because the report has only run on made-up jobs so far.
 

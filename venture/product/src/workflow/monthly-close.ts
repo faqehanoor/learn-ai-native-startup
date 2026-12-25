@@ -1,20 +1,23 @@
 // The monthly close as a durable process: steps saved as they run, a stable id
 // from company and period, events that move it, and a review that can time out.
 
+import { newCorrelationId } from "../usage/usage.js";
 import type { Coordinator } from "./coordinator.js";
 
-export type CloseStep = { name: string; status: "pending" | "done"; attempts: number; result?: unknown };
+export type CloseStep = { name: string; status: "pending" | "done"; attempts: number; result?: unknown; correlationId: string };
 
 export type CloseState = {
   processId: string;
   companyId: string;
   period: string;
+  /** One correlation id per job (one company's close for one period), on every line (step 25). */
+  correlationId: string;
   status: "running" | "waiting-owner" | "waiting-review" | "done" | "timed-out" | "stopped";
   reason?: string;
   /** Who started it: the person whose authority is re-checked before consequential steps. */
   startedBy?: string;
   steps: CloseStep[];
-  events: Array<{ type: string; payload: unknown; at: string }>;
+  events: Array<{ type: string; payload: unknown; at: string; correlationId: string }>;
   startedAt: string;
   updatedAt: string;
 };
@@ -74,7 +77,18 @@ export class MonthlyClose {
     let state = await this.deps.store.load(processId);
     if (!state) {
       const at = this.deps.now().toISOString();
-      state = { processId, companyId, period, status: "running", steps: [], events: [], startedAt: at, updatedAt: at, ...(actor ? { startedBy: actor.userId } : {}) };
+      state = {
+        processId,
+        companyId,
+        period,
+        correlationId: newCorrelationId(),
+        status: "running",
+        steps: [],
+        events: [],
+        startedAt: at,
+        updatedAt: at,
+        ...(actor ? { startedBy: actor.userId } : {}),
+      };
       await this.deps.store.save(processId, state);
     }
     if (state.status !== "running") return state;
@@ -96,7 +110,7 @@ export class MonthlyClose {
   async ownerAnswered(companyId: string, period: string, answer: string): Promise<CloseState | null> {
     const state = await this.deps.store.load(this.processId(companyId, period));
     if (!state || state.status !== "waiting-owner") return state;
-    state.events.push({ type: "owner_answered", payload: answer, at: this.deps.now().toISOString() });
+    state.events.push({ type: "owner_answered", payload: answer, at: this.deps.now().toISOString(), correlationId: state.correlationId });
     state.status = "waiting-review";
     state.updatedAt = this.deps.now().toISOString();
     await this.deps.store.save(state.processId, state);
@@ -121,7 +135,7 @@ export class MonthlyClose {
         return state;
       }
     }
-    state.events.push({ type: "close_reviewed", payload: decision, at: this.deps.now().toISOString() });
+    state.events.push({ type: "close_reviewed", payload: decision, at: this.deps.now().toISOString(), correlationId: state.correlationId });
     if (decision === "rejected") {
       state.status = "waiting-owner";
       state.reason = "The reviewer rejected the close; more answers are needed.";
@@ -167,7 +181,7 @@ export class MonthlyClose {
   private async runStep(state: CloseState, name: string, run: () => Promise<unknown>): Promise<void> {
     let step = state.steps.find((s) => s.name === name);
     if (!step) {
-      step = { name, status: "pending", attempts: 0 };
+      step = { name, status: "pending", attempts: 0, correlationId: state.correlationId };
       state.steps.push(step);
     }
     if (step.status === "done") return; // a saved step never runs twice

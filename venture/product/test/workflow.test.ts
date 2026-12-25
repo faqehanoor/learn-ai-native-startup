@@ -85,6 +85,24 @@ describe("the MonthlyClose workflow", () => {
     expect(posted).toHaveLength(0);
   });
 
+  it("puts one correlation id on every step and event of a close, and a different id on another close", async () => {
+    const { close } = setup();
+    const first = await close.start("company-a", "2026-11");
+    await close.ownerAnswered("company-a", "2026-11", "not a duplicate");
+    const done = await close.reviewed("company-a", "2026-11", "approved");
+    const second = await close.start("company-a", "2026-12");
+
+    const state = done!;
+    expect(state.correlationId).toMatch(/^job-/);
+    expect(state.correlationId).not.toBe(second.correlationId);
+    expect(state.steps.length).toBeGreaterThan(0);
+    expect(state.events.length).toBeGreaterThan(0);
+    expect(state.steps.every((s) => s.correlationId === state.correlationId)).toBe(true);
+    expect(state.events.every((e) => e.correlationId === state.correlationId)).toBe(true);
+    // Re-reading the same close keeps its id.
+    expect((await close.inspect("company-a", "2026-11"))?.correlationId).toBe(first.correlationId);
+  });
+
   it("cannot change another company's process with an event", async () => {
     const { close } = setup();
     await close.start("company-a", "2026-11");
