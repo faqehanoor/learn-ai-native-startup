@@ -15,20 +15,20 @@
 
 ## What I rejected from the audit, and why
 
-- Nothing yet: I have not read the triage as final. The proposed triage is in `debt-plan.md` and I confirm or reject each item.
+Nothing. Confirmed the triage in `debt-plan.md` as proposed on 25 Dec 2026 (sprint 1 done, sprints 2 and 3 planned, the five acceptable-debt items kept with their revisit dates), and approved all four `CLAUDE.md` additions (now listed under "Rules added after the step 28 audit" in `venture/product/CLAUDE.md`).
 
 ## What is not proven yet
 
-- The CI workflow has not run on GitHub (it needs a push).
+- ~~The CI workflow has not run on GitHub (it needs a push).~~ **Run 25 Dec 2026:** the `CI` workflow succeeded on GitHub for commits `66c8707`, `6d6e504` and `907f02f` (`gh run list`; the `Connector eval` workflow also succeeded on `907f02f`).
 - Sprint 2 and 3 are planned, not done.
-- The merge-blocking rule is a repository setting: my AI can't set it.
+- ~~The merge-blocking rule is a repository setting: my AI can't set it.~~ **Set by the founder 25 Dec 2026 and verified by me with `gh api`:** `main` is protected and requires the status check `product` before merging (`strict: false`; PR-before-merging not required, so direct pushes still work).
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Read the triage, reject any finding I think is wrong, and confirm the rest.
-2. Push so CI runs; in the fork's settings make the check required before merging to `main`.
-3. Approve the CLAUDE.md additions (or remove them).
-4. Practice questions; commit, tag `step-28-done`, push.
+1. ~~Read the triage, reject any finding I think is wrong, and confirm the rest.~~ Done 25 Dec 2026: confirmed as proposed, nothing rejected (`decision-log.md` row).
+2. ~~Push so CI runs; in the fork's settings make the check required before merging to `main`.~~ Done 25 Dec 2026: CI ran and passed on `66c8707`, `6d6e504`, `907f02f`; `main` protected with required check `product` (verified via `gh api`).
+3. ~~Approve the CLAUDE.md additions (or remove them).~~ Done 25 Dec 2026: all four approved and kept.
+4. ~~Practice questions~~ done (10/10, below); commit, tag `step-28-done`, push.
 
 ## Gilsdorf rounds
 

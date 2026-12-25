@@ -1,7 +1,8 @@
 # Debt plan
 
-Triaged from `debt-audit.md` with my AI (20 Dec 2026). **The triage is proposed; the founder
-confirms it** (mark any finding you think is wrong). Customer work continues in every sprint.
+Triaged from `debt-audit.md` with my AI (20 Dec 2026). **Confirmed as proposed by the founder
+on 25 Dec 2026** (sprints 1-3 and the five acceptable-debt items with their revisit dates; no finding
+rejected). Customer work continues in every sprint.
 
 ## Fix now (sprint 1 - done)
 
@@ -31,7 +32,7 @@ D6 summary truncation; D7 request size limits (with step 29); D10 conversation c
 | D18 no rate limits yet | step 29 adds the per-key limit; codes are bound and single-use | step 29 |
 | D11 no model router yet | step 29 is its step | step 29 |
 
-## Proposed additions to `CLAUDE.md` (the founder approves)
+## Additions to `CLAUDE.md` (approved by the founder 25 Dec 2026; now under "Rules added after the step 28 audit" in `CLAUDE.md`)
 
 - Confirmations: an irreversible tool asks first, and the sealed state is bound to company, person,
   tool, arguments and expiry, claimed once.
