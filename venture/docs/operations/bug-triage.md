@@ -1,7 +1,7 @@
 # Bug triage: from a report to severity, owner and response time
 
 Template prepared with my AI, 21 Dec 2026. **The tree is a draft I confirm; the first rule is not a
-draft.** The response times below are proposals marked TO CONFIRM (founder) - I set them.
+draft.** The response times below are **CONFIRMED as proposed on 22 Dec 2026** (founder).
 
 Cross-tenant check: the existing suite is `test/cross-tenant/` and it must keep passing; a
 cross-tenant leak of data, memory or a lesson fails the step, not just the bug.
@@ -28,10 +28,10 @@ When the tree gives two answers, the higher severity wins. When it gives none, i
 
 | Severity | Examples | Owner | First response | Updates | Fix target |
 | --- | --- | --- | --- | --- | --- |
-| **S1** | Cross-tenant leak; breach; data loss; money moved wrongly; production down; a wrong close signed | Founder decides; AI developer investigates and writes the failing test first; the human reviewer if it is a domain rule | **TO CONFIRM (founder)** - proposed: immediately, any hour | Proposed: hourly until the harm is stopped | Stop the harm first (disable the path), then fix and postmortem |
-| **S2** | One customer blocked; approval stuck; a close late with no reason; cost runaway | AI developer; founder decides priority | Proposed: same working day | Proposed: daily | This sprint |
-| **S3** | Wrong but correctable; slow; one screen wrong | AI developer | Proposed: two working days | Proposed: at the sprint review | Within two sprints |
-| **S4** | Cosmetic; docs; a question | Whoever is on the backlog | Proposed: next weekly review | - | When it fits |
+| **S1** | Cross-tenant leak; breach; data loss; money moved wrongly; production down; a wrong close signed | Founder decides; AI developer investigates and writes the failing test first; the human reviewer if it is a domain rule | **Immediately, any hour** (confirmed 22 Dec 2026) | **Hourly** until the harm is stopped | Stop the harm first (disable the path), then fix and postmortem |
+| **S2** | One customer blocked; approval stuck; a close late with no reason; cost runaway | AI developer; founder decides priority | **Same working day** (confirmed 22 Dec 2026) | **Daily** | This sprint |
+| **S3** | Wrong but correctable; slow; one screen wrong | AI developer | **Two working days** (confirmed 22 Dec 2026) | **At the sprint review** | Within two sprints |
+| **S4** | Cosmetic; docs; a question | Whoever is on the backlog | **Next weekly review** (confirmed 22 Dec 2026) | - | When it fits |
 
 The times are my promise to my customers and to myself: the founder confirms them, and they go in
 the contract of success only when a customer agrees to them.

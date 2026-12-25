@@ -1,6 +1,6 @@
 # Metrics before launch
 
-Draft with my AI, 20 Dec 2026. **The targets are PROPOSED (marked) until I confirm them**, and
+Draft with my AI, 20 Dec 2026. The targets below were confirmed by the founder on 22 Dec 2026 (the numbers are as proposed; see "The targets" below).
 this file must be committed before the first user: its date is part of the evidence.
 
 ## The definitions
@@ -14,9 +14,9 @@ this file must be committed before the first user: its date is part of the evide
 | Referral | A shop that starts a pilot because another customer asked us to | pilot records |
 | Verified autonomy rate | The share of judged work accepted without correction | `usage` rows: accepted / (accepted + corrected) |
 
-## The targets (PROPOSED: I set the final numbers)
+## The targets (CONFIRMED 22 Dec 2026 by the founder; the numbers are as proposed)
 
-| Measure | Proposed target | Why it is not too easy |
+| Measure | Target | Why it is not too easy |
 | --- | --- | --- |
 | Activation | 1 month closed and signed within 30 days of the pilot starting | sign-ups and setup don't count |
 | Day 7 | 80% of activated companies | a company that stops after one close is not retained |

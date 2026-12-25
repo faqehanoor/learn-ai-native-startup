@@ -1,5 +1,7 @@
 # Step 44: Releases and Typed Tools
 
+**Done when (draft written with my AI from the step README - confirm or rewrite in your own words):** candidate states and immutable releases are recorded per company and for the shared layer, a canary runs on about one assignment in ten with automatic rollback when it does worse and a manual rollback in one command, one repeated activity is built as a typed tool the worker uses instead of reasoning, a learning budget with stop rules exists, and `docs/learning-report.md` reports the verified autonomy rate and cost per accepted result.
+
 ## Practice questions
 
 Practice: 10 of 10 (1 D, 2 C, 3 A, 4 B, 5 B D, 6 A, 7 C, 8 A, 9 C, 10 D)
@@ -27,16 +29,14 @@ Tests under `venture/product/test/releases/` (new folder): `types.test.ts`, `can
 
 **Checks run.** `npx vitest run test/releases`: 4 files, 39 tests, all passed. `.\node_modules\.bin\tsc --noEmit`: clean. Nothing outside `src/releases/`, `test/releases/` and this file was changed; `src/tools/registry.ts` was not touched.
 
-**TO CONFIRM (founder).**
+**DECIDED (founder, 22 Dec 2026) - the numbers are the defaults kept:**
 
-- The canary share. Ten percent is only the starting default (`DEFAULT_CANARY_SHARE_PERCENT`); the share is the founder's decision, to be recorded in the decision log with the reason.
-- The rollback policy: the minimum assignments before a decision, the autonomy tolerance and whether a cost rise also rolls back (`DEFAULT_CANARY_POLICY`) are the founder's numbers.
-- The learning budget: the period cap and the patience (three non-improving rounds by default) are the founder's numbers.
-- The typed-tool spec: which repeated activity becomes a typed tool, its exact input and output, and its approval. `add_days` is a small worked example, not the approved tool.
+- The canary share: **10%** (`DEFAULT_CANARY_SHARE_PERCENT`), recorded in the decision log.
+- The rollback policy: **30 minimum assignments, 0 bps autonomy tolerance, roll back on a cost increase** (`DEFAULT_CANARY_POLICY`).
+- The learning budget: **patience 3 non-improving rounds** (`DEFAULT_STOP_RULES`); the period cap is set per company per month at deploy.
+- The typed-tool spec: **no typed tool is approved yet.** `add_days` stays a worked example, not a registered tool.
 
 **What is left.**
-
-- The founder's decisions above, and the decision-log entry for them.
 - A real release of an approved step 43 lesson to a made-up company, with the canary's comparison shown.
 - Wiring: having the worker read a release's manifest, and registering the approved typed tool in `src/tools/registry.ts` (deliberately not changed here).
 - The typed tool the founder specifies in `venture/product/docs/typed-tools/`, its tests from that spec, the golden set before and after (Promptfoo), and the founder's approval.

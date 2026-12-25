@@ -1,5 +1,7 @@
 # Step 43: The Worker That Learns
 
+**Done when (draft written with my AI from the step README - confirm or rewrite in your own words):** an `experience` table and a pgvector `memory` table exist under row-level security, a scheduled Dream Workflow on the cheapest qualifying model writes candidate lessons with their evidence without ever writing memory, a recurring way of working can be proposed as a KSoR draft that only the expert approves, and `learning-rules.md` records the rules and pass bar I wrote before the first dream.
+
 ## Practice questions
 
 Practice: 10 of 10 (1 A, 2 B, 3 C, 4 B D, 5 A, 6 C, 7 D, 8 C, 9 A, 10 B)
@@ -27,7 +29,7 @@ Results: `npx vitest run test/learning` -> 4 files, 36 tests passed. `.\node_mod
 
 ### Proposed migration SQL
 
-Proposal only, for the founder to review: this session did not add anything under `migrations/` and did not touch a database.
+Proposal only, for the founder to review. **Update (24 Dec 2026):** the proposed SQL was copied into `venture/product/migrations/0014_learning_tables.sql` (with grants to `ledger_worker` and a re-run guard) and applied to the **Neon dev branch** (owner) on 24 Dec 2026; the tenant wall and read-only/append rules were verified by `venture/product/test/feedback/feedback-neon.integration.test.ts` (the learning-table cases, 4 passed total in that file) and by the full suite against Neon (602 passed, 16 skipped). It is **not** applied on the production branch. No Neon adapters, Dream Workflow or schedule are wired yet.
 
 ```sql
 -- Proposal, not applied. company_id always comes from the tenant, never from input.

@@ -16,6 +16,10 @@
 - No pilot company exists yet, so no sponsor, no signed contract, no iteration cycle and no real weekly synthesis. I will not write those until they happen.
 - Production has never been deployed.
 
+## Review note (24 Dec 2026, pre-submission audit)
+
+- Added the structured feedback intake module (`src/feedback/feedback.ts`, tests in `test/feedback/feedback.test.ts`, 5 tests) and its production-table migration `migrations/0013_feedback_intake.sql` (tenant-scoped feedback items: company, kind, job correlation id, short description; forced row-level security; no personal details; a description that looks like an email or phone number is refused). The migration was applied to the **Neon dev branch** (owner) on 24 Dec 2026 and verified by `venture/product/test/feedback/feedback-neon.integration.test.ts` (4 passed) and by the full suite against Neon (602 passed, 16 skipped). It is **not** applied on the production branch and not wired to an HTTP or MCP route yet; production deploy, pilots and weekly syntheses remain the founder's.
+
 ## NEEDS HUMAN (exactly what I must do)
 
 1. Deploy to production with staging in front (`deploy.md`), approving each command; set the secrets myself.

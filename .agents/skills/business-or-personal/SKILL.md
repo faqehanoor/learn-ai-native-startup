@@ -13,7 +13,7 @@ verifies it and signs the skill.
 Tax and accounting rules differ by country. These rules use international concepts and
 US sources as examples. The business's own accountant and local law decide.
 
-**Expert review status:** no qualified accountant has reviewed or approved these rules. An accountant review is pending; the review pack and an AI pre-review of the sources are in `venture/evidence/accountant-review-draft.md`. Known open issues, including the missing Pakistan-specific rules, are listed in its Section 7. Until a qualified accountant completes Sections 7 and 8 of that document, treat every rule as a draft.
+**Expert review status:** no qualified accountant has signed or approved these rules for customers. The founder reports an accountant reviewed the rules on 15 Dec 2026; no corrections from that review reached the agent, so the text below is unchanged. A written sign-off is still pending; the review pack and an AI pre-review of the sources are in `venture/evidence/accountant-review-draft.md`. Known open issues, including the missing Pakistan-specific rules, are listed in its Section 7. Until a qualified accountant completes Sections 7 and 8 of that document and signs the skill, treat every rule as a draft.
 
 ## What to collect before deciding
 - What was bought, and the amount.
@@ -37,7 +37,7 @@ No rule is approved for a customer until a qualified accountant signs the skill.
    Status: founder mark (15 Dec 2026). AI-checked: §162(a) text confirmed. Pub 535 is discontinued; the 2022 edition is the last and the IRS treats it as archival, so it is not a current source. No Pakistani source is cited.
 3. **Personal stays personal.** Personal, living and family costs (for example personal food and household costs) are not business deductions merely because the business paid them; genuine business meals may differ. For a sole proprietor, record personal payments from business funds in the owner's drawing account, not as business expenses. Other business structures need different treatment.
    Source: IRC §262(a); IRS Publication 535 (2022); IRS Publication 334 (drawing account for a sole proprietor). US tax sources.
-   Status: founder mark (15 Dec 2026). Pub 535: discontinued (see Rule 2). §262(a) and Pub 334: not checked. No Pakistani source is cited.
+   Status: founder mark (15 Dec 2026). AI-checked (23 Dec 2026): §262(a) read - "no deduction shall be allowed for personal, living, or family expenses" (and §262(b): the first residential phone line is personal). Pub 535: discontinued (see Rule 2). Pub 334: not checked. No Pakistani source is cited.
 4. **Mixed use is split, not guessed.** Apportion indirect mixed-use costs by actual business use (mileage log, floor area, business days) and deduct only the business part; a home-office space must be used exclusively for business to qualify at all, while a direct cost of the business part can be fully deductible. Never deduct the personal part.
    Source: IRS Publication 587 (Table 1: direct expenses deductible in full, indirect by business percentage; the exclusive-use test); IRS Publication 463 (business-use percentage for car and travel expenses).
    Status: founder mark (15 Dec 2026): partly verified. AI-checked (20 Dec 2026): Pub 587 (2025) supports the direct/indirect split and the exclusive-use test; it also has an inventory-storage exception that this rule does not mention. "Table 1" was not found. Pub 463: not checked. No Pakistani source is cited.
@@ -49,7 +49,7 @@ No rule is approved for a customer until a qualified accountant signs the skill.
    Status: founder mark (15 Dec 2026). AI-checked (20 Dec 2026): the current §274(d) text covers travel, gifts and listed property, as the rule says. Pub 463: not checked. No Pakistani source is cited.
 7. **Fines are generally nondeductible.** Fines and penalties imposed by a government for violating a law are generally nondeductible, even when the violation happens during business operations. Record the payment separately as a business-related nondeductible expense where appropriate, not as a deductible operating expense. Check the statutory exceptions for qualifying restitution, remediation and compliance payments.
    Source: US IRC §162(f); IRS explanations.
-   Status: founder mark (15 Dec 2026). AI-checked: §162(f) read in an earlier session; not re-read on 20 Dec 2026. No Pakistani source is cited yet.
+   Status: founder mark (15 Dec 2026). AI-checked (23 Dec 2026): §162(f)(1) read - no deduction for amounts paid to a government in relation to a violation of law, with (f)(2) restitution/compliance exceptions, as the rule says. No Pakistani source is cited yet.
 
 ## Worked examples (every rule has one)
 | Case | Verdict | Rule(s) | Why |

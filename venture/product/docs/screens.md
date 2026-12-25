@@ -57,11 +57,12 @@ by text, through the same tools.
 
 ## TO CONFIRM (the founder's decisions)
 
-1. **React or no build step?** The academy default is React bundled with `build:screens`. This
+1. **React or no build step?** **DECIDED 22 Dec 2026: no build step** - one self-contained HTML resource.
+   The academy default is React bundled with `build:screens`. This
    product core is framework-free and the screen is one self-contained HTML resource with no
    dependency, which the tests can check without a browser. If you keep React, the renderer in
    `src/screens/review.ts` is swapped for a React component and the payload and tool contracts
    stay the same; record the choice in `venture/docs/decision-log.md`.
-2. **The payload budget:** 16 KiB is proposed. Choose it from what the screen must show at once.
-3. **What the screen shows before approval:** now the questions and the pending intent only.
+2. **The payload budget:** **DECIDED 22 Dec 2026: 16 KiB.** 16 KiB is proposed. Choose it from what the screen must show at once.
+3. **What the screen shows before approval:** **DECIDED 22 Dec 2026: the questions and the pending intent only** (no month totals for now). Now the questions and the pending intent only.
    Should it also show the month's totals, so the reviewer sees what they are approving?

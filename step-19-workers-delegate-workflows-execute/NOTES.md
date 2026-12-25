@@ -33,7 +33,7 @@ Missed: none
 - Deployed `monthly-close` (binding `MONTHLY_CLOSE`) on `ledger-desk-staging`, version `67441391`, free plan, with `limits.steps: 24` and a 60-second approval wait.
 - Live runs with the stable id: a duplicate start returned `created:false` (**no second instance**); an approved close **completed**; an unapproved one completed with `timedOut:true`; one was **terminated**; `instances describe` showed the steps and the waiting state; the instance list was emptied afterwards.
 - Finding: the platform refuses `:` in an instance id (`instance.invalid_id`), so `company:<id>:close:<period>` maps to `company-<id>-close-<period>` (recorded in the decision log).
-- **Still NOT done:** the product's own Workflow implementation with Neon records, `workflow.png`, and a Queue, Cron or DLQ (outside the approved reduced scope). Practice questions (12/12) and reflection: done.
+- **Still NOT done at 19 Dec 2026:** the product's own Workflow implementation with Neon records, and a Queue, Cron or DLQ (outside the approved reduced scope). Practice questions (12/12) and reflection: done. **Correction (24 Dec 2026):** `workflow.png` and the procedure on the fake ledger do exist and are pushed (`step-19-done`); the product Workflow was later verified against the real Neon dev branch on 20 Dec (below), so the "product Workflow with Neon records" item is no longer open either - what stays open is the Queue/Cron/DLQ and a deployed Cloudflare Workflow on real records.
 
 ## Update (20 Dec 2026): the product Workflow verified on the real Neon dev branch
 

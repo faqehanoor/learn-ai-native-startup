@@ -23,7 +23,7 @@
 
 1. Cloudflare CLI + the pinned packages installed, then build the worker on Pi Durable and on the SDK, kill each mid-run, and record what happened.
 2. Set the economy model and score both on five golden questions (a key, spend approved).
-3. Read the memo and **decide the foundation** (the draft is the open stack).
+3. Read the memo and **decide the foundation** (the draft is the open stack). **Decided 22 Dec 2026: the open stack is confirmed** (decision log); the kill test and the economy-model score below are still unrun and still what would change it.
 4. Practice questions; commit, tag `step-16-done`, push.
 
 ## Gilsdorf rounds

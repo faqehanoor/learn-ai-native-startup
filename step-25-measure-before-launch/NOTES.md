@@ -44,7 +44,7 @@ Weekly cohorts:
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Confirm or change the proposed targets in `metrics.md` and commit it **before** the first user.
+1. ~~Confirm or change the proposed targets in `metrics.md` and commit it **before** the first user.~~ Confirmed as proposed on 22 Dec 2026 (decision log) - commit is the founder's.
 2. Practice questions; commit, tag `step-25-done`, push.
 
 ## Gilsdorf rounds

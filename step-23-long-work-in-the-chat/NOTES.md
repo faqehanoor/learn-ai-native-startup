@@ -21,7 +21,7 @@
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Decide the three TO CONFIRM items in `docs/long-work.md` and log them.
+1. ~~Decide the three TO CONFIRM items in `docs/long-work.md` and log them.~~ Decided 22 Dec 2026: in-chat confirmation 10 minutes (the signed link stays 7 days); only `approve_close` confirms; events go to every company subscriber.
 2. Deploy to staging, start a long job, follow it, and approve it through the confirmation in Claude and ChatGPT; note which fallback each app needed; save `claude.png` and `chatgpt.png`.
 3. Practice questions; commit, tag `step-23-done`, push.
 

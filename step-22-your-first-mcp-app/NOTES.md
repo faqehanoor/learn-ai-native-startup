@@ -24,7 +24,7 @@
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Decide the three TO CONFIRM items in `docs/screens.md` (React or no build step; the budget; what the screen shows before approval) and log them in `venture/docs/decision-log.md`.
+1. ~~Decide the three TO CONFIRM items in `docs/screens.md` (React or no build step; the budget; what the screen shows before approval) and log them in `venture/docs/decision-log.md`.~~ Decided 22 Dec 2026: no build step; 16 KiB; questions and pending intent only.
 2. Deploy to staging and review a made-up company on the screen in Claude and in ChatGPT, then by text alone; save `claude.png`, `chatgpt.png` and `text.png`.
 3. Practice questions; commit, tag `step-22-done`, push.
 

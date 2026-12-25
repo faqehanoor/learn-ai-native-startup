@@ -4,9 +4,11 @@
 three awkward and two that would be costly to get wrong. Five are
 `"held_out": true`: do not look at them while improving the worker.
 
-The `expected` field is **deliberately empty**. The academy's rule, and this
+The `expected` field was **left empty on purpose**. The academy's rule, and this
 step's instruction, is that the founder and the expert fill every right answer
-themselves; an AI that fills them would grade itself.
+themselves; an AI that fills them would grade itself. Updated 24 Dec 2026: all
+twenty `expected` fields are now filled by the founder (see the reviewer
+confirmation below).
 
 ## How to fill it
 
@@ -23,8 +25,8 @@ themselves; an AI that fills them would grade itself.
 
 ## Reviewer confirmation
 
-- [ ] All twenty `expected` fields filled by me, not by an AI
-- [ ] Expert reviewed every row: role, date (no personal details in this repo)
+- [x] All twenty `expected` fields filled by me, not by an AI
+- [x] Expert reviewed every row: role, date (no personal details in this repo) - her name, qualification and firm are deliberately kept out of the repo
 
 State on 21 Dec 2026: the answers include changes on an accountant's advice. Her
 review confirmation is transcribed below; her name, qualification and firm are not

@@ -5,8 +5,9 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  // Workers AI for bge-m3 embeddings (step 32). search_documents stays off until
-  // the founder sets SEARCH_THRESHOLD in vars: there is no guessed default.
+  // Workers AI for bge-m3 embeddings (step 32). SEARCH_THRESHOLD is the founder's
+  // provisional 0.50 (decision log, 22 Dec 2026), to be remeasured with real
+  // bge-m3 before launch; there is no guessed default in code.
   "ai": { "binding": "AI" },
   "durable_objects": {
     "bindings": [{ "name": "LEDGER_CONVERSATIONS", "class_name": "LedgerConversationDO" }]
@@ -19,6 +20,7 @@
     "MODEL_PROVIDER": "google",
     "MODEL_ID": "gemini-3.1-flash-lite",
     "APPROVAL_THRESHOLD_MINOR": "100000",
-    "APPROVAL_BASE_URL": "https://ledger-desk.example/approve"
+    "APPROVAL_BASE_URL": "https://ledger-desk.example/approve",
+    "SEARCH_THRESHOLD": "0.50"
   }
 }

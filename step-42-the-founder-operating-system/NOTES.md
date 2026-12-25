@@ -1,5 +1,7 @@
 # Step 42: The Founder Operating System
 
+**Done when (draft written with my AI from the step README - confirm or rewrite in your own words):** two weeks of my own work are logged and sorted in `founder-audit.md`, `cadence.md`, `spec-template.md` and `bug-triage.md` are written, the weekly brief runs on a schedule from real data without me starting it, and `launch-gate.md` records the Launch gate verdict with its evidence and Defence 6.
+
 ## Practice questions
 
 Practice: 10 of 10 (1 B, 2 A, 3 C, 4 C D, 5 D, 6 B, 7 A, 8 B, 9 D, 10 C)
@@ -26,17 +28,18 @@ Answered on 21 Dec 2026, without AI help; marked afterwards by the practice-ques
 
 Test: `npx vitest run test/operations/weekly-brief.test.ts` - 8 passed. Typecheck (`tsc --noEmit`) - clean on the final run (an unrelated error in `src/releases/canary.ts` appeared mid-session from parallel work and was gone by then; I did not touch it).
 
-### TO CONFIRM (founder)
+### DECIDED (founder, 22 Dec 2026)
 
-- The two-week time log and the sort in `founder-audit.md` (the AI left every entry blank on purpose).
-- The sprint length, the rhythm's days and hours, the team, and who "the founders" are.
-- The response times in `bug-triage.md` (proposals, marked) and the funnel stages against `funnel.md`.
-- The brief's thresholds: the autonomy floor (none by default - `metrics.md` leaves it open), the contribution floor (0), and the cost-jump ratio (1.5, the step 35 default).
-- Where the brief is delivered.
+- The sprint length (**one week, Monday 09:00 start**), the rhythm's days and hours, the team (**the founder alone; the AI roles are tools**) and who "the founders" are (**the founder**).
+- The response times in `bug-triage.md` confirmed as proposed and the funnel stages as in `funnel.md`.
+- The brief's thresholds: the autonomy floor (**none set: 0**), the contribution floor (**0**), and the cost-jump ratio (**1.5**).
+- Where the brief is delivered: **email, Monday 08:00**; the destination address is supplied at deploy.
+
+Still open for the founder: the two-week time log and the sort in `founder-audit.md` (the AI left every entry blank on purpose).
 
 ### What is left
 
-- The Cron Trigger wiring: the `"triggers": { "crons": ["0 8 * * MON"] }` line in `wrangler.jsonc` and the scheduled handler that reads each company's usage under its own row-level security or an audited service identity, builds the contribution statement, calls `buildWeeklyBrief` and sends the text. The line is documented in `cadence.md`; the config change needs the founder's approval at deploy.
+- The Cron Trigger wiring: the `"triggers": { "crons": ["0 8 * * MON"] }` line in `wrangler.jsonc` and the scheduled handler. **The runner exists and is tested** (`src/operations/brief-runner.ts`, `test/operations/brief-runner.test.ts`, 6 tests): it reads every company's usage under that company's own caller for the week and the week before, builds one brief for the business (no company named) and sends it. What the deploy still needs: a company directory the Worker may list, an email sender binding, and the founders' address as a secret. None exists in the repo yet, so the cron line is not added alone (a trigger with no working handler is worse than none).
 - The founder's two-week time log, then the sort and the first three moves.
 - `venture/docs/launch-gate.md` (the three parts with evidence and the decision) and **Defence 6** (record it and put the link at the top of this file).
 

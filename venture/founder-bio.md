@@ -1,4 +1,4 @@
-# Founder Bio
+# Founder Bio - FAQEHA NOOR
 
 I'm Faqeha Noor, an agentic AI engineer and the founder of Ledger Desk. I'm building AI-powered bookkeeping for independent retail shop owners in Pakistan: recording transactions, organizing receipts, preparing the books and closing the month. Ledger Desk pairs AI automation with human review and approval, so a person checks the work before a shop owner relies on it.
 

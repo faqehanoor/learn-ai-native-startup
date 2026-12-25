@@ -1,6 +1,6 @@
-# Synthesis 1: after interviews INT-01, INT-02, INT-03, INT-05
+# Synthesis 1: after INT-01, INT-02, INT-03, INT-05 and INT-06
 
-Written 20 Dec 2026 from the anonymized notes only. INT-04 is still a template, so this block has four real interviews, not five. Every point links to the interview it comes from; nothing here is added beyond what those files say.
+Written 20 Dec 2026 from the anonymized notes only. This block covers INT-01, INT-02, INT-03, INT-05 and INT-06. The founder confirmed on 24 Dec 2026 that INT-04 is a real interview (an earlier note in this repo had called it a template). INT-04 and INT-11 are covered in Synthesis 2. Every point links to the interview it comes from; nothing here is added beyond those files.
 
 ## Evidence for each riskiest assumption
 
@@ -36,13 +36,13 @@ Written 20 Dec 2026 from the anonymized notes only. INT-04 is still a template, 
 
 ## Patterns by segment (retail vs bookkeeper vs manager)
 
-All four so far are independent retail owners (3-5 employees, 1-2 outlets): there is no bookkeeper or manager in the set yet, so no cross-segment pattern can be claimed. Within the owners: the one-outlet owner [INT-03] knows their monthly cost (PKR 12,000) and the 2-outlet owners [INT-02, INT-05] describe more consolidation work; [INT-05] pays the most (PKR 15,000).
+All five in this block are independent retail owners (3-5 employees, 1-2 outlets). There is no bookkeeper or manager in the set yet, so there is no cross-segment pattern to claim. Within the owners: the one-outlet owner [INT-03] reported a monthly cost (PKR 12,000), and the two-outlet owners [INT-02, INT-05] described more consolidation work; [INT-05] reported the highest stated monthly amount (PKR 15,000).
 
 ## The balance check
 
-The "for" list is longer than the "against" list. Is that the data or my hopes? Mostly it is the questions: the guide asks about the current process, which produces evidence for the problem, and it has not yet asked about sharing with a new firm, AI involvement or our price, which is where the "against" evidence would come from. Two things in the notes are genuinely against: the owner is not alone in the work [INT-02, INT-03], and daily recording is partly solved already [INT-02]. Those two are the ones I would over-read least.
+The "for" list is longer than the "against" list. Part of that is the questions: the guide asks about the current process, which produces evidence for the problem, and it has not yet asked about sharing with a new firm, AI involvement or our price, which is where the "against" evidence would come from. Two things in the notes are genuinely against: the owner is not alone in the work [INT-02, INT-03, INT-06], and daily recording is partly solved already [INT-02, INT-06]. Those are the points I would be least likely to over-read.
 
-Running count against the pre-stated thresholds (4 real interviews): assumption 1, 4 of 4 report some cost (2 in money, all in time) - on track for 6 of 10; assumption 2, 3 of 4 already share with an existing accountant, but 0 of 4 were asked about a new firm - untested for the threshold; assumption 3, 2 of 4 pay monthly - on track for 3 of 10, but nobody was asked about our price.
+Running count against the pre-stated thresholds (5 real interviews in this block, including INT-06): assumption 1, 5 of 5 report some cost (2 in money, all in time) - on track for 6 of 10; assumption 2, 4 of 5 already share with an existing accountant, but 0 of 5 were asked about a new firm - untested for the threshold; assumption 3, 2 of 5 pay monthly - on track for 3 of 10, but nobody was asked about our price.
 
 ## What to ask differently in the next five
 
@@ -51,13 +51,15 @@ Running count against the pre-stated thresholds (4 real interviews): assumption 
 3. Ask about sharing with a **new** firm and how they would feel about AI preparing the records [untested, assumption 2].
 4. Ask what they think of a monthly fee at our first price, plainly [untested, assumption 3].
 5. Ask what a late or wrong report has cost them, since [INT-05] brought up late delivery without a number.
-6. Bring in a bookkeeper or a manager: four owners cannot say what other segments think.
+6. Bring in a bookkeeper or a manager: owners alone cannot tell us what other segments think.
 
 
-## Added after the second review: INT-06 (was not covered)
+## Note added after the second review (INT-06)
+
+INT-06 was added after the first draft of this synthesis. Its points are now reflected in the counts above.
 
 - [INT-06] Daily sales recording works, and month-end reconciliation still needs extra effort; a missing transaction was found by comparing the bank statement with the spreadsheet totals.
 - [INT-06] The owner, an employee and an accountant split the work: the employee enters daily sales, the owner verifies expenses and supplier payments, the accountant reviews the summary.
 - [INT-06] Does not state what is paid, so it adds no payment evidence.
 
-This does not change the balance: one more owner describes month-end work, and one more shares records with an accountant.
+This did not change the balance: one more owner describes month-end work, and one more shares records with an accountant.

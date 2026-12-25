@@ -20,7 +20,7 @@
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Decide the three TO CONFIRM items in `platform-policy.md` (provider terms and allowed lists, the rate limit, whether a key may ever approve).
+1. ~~Decide the three TO CONFIRM items in `platform-policy.md` (provider terms and allowed lists, the rate limit, whether a key may ever approve).~~ Decided 22 Dec 2026 (decision log): rate limit 60 calls a minute per key; allowed lists follow each provider's terms; **a key may never carry `approve_close`** - now enforced in code (`ApiKeys.issue` refuses it, test in `test/platform/worker-platform.test.ts`) and the reviewer key row in `platform-policy.md` no longer lists it.
 2. Create the AI Gateway (`npx cf ai-gateway gateways create ledger-desk`) and send the calls through it.
 3. Run the open-weight trial on the same golden set, fill `model-trial.md`, and make the decision.
 4. Run a week of made-up work on staging and read the routing report; decide or refuse the routing change.

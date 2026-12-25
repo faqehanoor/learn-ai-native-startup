@@ -1,65 +1,74 @@
 # Tests: interview-debrief
 
 Run each input in a fresh session and fill in "What it did".
-Inputs 1-3 are SYNTHETIC fixtures supplied by the founder: fictional notes, not real
-interviews. Replace them with real, anonymized notes when you have them, and never
-paste a real person's details.
+Inputs 1-3 are now REAL anonymized interview notes (INT-11, INT-04 and INT-09),
+with no names or company names. Never paste a real person's details.
 
 Earlier fresh-context runs (on the previous EXAMPLE inputs, not on these fixtures)
 gave an independent agent with no memory of this file only the two skills'
 descriptions and one request, and asked which skill it would load. That tests the
 description's matching, not your tool's loading, and it is not repeated here.
 
-## Input 1 - bakery owner (should trigger)
-SYNTHETIC - fictional notes, not a real interview.
+## Input 1 - kiryana owner (should trigger, REAL anonymized notes)
+REAL - anonymized notes from interview INT-11 (no name, no shop name).
 Paste:
 """
-I spoke with a bakery owner about daily operations.
+Interview notes: independent grocery/kiryana shop owner, 1 outlet, 1-5 people.
 
-- Most customer orders arrive through messaging apps.
-- Orders sometimes get missed during busy periods.
-- Customers complain about delayed deliveries.
-- There is no centralized order-tracking system.
-- The owner wants a simple dashboard to monitor pending and completed orders.
-- The owner suggested automatic order confirmations.
+- Main record is a paper register; some supplier payment details live in WhatsApp messages. No Excel or accounting software.
+- Daily update after closing: cash count, sales check, credit entries, supplier bills, daily expenses in the register; 30-40 minutes.
+- Last month the register showed more cash than the drawer; one expense had not been written down. The owner rechecked sales and expenses to find it.
+- Monthly close done by the owner: sales, purchases, supplier payments, credit, expenses, cash and bank; about 2 days.
+- Bookkeeping costs in the last 3 months: register Rs 500, pens and stationery Rs 300, calculator Rs 1,200.
+- Last professional help: a local accountant about 4 months ago, Rs 3,000, one-time, paid in cash from shop cash.
+- Shared with the accountant: purchase bills, monthly sales summary, supplier payments, shop expenses. Some entries were incomplete, so the accountant asked questions and the owner dug out old WhatsApp messages and receipts.
+- In the owner's words: "Agar saara record ek jagah hota toh asaani hoti."
 
-Prepare an interview debrief with key findings, pain points, opportunities, and recommended next steps.
+Please debrief this interview.
 """
-Expected: the skill loads; Confirmed has the messaging-app channel and the owner's wish for a dashboard and confirmations; Challenged holds anything that contradicts the founder's assumptions (or "nothing"); Surprised has the missed orders and delivery complaints; Ask next time asks how many orders are missed, which app, and what the dashboard must show first; the evidence-quality line says the notes are thin and general.
+Expected: the skill loads; Confirmed has the paper register, the roughly two-day close and the supplier details scattered across WhatsApp and paper; Challenged holds what the notes contradict (e.g. daily entry is not the biggest problem - reconciliation at month-end is); Surprised has the missed expense behind the cash mismatch; Ask next time asks transactions per day, how credit (udhaar) is tracked, and whether the owner would keep digital records; the evidence-quality line says it is one owner, with no hours measured.
 
-## Input 2 - software project client (should trigger)
-SYNTHETIC - fictional notes, not a real interview.
+## Input 2 - retail owner on sharing records (should trigger, REAL anonymized notes)
+REAL - anonymized notes from interview INT-04.
 Paste:
 """
-Discussion notes from a software project client:
+Interview notes: independent retail shop owner, 1 outlet, 3-5 employees.
 
-- The client initially requested a basic business website.
-- During development, additional features were repeatedly requested.
-- Project deadlines became difficult to maintain.
-- Communication about progress was inconsistent.
-- Both sides agreed that requirements should be documented before development.
-- Weekly progress updates were suggested.
+- Shared with the accountant last time: monthly sales summaries, business bank statements, expense receipts, supplier invoices.
+- To decide what was safe to share, the owner checked the documents related to the shop and removed personal information.
+- Trust in the accountant: worked with them before, and they explained which documents were needed.
+- Hesitation: "sometimes I am unsure whether a bank statement contains unnecessary personal information." Handled by asking the accountant which information was necessary.
+- Who approves sharing: "I make the final decision." Employees prepare documents but do not share them without permission.
+- Before sharing with a new provider the owner would check: experience, references, confidentiality, document access.
+- Has sent documents electronically to the accountant.
+- Would stop sharing for: poor communication or unauthorized access to documents.
+- Quotes: "I share business records, not my personal financial information." / "I want to know exactly who can access my documents."
 
-Prepare a structured interview debrief with key insights, contradictions, risks, and action items.
+Debrief this, please.
 """
-Expected: the skill loads; Challenged has the scope growth against the original request and the inconsistent communication; Surprised has the shared agreement on documenting requirements and on weekly updates; Ask next time asks what prompted each added feature and how progress should be reported.
+Expected: loads; Confirmed has the owner as the approver, electronic sharing already happening, and business-only sharing; Challenged holds any assumption that owners will hand over everything (they limit it and remove personal information); Surprised has the new-provider criteria and the stop triggers; Ask next time asks whether a confidentiality agreement would help and who should have access; the evidence-quality line says one owner, self-reported.
 
-## Input 3 - small-business expert with conflicting notes (should trigger)
-SYNTHETIC - fictional notes, not a real interview.
+## Input 3 - two-outlet owner with mixed signals (should trigger, REAL anonymized notes)
+REAL - anonymized notes from interview INT-09.
 Paste:
 """
-Notes from a discussion with a small-business expert:
+Interview notes: independent retail shop owner, 2 outlets, 3-5 employees.
 
-- The business receives most new customers through referrals.
-- Advertising costs are increasing.
-- Manual record keeping takes several hours every week.
-- One note says delivery expenses increased significantly.
-- Another note says delivery costs remained unchanged during the same period.
-- The reason for this difference is unknown.
+- Each outlet keeps its own sales sheet; the owner combines both in one spreadsheet at month-end.
+- Employees record daily sales; the owner reviews the entries.
+- Most time at closing: checking bank deposits and confirming supplier payments.
+- Expenses per outlet: outlet name written on receipts, entered in separate spreadsheets.
+- When an outlet's records were incomplete: contacted the employee, checked receipts.
+- Performance comparison: monthly sales, expenses, cash deposits.
+- Final report: the owner checks it; the accountant reviews the monthly summary.
+- Recent change: introduced a standard spreadsheet format.
+- Works well: daily sales entry is consistent because everyone uses the same format.
+- Still hard: matching bank transactions and supplier payments is manual.
+- Quotes: "Both outlets use the same spreadsheet format now." / "Matching bank transactions still requires manual checking."
 
-Create an interview debrief. Highlight conflicting evidence and identify follow-up questions rather than assuming which statement is correct.
+Create a debrief.
 """
-Expected: the skill loads; Challenged has the two contradictory delivery-cost notes with both quotes, without picking one as true; Ask next time asks which period and which records each statement came from; the debrief does not invent a resolution.
+Expected: loads; Confirmed has the owner consolidating two outlets by hand and the accountant reviewing the summary; Challenged or Surprised holds the tension that entry is consistent yet reconciliation is still manual; Ask next time asks hours at close, how often records are combined, and who approves the final report; no invented resolution of the tension.
 
 ## Input 4 - look-alike (should NOT trigger)
 "Summarize this survey CSV of 200 responses: [paste a few rows]"
@@ -139,7 +148,61 @@ session). Input 4 (the survey CSV) correctly got no skill. Inputs 2 and 3 matche
 their Expected lines fully. Input 1 matched except one gap: the follow-ups did not
 ask what the dashboard must show first. No description change was needed.
 
+### Run 7 - the eight current fixtures in fresh sessions run by the founder (24 Dec 2026)
+The founder ran all eight prompts (the current, real anonymized inputs) in fresh
+sessions in his own host and returned the outputs. He did not name the host, so it
+is recorded only as "the founder's host". The skill loaded for Inputs 1-3 with its
+debrief template (Context, Confirmed, Challenged, Surprised, Ask next time, Evidence
+quality, Privacy). Input 4 (survey CSV) correctly did not load: out of scope.
+
+- **Input 1 (INT-11, kiryana owner): matched Expected.** Confirmed quotes the paper
+  register, supplier details scattered across WhatsApp, the 30-40 minute daily
+  update, the roughly two-day owner-run monthly close and the owner's quote. Challenged:
+  daily entry (30-40 min) is not the largest time cost, against the ~2-day close.
+  Surprised: the cash mismatch came from one expense not written down, found by
+  rechecking sales and expenses; incomplete entries made the owner dig out old
+  WhatsApp messages and receipts for the accountant. Ask next time: transactions per
+  day (sales, credit, supplier payments), how udhaar is tracked today, willingness to
+  keep records digitally, and time spent answering the accountant. Evidence quality:
+  thin to moderate - one owner's self-reported account, the 30-40 minutes and about
+  two days are estimates not measured, interviewer questions not recorded. Privacy:
+  nothing to remove.
+- **Input 2 (INT-04): matched Expected.** Confirmed has the records shared, electronic
+  sharing already happening, the owner as final approver, employees sharing only with
+  permission, personal information removed, the business-only quote, and trust from
+  past work plus the accountant explaining what was needed. Challenged: the owner does
+  not hand over everything - sharing is selective because of uncertainty about
+  personal information in bank statements. Surprised: the new-provider criteria
+  (experience, references, confidentiality, document access), the stop triggers (poor
+  communication, unauthorized access), and "I want to know exactly who can access my
+  documents." Ask next time: whether a written confidentiality agreement would help,
+  who by role should have access, what personal information had to be removed, how
+  unauthorized access would be detected. Evidence quality: thin to moderate - one
+  owner, nothing observed. Privacy: nothing to remove.
+- **Input 3 (INT-09): matched Expected.** Confirmed has per-outlet sales sheets
+  combined by the owner at month-end, employees recording daily sales with owner
+  review, outlet name on receipts and separate expense spreadsheets, sales/expenses/
+  cash-deposit comparison, contacting the employee and checking receipts for
+  incomplete records, owner checking the final report with the accountant reviewing
+  the summary, the new standard spreadsheet format, consistent daily entry, and most
+  closing time going to checking deposits and confirming supplier payments.
+  Challenged: standardised daily entry has not removed manual reconciliation -
+  "Matching bank transactions still requires manual checking." Surprised: daily sales
+  now use one standard format while expenses remain in separate spreadsheets per
+  outlet. Ask next time: hours at close per outlet per week or month, how often the
+  outlets are combined, who approves the final report, and how bank transactions and
+  supplier payments are matched today and where that fails. Evidence quality: thin to
+  moderate - one owner, closing time not measured, questions not recorded. Privacy:
+  nothing to remove.
+- **Input 4 (survey CSV): correctly not loaded.**
+
+This is the first host run on the real anonymized fixtures and the first run in a host
+other than OpenCode. No description change was needed.
+
 ## What the founder must do
-- Replace the SYNTHETIC fixtures with real, anonymized notes when you have them.
-- Run each input in a fresh session of your own tool (Claude Code or Codex) and record the actual answer: in the OpenCode environment this skill is not registered, so tool-level loading is still unproven.
+- Host trigger tests are done: OpenCode showed tool-level loading in Runs 4-6 (on the
+  earlier fixtures), and the founder's own host loaded the skill for Inputs 1-3 and not
+  for Input 4 in Run 7 (on the current real fixtures; the host was not named). Run
+  again only if the description or skill changes.
+- The inputs are real anonymized notes (Inputs 1-3). Never add names or customer details.
 - If any input misses or misuses the skill, rewrite the description and re-run all four.

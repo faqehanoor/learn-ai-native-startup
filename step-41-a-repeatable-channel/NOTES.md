@@ -1,5 +1,7 @@
 # Step 41: A Repeatable Channel
 
+**Done when (draft written with my AI from the step README - confirm or rewrite in your own words):** one channel is chosen and logged with evidence, at least three experiments are run with hypotheses written first and real numbers recorded, outreach goes out on a schedule I approve batch by batch, and `funnel.md` shows every stage from first contact to paying customer with the channel's CAC calculated from what I spent, including my own time at a stated rate.
+
 ## Practice questions
 
 Practice: 10 of 10 (1 B, 2 C D, 3 B, 4 A, 5 C, 6 A, 7 D, 8 A, 9 C, 10 B)

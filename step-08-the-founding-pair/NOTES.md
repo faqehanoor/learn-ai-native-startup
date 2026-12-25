@@ -31,7 +31,7 @@
 ## NEEDS HUMAN (exactly what I must do)
 
 1. Find and commit the **expert** (a qualified accountant): record their role, make it the approval authority, and have them re-approve the rules.
-2. Correct the **expert line** in `review-contract.md`: it currently says `signed: yes` although no expert has committed. It should read `signed: no - no expert committed yet` until one signs.
+2. ~~Correct the **expert line** in `review-contract.md`: it currently says `signed: yes` although no expert has committed.~~ Done 22 Dec 2026: the file now reads `signed: no - awaiting a committed expert`.
 3. Commit in GitHub Desktop, tag `step-08-done`, push.
 4. Write the reflection below in my own words.
 

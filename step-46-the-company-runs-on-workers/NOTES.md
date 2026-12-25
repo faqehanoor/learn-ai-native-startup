@@ -1,5 +1,7 @@
 # Step 46: The Company Runs on Workers
 
+**Done when (draft written with my AI from the step README - confirm or rewrite in your own words):** `bottleneck-map.md` lists every workflow, decision and approval still routed through me, at least two of my own operations run as AI Workers registered in the control plane in my internal tenant with role contracts enforced in code and escalation tests from recorded answers, and `week-away.md` records a real five-working-day absence with who was reachable for what, what stalled and the fix for each.
+
 ## Practice questions
 
 Practice: 10 of 10 (1 D, 2 A C, 3 B, 4 D, 5 A, 6 B, 7 C, 8 B, 9 C, 10 D)

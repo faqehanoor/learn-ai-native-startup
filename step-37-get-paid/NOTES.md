@@ -1,6 +1,6 @@
 # Step 37 - Get Paid: notes
 
-**Done when:** _founder to write one sentence here._
+**Done when (draft written with my AI from the step README - confirm or rewrite in your own words):** Stripe test mode works end to end for my plans - accepted results are metered with idempotency so none is charged twice, the paid check refuses new work for unpaid companies, disputes and credits behave as specified, one company's usage never appears on another's invoice, the four tests pass, and `pricing.md`, `order-form.md`, `terms.md`, `renewal.md` and `payments-from-abroad.md` are written.
 
 ## What was built
 
@@ -184,7 +184,7 @@ Reading is never blocked: the paid check always allows it.
 ## Human tasks (founder)
 
 - [ ] **Stripe sandbox and keys:** create or use a Stripe test-mode account, put `STRIPE_SECRET_KEY` (test), `STRIPE_WEBHOOK_SECRET` and `STRIPE_PRICE_ID` in `.dev.vars` (git-ignored) and as Worker secrets when deployed. Never in a file in the repo.
-- [ ] **Pricing decision:** choose the model, unit, price, included units and overage, fill `venture/docs/pricing.md` and add the row to `venture/docs/decision-log.md`. The code takes any of the four shapes as configuration.
+- [x] **Pricing decision (22 Dec 2026):** subscription per shop, PKR 2,500 a month, one closed month included, no overage; `venture/docs/pricing.md` filled and the decision-log row added. Billing records in Neon still need their table (migration) and the deployment's `paidCheck`.
 - [ ] **Lawyer read:** `order-form.md`, `terms.md`, `renewal.md`, `payments-from-abroad.md` (every `[lawyer]` mark).
 - [ ] **Bank / tax adviser:** answer the OPEN questions in `payments-from-abroad.md`, with sources and dates.
 - [ ] **Practice questions:** answer the ten in `step-37-get-paid/README.md` yourself first, then record the score and missed domains.

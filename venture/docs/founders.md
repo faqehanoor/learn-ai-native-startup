@@ -1,35 +1,60 @@
-# The founding pair
-
-Draft, 19 Dec 2026. Roles only: no personal details in this repo.
+# Founding Pair — Ledger Desk
 
 ## Who owns what
 
-| Role | Owns | Does not own |
-| --- | --- | --- |
-| **The builder** (the founder) | The stack, the specs, the tests, the product direction, the customer relationship, final risk decisions | The rules of the accounting work |
-| **The expert** (a qualified accountant; **not yet committed**) | The rules of the work, the review contract, the sign-off customers rely on | The code and the architecture |
-| **The AI co-founder** (Claude Code or Codex) | Nothing. It proposes, drafts, argues and builds | Every decision, every approval, every commit |
+### Builder (FAQEHA NOOR)
+- Code, tests, tech stack, specs
+- The AI Worker, MCP connector, evals, deployment
+- Evidence gathering (interviews, notes)
 
-Both founders own the evidence and the decisions: each decision is recorded in `venture/docs/decision-log.md` with who decided it.
+### Domain Expert (fabric retail)
+- Bookkeeping rules (the twenty rules in `venture/ksor/`)
+- Review contract — signs it, applies it
+- Customer relationships in the domain
+- Approval authority for every rule in the KSoR
 
-## How we decide
+### Both
+- Evidence (interview notes, data, decisions)
+- Decisions about direction, pricing and priorities
+- The decision log (`venture/docs/decision-log.md`)
 
-- Alone: each in their own half (the expert: rules; the builder: code and tests).
-- Together: pricing, scope, anything a customer will rely on, and any rule that changes the review contract.
-- A disagreement is written down, both views, with the evidence for each. It is settled by the owner of that half, with the reasons recorded, or escalated to the accountant when it is a domain question. It is never settled by the AI's preference.
-- The AI never decides and never approves. When it disagrees, it says so and argues; the founders decide.
+## How you decide
+
+### Decided alone
+
+| Who | What |
+|---|---|
+| Builder | Tech decisions — libraries, database, deployment, test strategy |
+| Expert | Bookkeeping rules — what counts as a business expense, when a month closes, bad-debt policy, review contract content |
+
+### Decided together
+
+- Pricing and packaging
+- Customer-facing choices (who to pilot with, what to promise)
+- Feature priority — what the worker builds next
+- Anything that changes the twenty rules or the review contract
+
+### Settling a disagreement
+
+**Option A — the expert decides.** When a disagreement touches the domain (bookkeeping treatment, what the worker should do with a transaction), the expert's judgment wins. The expert owns the problem and the review; the builder owns the stack and the tests. On domain questions the expert is the final authority.
+
+If the disagreement is about **technology** (not the domain), the builder decides.
+
+If the disagreement is about **neither** (a business choice like pricing or priority), talk it through — one question at a time, both views written down — and record the decision in `venture/docs/decision-log.md`.
 
 ## Time and commitment
 
-- The builder gives: **about 10 hours a week** (decided by the founder, 20 Dec 2026; the same pace as the 120-day validation plan in the decision log).
-- The expert gives: hours per month to be agreed when the expert commits (a review of rules and closes).
-- If the time drops: reduce the scope (fewer customers, fewer rules), never the review. A close that no person signed is not delivered.
+| Who | Hours per week |
+|---|---|
+| Builder (FAQEHA NOOR) | ~30 hours |
+| Expert  | ~5 hours (two working sessions per step, plus rule approvals) |
 
-## Legal
+### If time changes
 
-Equity and any agreement between the founders need a lawyer. Nothing here is legal advice, and no terms are drafted.
+- If either person's available hours drop for a known period, say so early — record it in the decision log.
+- A temporary drop means scope shrinks, not quality: fewer features, same tests, same review.
+- If a drop becomes permanent, revisit this document together and update the commitment line.
 
-## Open
+## Legal note
 
-- The expert's name, role and agreement are open; until they join, the AI-expert route applies with the founder's verification and the review-contract route to a signature.
-- 20 Dec 2026: the founder approved all 20 rules as working policy under the AI-expert route, so the worker has every rule; 7 rules (01, 04, 06, 07, 09, 10, 18) were verified against primary sources in this session, and a qualified accountant must still review before a customer relies on them.
+Equity, ownership and any formal agreement between the founders need a lawyer. This document records working roles and commitments only — it is not a legal agreement and does not draft legal terms.

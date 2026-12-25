@@ -7,9 +7,22 @@
 - `venture/docs/solution-concept.md`: the solution in a paragraph, the core interaction ("three questions about unclear transactions, answered in a minute, then the month close"), and what the prop leaves out.
 - `venture/prototype/`: a small command-line prop with synthetic data only - `src/close.ts` (the interaction), `src/prop.ts` (run it), `data/sample-month.json`, a README, and `test/close.test.ts`. Tests written first: 6 pass, typecheck clean. One test failed first (my sample month has four unclear lines and a round asks three, so the fourth stays open); I fixed the test's expectation and made the prop say it honestly.
 - `venture/evidence/prototype-sessions.md`: the template with the five sessions' fields, empty.
-- 20 Dec 2026: a rehearsal with my AI playing an owner - **not one of the five, not evidence**. As the owner it guessed on MISC DEBIT (the options are bare codes, it did not know what 5100 means), wanted an "I don't remember" option, and was confused that a fourth unclear line (TRANSFER TO SAVINGS) stayed open after three questions. Hypotheses to watch in the real sessions: show the code's name, say how many unclear lines exist in total, add a "not sure" option.
+- 20 Dec 2026: a rehearsal with my AI playing an owner - **not one of the five, not evidence**. As the owner it guessed on MISC DEBIT (the options are bare codes, it did not know what 5100 means), wanted an "I don't remember" option, and was confused that a fourth unclear line (TRANSFER TO SAVINGS) stayed open after three questions. Hypotheses from that rehearsal: show the code's name, say how many unclear lines exist in total, add a "not sure" option.
 
-- 20 Dec 2026: the five sessions (PS-01 to PS-05) are recorded in `venture/evidence/prototype-sessions.md` from my summary notes (the raw notes stay outside the repo, encrypted; the write-up adds nothing I did not write). `solution-concept.md` is v2 with four changes from watching: names with codes (the strongest, 2 of 5), a real "not sure" answer, outlet-level closes with a combined total, and a previous-month reference.
+## Pre-session predictions (honesty note)
+
+Real pre-session predictions were **not recorded** before PS-01 to PS-05. The five sessions are dated 19 Dec 2026; the rehearsal note above was written on 20 Dec 2026, so it is not a pre-session prediction. The only recorded pre-session hypotheses are the three rehearsal hypotheses listed above, and they should be treated as post-session/rehearsal notes, not as evidence.
+
+- 20 Dec 2026: the five sessions (PS-01 to PS-05) are recorded in `venture/evidence/prototype-sessions.md` from my summary notes (the raw notes stay outside the repo, encrypted; the write-up adds nothing I did not write). `solution-concept.md` is v2 with four changes from watching.
+
+## Which PS sessions support which v2 change
+
+| v2 change | Supporting sessions | Notes |
+| --- | --- | --- |
+| Show category name with code (not a bare code) | PS-01, PS-05 (direct); PS-02, PS-03 also showed category-label confusion | PS-01 asked for clearer category names and paused on labels; PS-05 asked for "code ke saath naam" and paused on a code without description. PS-02/PS-03 show related confusion but not the same direct request. |
+| "Not sure" as a real answer (leave line open for review) | PS-03 | PS-03 looked for a way to mark an uncertain category and said exact category is not always remembered. |
+| Separate outlet closes with a combined total | PS-02, PS-04 | PS-02 looked for switching between outlet records; PS-04 looked for a combined summary across outlets. |
+| Previous-month reference in the close | PS-01, PS-05 | Both looked for previous records/transaction reference. |
 
 ## What is not proven yet
 
@@ -26,7 +39,7 @@
 ## Gilsdorf rounds
 
 - **Round 1: 9/10.** Strong: the prop is deliberately small, runs with one command, uses synthetic data only, and its interaction is tested. Below 10: no session evidence yet.
-- **Round 2: 9/10, accepted.** Strong: five sessions are recorded as behaviour with "said" kept apart, consent is per session, the write-up is anonymized (no name or business), and every v2 change cites the session IDs that showed it, with the weakest ones called hypotheses. Below 10: two gaps. (1) The v2 changes have not all been validated through another prototype round - the strongest one (names with codes) rests on three sessions, the rest on one each (`solution-concept.md`, "What changed in v2"). (2) The review line from step 13 (96% of the cost) is still guessed - the sessions show owners need help understanding categories, but not how long an expert's review takes (`venture/docs/first-price.md`). Evidence for the grade: `venture/evidence/prototype-sessions.md`, `solution-concept.md` v2, 6 prop tests passing. **Accepted at 9/10 under the method's documented-gap rule; both gaps stay open and are not resolved.**
+- **Round 2: 9/10, accepted.** Strong: five sessions are recorded as behaviour with "said" kept apart, consent is per session, the write-up is anonymized (no name or business), and every v2 change cites the session IDs that showed it, with the weakest ones called hypotheses. Below 10: two gaps. (1) The v2 changes have not all been validated through another prototype round - the strongest one (show category name with code) is directly supported by PS-01 and PS-05 (with related category confusion also seen in PS-02 and PS-03); the other changes rest on one or two sessions each (`solution-concept.md`, "What changed in v2", and the table above). (2) The review line from step 13 (96% of the cost) is still guessed - the sessions show owners need help understanding categories, but not how long an expert's review takes (`venture/docs/first-price.md`). Evidence for the grade: `venture/evidence/prototype-sessions.md`, `solution-concept.md` v2, 6 prop tests passing. **Accepted at 9/10 under the method's documented-gap rule; both gaps stay open and are not resolved.**
 
 ## Practice questions
 
@@ -49,11 +62,11 @@ If I did this step again, I would test the four v2 changes in another round of s
 
 ### The detail
 
-- **What I learned from customer interviews:** I completed seven real interviews: INT-01, INT-02, INT-03, INT-05, INT-06, INT-07 and INT-08. INT-04, INT-09 and INT-10 are still templates, not completed interviews. One important finding was that bookkeeping is shared between employees, owners and accountants. Employees may maintain daily records, while owners verify information and accountants help with month-end work. Two interviewed owners reported paying approximately PKR 12,000 and PKR 15,000 per month for bookkeeping services (INT-03 and INT-05).
+- **What I learned from customer interviews:** I completed seven real interviews: INT-01, INT-02, INT-03, INT-05, INT-06, INT-07 and INT-08. **Correction (founder confirmed 24 Dec 2026):** INT-04, INT-09 and INT-10 are real interviews (earlier this note called them templates). One important finding was that bookkeeping is shared between employees, owners and accountants. Employees may maintain daily records, while owners verify information and accountants help with month-end work. Two interviewed owners reported paying approximately PKR 12,000 and PKR 15,000 per month for bookkeeping services (INT-03 and INT-05).
 
 - **What I learned from the five prototype sessions:** Participants sometimes hesitated when they saw an accounting code without its descriptive name. PS-05 captured this clearly: "Code ke saath naam bhi hona chahiye". I also observed that multi-outlet owners looked for separate outlet records and a combined total (PS-02 and PS-04).
 
-- **My strongest evidence:** Showing descriptive category names alongside codes has the strongest prototype support, appearing in three out of five sessions. No session showed the opposite behaviour. The monthly payments reported in INT-03 and INT-05 are also useful evidence of existing spending on bookkeeping services.
+- **My strongest evidence:** Category labels were a problem in four sessions (PS-01, PS-02, PS-03, PS-05) in different ways. The specific v2 change (show the category name with the code, not a bare code) is directly supported by PS-01 and PS-05, where participants asked for clearer names/codes; PS-05 also paused on a code with no description. No session showed the opposite behaviour. The monthly payments reported in INT-03 and INT-05 are also useful evidence of existing spending on bookkeeping services.
 
 - **My weakest evidence:** Some v2 changes have support from only one or two sessions. Previous-month history appeared in PS-01 and PS-05, outlet summaries in PS-02 and PS-04, and the "not sure" option in PS-03. These findings need further testing. Expert review time and cost are still estimates, and the worker's accuracy also needs improvement: both tested models scored 2/5 on the held-out cases in Step 6.
 

@@ -27,7 +27,7 @@ result are named.
 | 5 | You can reach twenty buyers in a month | 1 | No contact list yet. Question for step 11: which list or association gets me to twenty? |
 | 6 | A person can check the output | 2 | The first slice is a review-ready package with authority checks, audit evidence and the entries behind each answer; a bookkeeper or accountant can check each entry against its receipt and bank line. |
 | 7 | You can get the data, with the rights to use it | 1 | Receipts and bank statements come from the owner under our agreement, but **no customer has given any yet** and no agreement exists. Question for step 12 and 26: will owners hand over their books, and on what terms? |
-| 8 | A committed domain expert | 1 (required) | No human expert is committed yet. The AI-expert route is used, each rule source-checked, and the named route to a signature is the accountant review in `venture/evidence/accountant-review-draft.md`. A 0 here would stop the vertical; this is 1, not 2, until a qualified person signs. |
+| 8 | A committed domain expert | 1 (required) | No human expert is committed yet. The AI-expert route is used, with a named route to a signature in the accountant review (`venture/evidence/accountant-review-draft.md`). Correction (24 Dec 2026): an earlier version of this row said "each rule source-checked"; that was not true - 13 of the 20 rules lacked primary-source verification at the step 08 review (see `venture/ksor/knowledge/rules/`). A 0 here would stop the vertical; this is 1, not 2, until a qualified person signs. |
 
 Total: 11 of 16. The weak tests are the customer ones (3, 4, 5, 7), and they are what steps 11, 12, 26 and 27 exist to answer.
 

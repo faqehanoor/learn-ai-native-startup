@@ -7,7 +7,7 @@
 ## What I did (with my AI, 19 Dec 2026)
 
 - Wrote `idea-gate.md`: the four gates marked honestly (**1, 2, 3 not passed; 4 partly passed**), the playbook's exit questions answered from them, the four exits with the evidence each would need and what would reverse it, and the finding that the review line (96% of cost) decides the margin.
-- Kept the decision **unmade**: it is the founder's, after steps 12 and 14, and no interview exists yet.
+- Kept the decision **unmade**: it is the founder's, after steps 12 and 14, and no interview exists yet. (Founder confirmed on 24 Dec 2026 that all provided interviews INT-01 to INT-11 are real; the gate text still needs the founder to fold INT-11 into the counts/evidence where appropriate.)
 - Did not mark `vertical-decision.md` final: the entry route has no interview evidence yet.
 
 **20 Dec 2026**
@@ -41,14 +41,14 @@
 
 If I did this step again, I would write the gate 1 pass test before looking at the interviews and hold myself to it, instead of calling it passed on a looser reading and fixing that only after the second AI review. I would get one real customer action, such as a pilot, a letter of intent or a referral, before deciding, because gate 3 is still unmet. I would retest the v2 changes in another prototype round and record Defence 2 before tagging the step.
 
+## Practice questions
+
+Practice: 11/11
+Missed: none
+
 ## Reflection
 
 - **What I learned:** a gate is only as strong as the line behind it. Calling gate 1 "passed" on a looser reading was not honest against the test I had written in advance.
 - **What was hard and how I got past it:** deciding to proceed while two gates were empty was hard. I wrote the gaps plainly in the document instead of hiding them behind the decision.
 - **What I will learn next on my own:** how to get one real customer action (a pilot, a letter of intent or a referral) and a retest of the v2 changes, which are the two missing pieces.
-
-## Practice questions
-
-Practice: 11/11
-Missed: none
 

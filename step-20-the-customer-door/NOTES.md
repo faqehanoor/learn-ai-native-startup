@@ -18,7 +18,7 @@
 
 1. Deploy `deploy/auth-worker.ts` (set `main` in `wrangler.jsonc`, then `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` as Worker secrets) and try the three break-in attempts on the deployed app.
 2. Meta app + WhatsApp test number + webhook; start business verification early.
-3. Answer the practice questions and write the reflection.
+3. ~~Answer the practice questions and write the reflection.~~ Done - recorded below (practice 11/11 and the reflection).
 4. Commit, tag `step-20-done`, push.
 
 ## Gilsdorf rounds

@@ -35,8 +35,12 @@
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Decide the framework (SOC 2 drafted, or another) and record it in `venture/docs/decision-log.md`; have a qualified person review the mapping before any customer sees it.
-2. Review the applied `0008` (the read policy, the trigger and the grants) and the retention targets.
+1. Decide the framework (SOC 2 drafted, or another) and record it in `venture/docs/decision-log.md`; have a qualified person review the mapping before any customer sees it. **Decided 22 Dec 2026: SOC 2 stays the framework to map** (a qualified person's review is still needed).
+2. Review the applied `0008` (the read policy, the trigger and the grants) and the retention targets. **Decided 22 Dec 2026:** the proposed periods are confirmed (audit log 2,555 days; usage 365; placeholder mappings 30; conversations 30). To make them real, the founder runs this as the owner (the job deletes nothing while a row says `proposal`):
+   ```sql
+   update retention_policies set decided_by = 'founder', updated_at = now()
+   where data_class in ('audit_log', 'usage', 'placeholder_mapping', 'conversation');
+   ```
 3. Wire the audit events (sign-in, role change, export, deletion), the monthly access review and the daily retention job into the worker and its Cron Trigger; deploy to staging.
 4. Decide the retention periods per data class (change the proposal rows to `decided_by = 'founder'`), and the audit log's own archival.
 5. Sign the DPAs, confirm each provider's training/retention setting and region, and finish the subprocessor list.

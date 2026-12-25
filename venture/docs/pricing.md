@@ -94,13 +94,12 @@ Reading is always allowed: the books are the customer's own records.
 
 | Field | Answer |
 | --- | --- |
-| Pricing model (seat / organization / subscription / use) | |
-| Unit name | |
-| Price per unit | |
-| Included units per period | |
-| Overage allowed (yes / no) | |
-| Why (the founder's own reason) | |
-| Decision-log row | |
+| Pricing model (seat / organization / subscription / use) | Subscription |
+| Unit name | Shop-month (one shop, one month) |
+| Price per unit | PKR 2,500 |
+| Included units per period | One closed month per shop |
+| Overage allowed (yes / no) | No |
+| Why (the founder's own reason) | One simple monthly number for one shop; it is the price already tested on paper, and the quoted anchors show room above it |
+| Decision-log row | 2026-12-22 |
 
-No recommendation is made on this page. When the decision is made, update this table, the
-order form's placeholders and the `PRICING_*` configuration, and record it in the decision log.
+Decided 22 Dec 2026 by the founder. The price stays a hypothesis until a pilot; the billing record lives in Neon (a billing table added by migration) and the deployment supplies `paidCheck`.

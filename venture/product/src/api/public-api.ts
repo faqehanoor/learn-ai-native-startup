@@ -67,6 +67,11 @@ export class ApiKeys {
   async issue(caller: Caller, input: { role: Role; scopes: Action[] }): Promise<{ id: string; key: string }> {
     if (!can(caller.role, "change_settings")) throw new Refused("forbidden", "Only an owner may issue an API key.");
     const parsed = z.object({ role: roleSchema, scopes: z.array(actionSchema).min(1) }).strict().parse(input);
+    // The founder's decision (22 Dec 2026): a key may never approve a close.
+    // Approval is a person's act on a signed-in session; the door re-checks the role.
+    if (parsed.scopes.includes("approve_close")) {
+      throw new Refused("not-allowed", "An API key may never carry approve_close: only a signed-in person approves.");
+    }
     const id = `key-${randomBytes(6).toString("hex")}`;
     const key = `ld_${randomBytes(24).toString("base64url")}`;
     await this.deps.store.save({

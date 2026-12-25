@@ -192,6 +192,14 @@ describe("the public API", () => {
     expect([(await call()).status, (await call()).status, (await call()).status, (await call()).status]).toEqual([200, 200, 200, 429]);
   });
 
+  it("never issues a key that carries approve_close (the founder's decision, 22 Dec 2026)", async () => {
+    const { keys } = await setup();
+    await expect(keys.issue(ownerA, { role: "reviewer", scopes: ["approve_close"] })).rejects.toMatchObject({ code: "not-allowed" });
+    await expect(keys.issue(ownerA, { role: "owner", scopes: ["read_books", "approve_close"] })).rejects.toMatchObject({ code: "not-allowed" });
+    // A key without it is issued normally.
+    await expect(keys.issue(ownerA, { role: "reviewer", scopes: ["read_books"] })).resolves.toMatchObject({ key: expect.stringMatching(/^ld_/) });
+  });
+
   it("describes every model-visible tool in openapi.json, generated from the tool layer", () => {
     const document = openApiDocument() as { paths: Record<string, { post: { requestBody: { content: { "application/json": { schema: unknown } } } } }> };
     for (const tool of modelVisibleTools()) {

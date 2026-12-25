@@ -22,7 +22,7 @@
 ## Gilsdorf rounds
 
 - **Round 1: 9/10.** Strong: every assumption is tested by a past-tense question, no pitch, the tracker is anonymized by design, and the audit shows real rewrites. Below 10: the guide is not mine yet and no interview has run.
-- **Round 2 (20 Dec): 9.5/10.** Strong: the guide is now mine, in my words, with the audit's findings accepted or rejected one by one. Below 10: no interview has run, and the outreach is still unsent.
+- **Round 2 (20 Dec): 9.5/10.** Strong: the guide is now mine, in my words, with the audit's findings accepted or rejected one by one. Below 10: no interview had run yet at that date, and the outreach was still unsent. **Update (24 Dec 2026):** stale - interviews have since run and the tracker now holds 11 rows including INT-11 (21 Dec 2026).
 
 ## Practice questions
 

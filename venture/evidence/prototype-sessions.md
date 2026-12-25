@@ -161,3 +161,4 @@ is kept here. The notes were written loosely by the founder ("sections",
 
 - Done: five sessions recorded, consent documented for each, reports anonymized, raw notes outside the repository.
 - Not done yet: `solution-concept.md` v2 (next), Gilsdorf round 2, reflection, commit, tag `step-14-done`, push - those are the founder's.
+- Review note (24 Dec 2026): five sessions are recorded here (PS-01 to PS-05) and the prototype README no longer says none has run. Pre-session predictions were not recorded before the sessions (see step 14 NOTES). Session-to-change mapping is confirmed in step 14 NOTES: names-with-code is directly supported by PS-01 and PS-05 (with related category confusion in PS-02/PS-03), "not sure" by PS-03, outlet separation/combined total by PS-02 and PS-04, and previous-month reference by PS-01 and PS-05.

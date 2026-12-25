@@ -7,6 +7,10 @@
 > **Update, 22 Dec 2026 (later):** the agent side of steps 48-54 is now built too: step 48 GTM docs, brand-voice skill and a tested pipeline (26 tests); step 49 the financial model (36 tests) and four finance documents; steps 50-51 the story, gate, trail, three questions, five tests, ninety days and traction documents; step 52 the exam scorer (36 tests, six founder skeletons); steps 53-54 drills, templates, tally tool and founder skeletons. What remains is the founder's: practice questions, reflections, decision-log rows, the defence recordings, the week away, the pilot, and the exam sittings.
 >
 > **Update, 22 Dec 2026 (review pass):** the rows for steps 37-46 below were from 20 Dec and said NOT STARTED; they are superseded by each step's `NOTES.md` (the agent slices were built 21 Dec). Earlier fixes confirmed in the working tree: the 04 skill copies in `.claude/` and `.agents/` now match `venture/skills/`; `review-contract.md` has an honest expert line (`signed: no`); the step 06 category check compares by account code, not exact spelling; the golden README no longer claims the reviewer's original is in `venture/evidence/`. This pass added small honest fixes: the small REST API returns 501 instead of fake 200/201 for approve/expense; raw error text no longer reaches the HTTP boundary; the tiny-worker cost is integer micro-dollars; WhatsApp link codes are random, expire after 10 minutes and lock after 5 wrong tries; placeholder mappings are per document with a full-id nonce; step 24 F5 now has its one-message test. Each affected step's NOTES records the limits found in this pass (hidden-tool calls, step 23 confirmation path, step 16 SDK shell, step 31 canary scope, step 32 ingest runner/HNSW post-filter, step 35 memory-only load harness, step 39 unwired skills/connection rule, step 37 dormant `paidCheck`). What is still not done is listed under each step and in `docs/MY-HUMAN-TASKS-00-46.md`.
+>
+> **Update, 24 Dec 2026 (pre-submission review of all steps 00-54):** `npm.cmd test -- --reporter=dot` in `venture/product` gave **557 passed, 45 skipped, 0 failed** (65 files passed, 11 skipped) and typecheck was clean at the start of the review; after the additions in the second pass below it is **569 passed, 45 skipped, 0 failed** (67 files passed, 11 skipped), typecheck clean. Run 7 of the skill trigger tests (eight current fixtures in fresh sessions in the founder's host) is recorded in both skills' `TESTS.md` (both `.claude` and `.agents` copies synced). The audit of every step's README against disk found that no step is fully submittable without founder-only work; the agent-completable gaps fixed in this pass were stale or contradictory notes and docs (each marked with a dated correction in place): step 02 trace-file origin; step 04 `business-or-personal` SKILL.md accountant-review wording; step 05 tag line; step 06 golden README; steps 07-15 (test 8 source-check claim in `vertical-decision.md`, `market.md` verify placeholders, step 08 expert line, step 11 round-2 note, step 12 INT-11/template note, step 14 prototype README and sessions status); step 16 foundation memo and NOTES stale test counts; step 29 `platform-policy.md` allowed lists; step 25 `metrics.md` confirmed targets; and "Done when" drafts added to steps 37, 41, 42, 43, 44 and 46 (all marked AI-drafted, for the founder to confirm). Not changed: no new evidence, scores or results were invented. The remaining gaps are founder-only: real pilots and interviews, expert sign-offs (accountant, lawyer, reviewer), host runs in Claude and ChatGPT with screenshots, the real load/restore/incident/red-team runs, step 41's experiments and funnel, the week away, defence recordings, decision-log rows, grades, reflections, the step 52-54 exam work, and commits/tags/pushes.
+>
+> **Update, 24 Dec 2026 (second pass - agent-completable items finished):** added step 26's structured feedback intake (`src/feedback/feedback.ts`, 5 tests, and `migrations/0013_feedback_intake.sql`); added step 48's content approval gate (`src/gtm/content.ts`, 7 tests; nothing publishes or sends without founder approval); copied step 43's proposed learning tables into `migrations/0014_learning_tables.sql`; set the founder's provisional `SEARCH_THRESHOLD` of 0.50 in `wrangler.pi.jsonc` to match the 22 Dec decision log (step 32); deleted the committed `deploy/workerd-test/.wrangler/` build output; and corrected stale notes in steps 08, 12, 14, 16, 17 (session log), 18, 19, 20, 21, 26, 32, 48 and the step 02/05/06/07/10/11/15/25/29 records above. Using the Neon dev-branch credentials and Cloudflare login already present, migrations 0013 and 0014 were applied to the **Neon dev branch** (not production) on 24 Dec 2026, verified by `test/feedback/feedback-neon.integration.test.ts` (4 passed) and a full Neon run (**602 passed, 16 skipped, 0 failed**). Both workers were deployed to staging on 24 Dec 2026 (`ledger-desk-staging` v `a437b533-c7b8-48ae-80c2-460365c434d0`, `/health` ok; `ledger-desk-pi-staging` v `7c87da23-57d3-49ac-9f6d-a0fd13361f2a`, `/health` ok, `SEARCH_THRESHOLD=0.50`). Nothing was committed, tagged or pushed; production deploy/migrations and all founder-only evidence remain for the founder.
 
 Maintained by the engineering agent on 20 Dec 2026. This is the living record of
 Steps 00–46 (Founder's Toolkit, Idea, MVP, First users, Hardened, Business, Scale
@@ -105,13 +109,13 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 ### Step 04 - Agent Skills
 - **Status:** IMPLEMENTED, NOT VERIFIED
 - **Requirements / acceptance:** a founder skill and an expert skill (`SKILL.md` + `TESTS.md` per skill), three real inputs each plus a look-alike, copied into `.claude/skills/` and `.agents/skills/`, every expert rule approved.
-- **Existing implementation and evidence:** two skills with tests, copied to both skill folders; rules sourced; 8 fixtures matched in fresh contexts; OpenCode tool-level loading verified.
-- **Work still required (agent):** load both skills in Claude Code and Codex if those hosts are available (they were not tested).
+- **Existing implementation and evidence:** two skills with tests, copied to both skill folders; rules sourced; 8 fixtures matched in fresh contexts; OpenCode tool-level loading verified (Run 4-6); the founder ran all 8 prompts on the current fixtures in fresh sessions in his own host (Run 7, 24 Dec 2026; host not named): both skills loaded for Inputs 1-3 and not for Input 4, every output matched Expected, and every privacy line said "nothing to remove"; real anonymized inputs now used for `interview-debrief` Inputs 1-3 and `business-or-personal` Input 1.
+- **Work still required (agent):** none for host loading; remaining Pub 334/463/946/587 source checks need a qualified reader, and `business-or-personal` Inputs 2-3 still need real anonymized cases.
 - **Dependencies:** step 03.
-- **Changes made this session:** none.
-- **Tests and verification:** fresh-context matching 8/8 (from NOTES); one-session run had 0 tool loads.
-- **Blockers:** Claude Code / Codex host runs are not available to this agent.
-- **Human tasks:** the expert hour and sign-off of each rule; real anonymized inputs; practice 11/11 already done; reflection.
+- **Changes made this session:** recorded Run 7 in both `TESTS.md` files, synced the four installed copies, updated `step-04-agent-skills/NOTES.md`.
+- **Tests and verification:** fresh-context matching 8/8; OpenCode tool-level loading proven; founder-host fresh sessions 8/8 as intended (Run 7).
+- **Blockers:** Claude Code / Codex CLI runs from this agent are blocked by account limits ("Credit balance is too low"; Codex usage limit until 3 Jan 2027); accountant sign-off not yet given.
+- **Human tasks:** the expert hour and sign-off of each rule; real anonymized cases for `business-or-personal` Inputs 2-3; practice 11/11 already done; reflection; commit/tag/push in GitHub Desktop.
 
 ### Step 05 - The Cloud in an Afternoon
 - **Status:** PARTIAL (the deploy and the wall are proven; cleanup is deliberately incomplete)
@@ -251,7 +255,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Changes made this session:** none.
 - **Tests and verification:** 80 passed / 8 skipped at the time (from NOTES); typecheck clean at the time. No Cloudflare/Neon run at that time; the memo's numbers are estimated.
 - **Blockers:** a model key/quota for the economy score; the founder's foundation decision.
-- **Human tasks:** the founder's foundation decision; practice; reflection; tag `step-16-done`.
+- **Human tasks:** the foundation decision is made (22 Dec 2026: the open stack, decision log); still open: the real kill test and the economy-model score; practice; reflection; tag `step-16-done`.
 
 ### Step 17 - Architecture, Scope and CLAUDE.md
 - **Status:** VERIFIED
@@ -354,7 +358,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Changes made this session:** none.
 - **Tests and verification:** 6 tests pass; made-up 50-job report (88.9% accepted, Day 7 = 2, Day 30 = 1); autonomy rate 65%.
 - **Blockers:** the founder confirms targets; real users.
-- **Human tasks:** confirm targets before the first user; practice; reflection; tag `step-25-done`.
+- **Human tasks:** the targets are confirmed (22 Dec 2026, decision log) - commit `metrics.md` before the first user; practice; reflection; tag `step-25-done`.
 
 ### Step 26 - First Users
 - **Status:** BLOCKED (no pilot company, no production deploy)
@@ -402,7 +406,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Changes made this session:** none.
 - **Tests and verification:** 12 tests (in-memory stores); no real AI Gateway.
 - **Blockers:** AI Gateway creation + model keys; the open-weight candidate decision.
-- **Human tasks:** decide the three TO CONFIRM items; read a week's routing report; practice; reflection; tag `step-29-done`.
+- **Human tasks:** the three TO CONFIRM items are decided (22 Dec 2026: 60 calls a minute per key; allowed lists follow provider terms; a key never carries `approve_close`, now enforced in code); still open: read a week's routing report; practice; reflection; tag `step-29-done`.
 
 ### Step 30 - Tenant Walls and Deletion
 - **Status:** IMPLEMENTED, NOT VERIFIED on Neon/R2/DO
@@ -435,7 +439,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Changes made this session:** the search module, migration, tool, eval files and NOTES above.
 - **Tests and verification:** `test/search` 14 passed; Neon integration 2 passed (B's closest passage never returned to A; knowledge table write refused); retrieval set recall 0.83 / abstention 1.00 with the test embedder; typecheck clean.
 - **Blockers:** the real embedder needs a deployed Worker with the AI binding; Claude/ChatGPT screenshots need the founder's accounts.
-- **Human tasks:** own the question set and targets; choose the threshold; manual pass in Claude and ChatGPT; practice; reflection; tag `step-32-done`.
+- **Human tasks:** own the question set and targets; the threshold is chosen provisionally (22 Dec 2026: 0.50, remeasure with real `bge-m3`); manual pass in Claude and ChatGPT; practice; reflection; tag `step-32-done`.
 
 ### Step 33 - Security and Compliance as Product
 - **Status:** IMPLEMENTED, NOT VERIFIED (documents are preparation, not a certification)
@@ -446,7 +450,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Changes made this session:** the module, migration, tests, docs and NOTES; the migration applied on the Neon dev branch.
 - **Tests and verification:** `test/compliance` **27 passed** (re-run and confirmed); `test/compliance/audit-neon.integration.test.ts` **2 passed on real Neon** (insert per company, owner-only reads, cross-company write refused, update/delete refused for the worker and the owner, retention policies read-only); typecheck clean.
 - **Blockers:** the founder's framework and retention decisions; DPAs and provider settings; a qualified reviewer before any customer sees the claims.
-- **Human tasks:** pick the framework, decide retention, sign DPAs, fill the security contact, qualified review, practice, reflection, tag `step-33-done`.
+- **Human tasks:** the framework (SOC 2) and retention periods are decided (22 Dec 2026; apply the retention SQL in NOTES), sign DPAs, fill the security contact, qualified review, practice, reflection, tag `step-33-done`.
 
 ### Step 34 - Every Client, Every Release
 - **Status:** IMPLEMENTED, NOT VERIFIED (no real client run)
@@ -494,7 +498,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Changes made this session:** the paid check was wired into the registry, close API and Workflow on 22 Dec (see step 37 NOTES "Applied 22 Dec 2026").
 - **Tests and verification:** `test/payments` 10 passed, `test/tools/paid-check.test.ts` 2 passed; typecheck clean.
 - **Blockers:** a Stripe (or local) sandbox account is not configured here; no Neon billing store or migration.
-- **Human tasks:** create the sandbox; the founder's pricing decision; lawyer read of terms; practice; reflection; tag `step-37-done`.
+- **Human tasks:** create the sandbox; the pricing decision is made (22 Dec 2026: subscription, PKR 2,500 per shop-month); lawyer read of terms; practice; reflection; tag `step-37-done`.
 
 ### Step 38 - Generative UI
 - **Status:** IMPLEMENTED, NOT VERIFIED (no real host render or screenshots; built 21-22 Dec)
@@ -549,7 +553,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Changes made this session:** none.
 - **Tests and verification:** none.
 - **Blockers:** a two-week founder time log; Defence 6 recording; the gate decision.
-- **Human tasks:** keep the time log; record Defence 6; the gate decision; second-AI review; practice; reflection; tag `step-42-done`.
+- **Human tasks:** the rhythm, team, response times, thresholds and email delivery are decided (22 Dec 2026); the brief runner is built and tested (`src/operations/brief-runner.ts`) - the cron line still needs a company directory, an email binding and the address at deploy; keep the time log; record Defence 6; the gate decision; second-AI review; practice; reflection; tag `step-42-done`.
 
 ---
 
@@ -575,7 +579,7 @@ failed, 3 skipped). All 3 failures were in `test/auth.integration.test.ts`
 - **Changes made this session:** none.
 - **Tests and verification:** none.
 - **Blockers:** a measured dream/gate run from step 43.
-- **Human tasks:** choose the canary share; write the typed-tool spec; approve the tool and releases; practice; reflection; tag `step-44-done`.
+- **Human tasks:** the canary share and defaults are decided (22 Dec 2026: 10%, policy and patience as coded); still: write the typed-tool spec; approve the tool and releases; practice; reflection; tag `step-44-done`.
 
 ### Step 45 - Your Moat
 - **Status:** IMPLEMENTED, NOT VERIFIED (edge-case runner built 21 Dec; no real expert cases, no QBO/Xero adapter)

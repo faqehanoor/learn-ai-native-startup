@@ -18,8 +18,8 @@
 ## NEEDS HUMAN (exactly what I must do)
 
 1. Deploy the MCP server, connect it in Claude and ChatGPT (OAuth through Better Auth), and save the screenshots.
-2. Run the tool-selection eval with a key and record the score; for every miss, propose a description change and decide which to make.
-3. Practice questions; commit, tag `step-21-done`, push.
+2. Run the tool-selection eval with a key and record the score; for every miss, propose a description change and decide which to make. **Update (24 Dec 2026):** the eval has since run and scored 13 of 20 (recorded below); the seven misses and the description decisions are still open.
+3. ~~Practice questions~~ Done - recorded below (practice 12/12 and the reflection). Commit, tag `step-21-done`, push: still mine to do.
 
 ## Gilsdorf rounds
 

@@ -108,5 +108,5 @@ Each must be sized bottom-up like section 3 before it is claimed.
 ## What would change this document
 
 - Real customer evidence (step 12) on what owners spend and who pays.
-- Opened, checked links replacing every **[verify]**.
+- **Opened, checked links replacing every [verify].** Still open (24 Dec 2026 review): four substantive `[verify]` placeholders remain in this document (bank add-ons, acquirers, beachhead subset, PKR/USD), and the QuickBooks/Xero G2 complaint excerpts were never opened (HTTP 403) - they need verifying or removing.
 - The competitor map changing: an incumbent opening writes in its API, or a free tool from a trusted brand.

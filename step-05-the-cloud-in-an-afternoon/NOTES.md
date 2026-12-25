@@ -33,7 +33,7 @@ Test results, 19 Dec 2026: **12 passed, 4 skipped**, typecheck clean. The 4 skip
 3. **Run it**: ~~`cf init`, `cf dev`, deploy~~ - done 19 Dec 2026 (deployed version `c0769c87`, then deleted; see below).
 4. **Cleanup**: ~~delete every resource~~ - done 19 Dec 2026, recorded in `CLEANUP.md` and below.
 5. **Practice questions**: ~~answer the ten in the step README~~ - done: 10/10 closed-book.
-6. **Commit, tag `step-05-done`, push** in GitHub Desktop - still mine to do.
+6. **Commit, tag `step-05-done`, push** in GitHub Desktop - the tag exists; any NOTES additions made after it (the what-I-would-do-differently and reflection lines) need a commit, and a retag only if the founder wants the tag to include them.
 
 ## Gilsdorf rounds
 

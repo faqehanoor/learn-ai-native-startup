@@ -7,24 +7,23 @@ fixed by the rails in `venture/product/CLAUDE.md`.
 A cadence exists so work moves on a rhythm instead of on my attention. One sprint, one goal;
 work arrives through triage and the spec template, not through side channels.
 
-## 1. The sprint - TO CONFIRM (founder)
+## 1. The sprint - DECIDED (22 Dec 2026)
 
-- Sprint length: _to fill_ (one week / two weeks / other) - shorter when the work is uncertain.
-- Sprint starts: _to fill_ (the day and hour).
+- Sprint length: **one week** - shorter when the work is uncertain.
+- Sprint starts: **Monday 09:00**.
 - The sprint goal: one sentence, written at planning, in the decision log when it changes scope.
 - Definition of done for a sprint item: the spec's done-when sentence is tested, the tests pass,
   I have reviewed it, and it is committed. A deploy is a separate approval.
 
-## 2. The weekly rhythm - TO CONFIRM (founder, except the Monday brief)
+## 2. The weekly rhythm - DECIDED (22 Dec 2026)
 
 | When | What | Who | Output |
 | --- | --- | --- | --- |
-| Monday | **The weekly metrics brief arrives** (step 42's requirement; the hour is 08:00 in my timezone, and the Cron Trigger runs in UTC) | A Cron Trigger builds it; the founders read it | Exceptions first, then the numbers |
-| Monday | Sprint planning: read the brief, choose the goal, pull from the backlog | Founder decides; AI prepares | The sprint goal and the items |
-| _to fill_ | Build: specs become tests, tests become code | AI developer; founder reviews | Tested changes |
-| _to fill_ | Mid-sprint check: is the goal still right? | Founder + AI | Keep, cut or re-scope |
-| _to fill_ | Review: what shipped, what didn't, why | Founder | Accepted or sent back |
-| Friday | The week's decisions recorded in `venture/docs/decision-log.md` | Founder | One row per decision |
+| Monday 08:00 | **The weekly metrics brief arrives by email** (step 42's requirement; the Cron Trigger runs in UTC) | A Cron Trigger builds it; the founders read it | Exceptions first, then the numbers |
+| Monday 09:00 | Sprint planning: read the brief, choose the goal, pull from the backlog | Founder decides; AI prepares | The sprint goal and the items |
+| Tuesday-Thursday | Build: specs become tests, tests become code | AI developer; founder reviews | Tested changes |
+| Wednesday | Mid-sprint check: is the goal still right? | Founder + AI | Keep, cut or re-scope |
+| Friday | Review: what shipped, what didn't, why; decisions recorded in `venture/docs/decision-log.md` | Founder | Accepted or sent back; one row per decision |
 
 ## 3. Who does what
 
@@ -38,7 +37,7 @@ work arrives through triage and the spec template, not through side channels.
 - **The human reviewer (accountant):** signs the domain rules and the close; a draft is never
   shown as approved.
 
-The team today: _to fill_ - who is actually in it, and which of these roles is a person.
+The team today: **the founder (me)** - the AI co-founder and AI developer are tools, not people; the accountant reviewer joins when one commits.
 
 ## 4. The rules the cadence keeps
 
@@ -67,7 +66,7 @@ row-level security or by an audited service identity, build the contribution sta
 month, read the funnel counts, call `buildWeeklyBrief`, and send `formatWeeklyBrief(brief)` to
 the founders.
 
-- Where it is sent: **TO CONFIRM (founder)** (email, WhatsApp, or the chat app).
-- Who "the founders" are: **TO CONFIRM (founder)**.
+- Where it is sent: **email** (DECIDED 22 Dec 2026); the destination address is supplied at deploy as a Worker secret.
+- Who "the founders" are: **the founder (me)** today (DECIDED 22 Dec 2026).
 - What happens when a source is empty: the brief still goes out, with the metric marked missing
   and why - never a zero and never silence.

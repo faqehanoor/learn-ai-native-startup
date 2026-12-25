@@ -26,7 +26,7 @@ Only a person approves: no worker has `approve_close` in its contract.
 | Data class | May go to | Never |
 | --- | --- | --- |
 | `public` | any registered model | - |
-| `customer-financial` | models whose provider terms allow it (TO CONFIRM: list each provider and its setting) | any model not allowed for it, even as a fallback |
+| `customer-financial` | models whose provider terms allow it (provider list agreed 22 Dec 2026 in the decision log; the exact per-provider rows in this file are still marked TO CONFIRM) | any model not allowed for it, even as a fallback |
 | `personal` | models allowed for `personal` (TO CONFIRM) | the same |
 
 The router checks the class against the registry on every call, fallbacks included
@@ -37,9 +37,12 @@ gateway's logs and limits.
 
 | Role | Scopes a key may carry |
 | --- | --- |
-| owner | any action |
-| reviewer | `read_books`, `approve_close` |
+| owner | any action except `approve_close` |
+| reviewer | `read_books` |
 | viewer | `read_books` |
+
+A key never carries `approve_close` (DECIDED 22 Dec 2026): only a signed-in person approves a close.
+The rate limit is 60 calls a minute per key (DECIDED 22 Dec 2026).
 
 A key is shown once, stored as a hash, scoped, revocable (a revoked key is refused at the next
 check, inside the door too), and rate-limited per key. The key decides the company; no request
@@ -54,6 +57,10 @@ event id.
 ## TO CONFIRM (the founder's decisions)
 
 1. Each model provider's terms for `customer-financial` and `personal`, and the final allowed lists.
+   **DECIDED 22 Dec 2026:** allow a model for `customer-financial` or `personal` only when its provider's
+   terms allow that data; the final list follows from the terms, not from preference.
 2. The rate limit per key (the code uses a window the caller sets; 60 calls a minute is a proposal).
+   **DECIDED 22 Dec 2026: 60 calls a minute per key.**
 3. Whether a key may ever carry `approve_close` (today a reviewer's key can, and the person's role
-   is re-checked by the door).
+   is re-checked by the door). **DECIDED 22 Dec 2026: no - a key may never carry `approve_close`; only a
+   signed-in person approves.**

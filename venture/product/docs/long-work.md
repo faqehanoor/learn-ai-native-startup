@@ -45,9 +45,9 @@ delivered. The same re-check runs when a confirmation is decided.
 
 ## TO CONFIRM (the founder's decisions)
 
-1. **The confirmation lifetime:** 10 minutes is proposed. Should an approval link live longer
+1. **The confirmation lifetime:** **DECIDED 22 Dec 2026: 10 minutes** for the in-chat confirmation; the signed link stays 7 days. 10 minutes is proposed. Should an approval link live longer
    (the signed link from step 20 lives 7 days) while the in-chat confirmation stays short?
-2. **Which actions need a confirmation:** now `approve_close`. Should `record_expense` above a
+2. **Which actions need a confirmation:** **DECIDED 22 Dec 2026: only `approve_close`**; `record_expense` keeps the door's threshold. Now `approve_close`. Should `record_expense` above a
    smaller amount than the door's threshold also ask?
-3. **Who receives events:** the person, the company's owners, or every member? Now every
+3. **Who receives events:** **DECIDED 22 Dec 2026: every subscriber of the company.** The person, the company's owners, or every member? Now every
    subscriber of the company, and the AI app subscribes on the person's behalf.
