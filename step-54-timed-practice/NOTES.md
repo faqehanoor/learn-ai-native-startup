@@ -9,7 +9,7 @@
 - Mock B (Part I): 25 Dec 2026, 105/105 (100%), 110 min, D1-D8 all full. No misses reported. Recorded in `work/sittings.md` and `work/missed-b.md`.
 - Part I readiness gate: passed (all lines). Recorded in `work/booking.md`.
 - Booking decision (founder): go to Part II and book after Part II full mocks/gate; target book by 28 Feb 2027, check-in 31 Jan 2027. Recorded in decision log.
-- Git note: `step-54: gate set` commit exists (`41e47ea`). Founder confirmation about timing before Mock B: not confirmed.
+- Git note: `step-54: gate set` commit exists (`41e47ea`). Founder confirmed: gate was set before Mock B.
 
 ## Gilsdorf grades
 
