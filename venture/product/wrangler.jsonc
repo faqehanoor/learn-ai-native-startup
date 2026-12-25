@@ -1,9 +1,10 @@
 {
   "name": "ledger-desk-staging",
-  "main": "deploy/stage5-worker.ts",
+  "main": "deploy/auth-worker.ts",
   "compatibility_date": "2026-12-19",
+  "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  "vars": { "DEMO_MODE": "staging" },
+  "vars": { "BETTER_AUTH_URL": "https://ledger-desk-staging.learn-mcp-step-14.workers.dev" },
   "durable_objects": {
     "bindings": [
       { "name": "CONVERSATION", "class_name": "ConversationDO" },

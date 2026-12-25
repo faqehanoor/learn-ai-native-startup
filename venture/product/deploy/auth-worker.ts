@@ -16,25 +16,34 @@ export { MonthlyClose } from "./stage3-worker.js";
 
 type Env = AuthEnv;
 
-// One auth instance per isolate (its pool is per instance, not per request).
-let cached: { key: string; auth: ReturnType<typeof createAuth> } | null = null;
-function authFor(env: Env) {
-  const key = `${env.APP_DATABASE_URL}|${env.BETTER_AUTH_SECRET}|${env.BETTER_AUTH_URL ?? ""}`;
-  if (cached?.key !== key) cached = { key, auth: createAuth(env) };
-  return cached.auth;
-}
-
+// One auth instance PER REQUEST, never across requests: Workers forbids reusing a
+// connection pool's I/O from the request that created it ("Cannot perform I/O on
+// behalf of a different request"). The pool is closed before the request returns.
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const auth = authFor(env);
+    const auth = createAuth(env);
 
     // Sign-in, sign-out, session, organization and invitation endpoints.
-    if (url.pathname.startsWith("/api/auth/")) return auth.handler(request);
+    if (url.pathname.startsWith("/api/auth/")) {
+      try {
+        return await auth.handler(request);
+      } finally {
+        await auth.close().catch(() => {});
+      }
+    }
 
-    if (!url.pathname.startsWith("/api/v1/")) return new Response("not found", { status: 404 });
+    if (!url.pathname.startsWith("/api/v1/")) {
+      await auth.close().catch(() => {});
+      return new Response("not found", { status: 404 });
+    }
 
-    const session = await auth.api.getSession({ headers: request.headers });
+    let session: Awaited<ReturnType<typeof auth.api.getSession>>;
+    try {
+      session = await auth.api.getSession({ headers: request.headers });
+    } finally {
+      await auth.close().catch(() => {});
+    }
     const db = new Client({ connectionString: env.APP_DATABASE_URL });
     await db.connect();
     try {

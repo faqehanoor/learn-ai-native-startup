@@ -36,7 +36,7 @@ export function createAuth(env: AuthEnv) {
   // One named cast, here only; the runtime contract is exercised by the deploy's test.
   type PostgresDialectConfig = NonNullable<ConstructorParameters<typeof PostgresDialect>[0]>;
   const kyselyPool = pool as unknown as PostgresDialectConfig["pool"];
-  return betterAuth({
+  const auth = betterAuth({
     database: { dialect: new PostgresDialect({ pool: kyselyPool }), type: "postgres" },
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.BETTER_AUTH_URL ?? "http://localhost:8787",
@@ -49,6 +49,9 @@ export function createAuth(env: AuthEnv) {
       }),
     ],
   });
+  // Workers: a Pool's I/O belongs to the request that created it, so a Worker entry
+  // that builds auth per request closes the pool when the request is done.
+  return Object.assign(auth, { close: () => pool.end() });
 }
 
 export type Auth = ReturnType<typeof createAuth>;
