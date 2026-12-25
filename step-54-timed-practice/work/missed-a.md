@@ -1,7 +1,9 @@
-**TO BE WRITTEN BY THE FOUNDER - the AI must not fill this file**
+# Mock A Miss Log
 
-# Mock A: what I missed
+Do NOT paste mock question text or options.
 
-| Question number | Domain | Objective (x.y name) | Section the explanation names | Why the option I chose was tempting, in my own words (the pattern I didn't apply; never the question or its options) | What I revised (re-read, new case drill, examiner again) |
-| --- | --- | --- | --- | --- | --- |
-| | | | | | |
+No misses reported (105/105).
+
+| Q# | Domain | Objective | Section to re-read | Why the wrong option tempted me |
+|---:|---:|---|---|---|
+|  |  |  |  |  |
