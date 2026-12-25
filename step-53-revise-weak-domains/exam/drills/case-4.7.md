@@ -1,27 +1,49 @@
-# Case drill 4.7: Multi-Tenant Data on Neon and Better Auth
+# Case Drill 4.7 — Multi-Tenant Data on Neon and Better Auth
 
-**Domain 4: Building Universal AI Applications** · **Objective 4.7: Multi-Tenant Data on Neon and Better Auth**
+A startup builds "ClinicDesk," an AI assistant for dental clinics. Each clinic is a company. They use one Neon database and one Cloudflare Worker.
 
-SiteNote builds an AI worker for small construction firms. Site supervisors send photos and voice notes from site; the worker turns them into dated safety observations, stores the photos in R2 and emails a weekly report to the firm's owner. Each construction firm is a customer company with its own supervisors, and no firm may see another's sites. One firm is live in a paid pilot, and the founder plans to invite a second, a forty-person roofing contractor, on Monday. Before sending the invitation, the founder reads the contract developer's memo on how multi-tenancy was built and checks it against what the academy taught about customer doors and multi-tenant data on Neon. Her question is narrow: if the code ever forgot a filter, would the database still keep the roofing firm's observations out of the first firm's weekly report?
+Current design:
+- Login is custom (no Better Auth). The API takes `company_id` from the request body so "the model can pick the right clinic."
+- Database queries run as the table owner role. There is no row-level security.
+- The Durable Object name is `chat-${request.body.threadId}`.
+- Files are stored in one R2 prefix `uploads/` with random filenames.
+- Logs include full prompts and patient notes.
 
-**Exhibit: excerpt from the contract developer's memo, "Multi-tenant check before firm two"**
+## Exhibit
 
-| Area | What was built |
-| --- | --- |
-| Sign-in | Better Auth with the organization plugin: each construction firm is an organization, with `owner`, `supervisor` and `viewer` roles and email invitations |
-| Tenant module | One function resolves the user, company and role once per request from the signed-in session. No tool or route takes a company ID; the company always comes from the session |
-| Neon records | Row-level security is enabled on every shared table. The Worker connects with the `sitenote_owner` role, which owns the tables, so the same connection can run migrations. The tenant module sets the company per transaction with `set_config` |
-| Photos in R2 | Each object key starts with the company ID; reads go through the tenant module; the test that requests another firm's key is refused |
-| Tests | A cross-tenant test with two made-up firms, "Northgate Build" and "Falcon Scaffolding" (seeded with an invitation address at the reserved `.example` domain), tries to read Northgate's safety report as a Falcon user. It passes in CI |
+| Test | Result |
+|---|---|
+| User from Clinic A sends `company_id=clinic-b` | API returns Clinic B appointments |
+| SQL role check | app role = table owner, bypasses RLS |
+| DO naming | Two clinics can pick same threadId and hit same object |
+| R2 path | `uploads/abc.pdf` (no company prefix) |
+| Log sample | contains patient name + note text |
+
+Harmless-looking detail: the UI hides the company picker.
+
+## Question
 
 What is wrong, and what should the founder do?
 
-## Your diagnosis
+## My diagnosis 
 
-_Write your diagnosis here, on your own, before you open the sealed answer._
+11. What is wrong?
+- Untrusted company identity: The API trusts company_id from the request body. A user can change it to another clinic's ID.
+- Weak authentication: Custom login does not provide a properly established, verified identity and session system.
+- Database privilege failure: Queries run as the table owner, which bypasses RLS. There is no effective database-level tenant isolation.
+- Unsafe Durable Object naming: chat-${threadId} does not include the verified company identity. Two clinics can collide on the same object.
+- Shared R2 storage: Files use one shared uploads/ prefix, with no tenant boundary in the object path or access checks.
+- Sensitive logging: Full prompts and patient notes expose confidential patient information in logs.
+2. Why does it matter?
 
-<!-- FOUNDER'S DIAGNOSIS: write below this line. Do not open the answer file until you have finished. -->
+Clinic A users may access Clinic B's appointments, conversations, and files. Patient information can also leak through logs. This creates serious privacy, security, and trust risks.
 
----
+3. What should the founder do?
+- Use Better Auth or another secure authentication system. Establish the clinic/company identity from the verified session and server-side membership—not from model arguments or request-body values.
+- Enforce tenant isolation in Neon using RLS and a restricted application role that is not the table owner and cannot bypass RLS.
+- Include the verified tenant identity in Durable Object names, for example clinic-${verifiedCompanyId}-chat-${threadId}.
+- Store files under tenant-specific R2 paths, such as companies/{verifiedCompanyId}/uploads/, and enforce authorization on every upload and download.
+- Minimize and redact logs. Avoid recording patient notes, full prompts, or other sensitive information unless strictly necessary and appropriately protected.
+4. What is the harmless-looking detail?
 
-**Sealed answer (open only after you have written your diagnosis):** [case-4.7-answer.md](answers/case-4.7-answer.md)
+Hiding the company picker in the UI only changes what users see. It does not prevent someone from modifying an API request or accessing another clinic's data.

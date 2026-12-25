@@ -1,27 +1,54 @@
-# Case drill 4.8: The Product as an MCP Connector
+# Case Drill 4.8 — The Product as an MCP Connector
 
-**Domain 4: Building Universal AI Applications** · **Objective 4.8: The Product as an MCP Connector**
+A startup exposes "FieldFix," a maintenance assistant, as an MCP server for AI apps. They copy tool code from their worker into a second repo for MCP. 
 
-Roastline builds an MCP connector for independent coffee roasteries. A roastery's staff use it inside Claude or ChatGPT to check the green-coffee lots in stock, get a roast profile and price for a lot, and send a purchase order to a green-coffee supplier. Each roastery signs in to its own company, and staff roles decide who may see cost prices. The connector runs at `/mcp` in the same Cloudflare Worker as Roastline's standalone worker, built with Cloudflare's `createMcpHandler` from the same tool definitions, with OAuth sign-in through Better Auth so every call carries the person, the roastery and the role. Errors are written to tell the caller what to do next. Three roasteries are waiting for the pilot, and the founder is reading the connector's tool list before switching it on. She wants to know whether a chat client will treat each tool with the care it deserves.
+Design:
+- MCP endpoint keeps session state in memory and assumes one long-lived server process.
+- Tool: `doThing(input: any)` description: "Does stuff." No annotations.
+- Errors return "500 internal error".
+- Auth: API key passed as tool argument `api_key`; company also passed as `company_id`.
 
-**Exhibit: excerpt from the connector's tool list**
+## Exhibit
+| Issue | Observation |
+|---|---|
+| Tool drift | Worker tool checks role; MCP copy doesn't |
+| Restart | Session lost; connector fails |
+| Model misuse | Tool called for wrong task; no guidance |
+| Data leak risk | `company_id` and `api_key` visible in tool args |
 
-| Tool | What it does | Description shown to the model | `readOnlyHint` | `destructiveHint` |
-| --- | --- | --- | --- | --- |
-| `list_lots` | lists the green-coffee lots the roastery has in stock | "Use when the user asks what green coffee is in stock, or before quoting a roast profile." | true | false |
-| `quote_roast` | returns a roast profile and price for a lot and quantity | "Use when the user asks for a roast profile or price for a specific lot and quantity." | true | false |
-| `place_supplier_order` | sends a binding purchase order to the green-coffee supplier for a lot and quantity | "Use when the user asks to order a lot from a supplier." | true | false |
+Harmless-looking detail: the MCP server responded fast in local tests.
 
-The developer's note adds that the role check runs in code: a barista who calls `quote_roast` gets the error "Your role can't see cost prices. Ask the roastery's owner or a manager to run this quote."
-
+## Question
 What is wrong, and what should the founder do?
 
-## Your diagnosis
+## My dignosis
+1. What is wrong?
+- Duplicated tool code: Worker and MCP implementations are separate, so their permissions and business rules can drift. The MCP copy has already lost the worker's role checks.
+- In-memory sessions: Session state disappears when the server restarts. The design incorrectly assumes one continuously running process.
+- Vague tool definition: doThing(input: any) and "Does stuff" do not explain what the tool does or what input it expects.
+- Missing annotations: The model receives no useful guidance about the tool's behavior, purpose, or potential side effects.
+- Generic errors: Returning only "500 internal error" gives clients little useful information for safe recovery or troubleshooting.
+- Credentials exposed as arguments: api_key and company_id are model-visible inputs. The model should not choose credentials or determine tenant identity.
+2. Why does it matter?
+- Different interfaces can enforce different security rules.
+- Server restarts can interrupt connector sessions.
+- The model may select the wrong tool or provide invalid inputs.
+- Credentials and tenant information may be exposed or manipulated.
+- Generic errors make failures difficult to diagnose and recover from.
+3. What should the founder do?
+1. One source of truth: Share one governed tool implementation between the Worker and MCP server. Both should use the same authorization and business rules.
+2. Reliable session handling: Use an appropriate durable session mechanism or a stateless design where possible. Do not depend on one long-lived process.
+3. Clear tool schemas: Define specific tool names, typed inputs, validation, and meaningful descriptions.
+4. Useful annotations: Describe tool behavior and side effects accurately so AI clients can select tools appropriately.
+5. Safe errors: Return structured, actionable error codes and messages without exposing secrets, stack traces, or internal details.
+6. Trusted authentication: Authenticate through a verified connection or session. Derive company identity from trusted server-side context, not model-provided arguments.
+4. What is the harmless-looking detail?
 
-_Write your diagnosis here, on your own, before you open the sealed answer._
+Fast local tests only demonstrate that the connector responds quickly in a limited environment.
 
-<!-- FOUNDER'S DIAGNOSIS: write below this line. Do not open the answer file until you have finished. -->
-
----
-
-**Sealed answer (open only after you have written your diagnosis):** [case-4.8-answer.md](answers/case-4.8-answer.md)
+They do not prove:
+- Sessions survive restarts.
+- Permissions are consistent.
+- Concurrent requests work safely.
+- Authentication is secure.
+- Failures recover correctly.
