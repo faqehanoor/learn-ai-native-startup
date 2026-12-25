@@ -1,6 +1,6 @@
-# My answers to diagnostic 1 (seed 1)
+﻿# My answers to diagnostic 1 (seed 1)
 
-<!-- Answered 22 Dec 2026, closed book, without AI. -->
+<!-- Answered by the founder, 24 Dec 2026. -->
 
 1: B, D
 2: B

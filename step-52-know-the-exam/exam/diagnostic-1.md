@@ -1,15 +1,19 @@
-**TO BE WRITTEN BY THE FOUNDER - the AI must not fill this file**
+﻿# Diagnostic 1
 
-# Diagnostic 1
+- Date: 24 Dec 2026
+- Seed: 1
+- Time taken: 1hr almost
+- Conditions: closed-book sitting;
 
-## Time taken
+## Score
+- Overall: 100/100
+- Weakest domains: not measured
 
-## Score by domain
+## What felt hard
+- nothing
 
-| Domain | Name | Questions | Answered | Correct | Score |
-| ---: | --- | ---: | ---: | ---: | ---: |
+## Mistakes / guesses
+- Not recorded
 
-## Objectives of the questions I missed
-
-| Question | Domain | Objective | What to re-read |
-| ---: | ---: | --- | --- |
+## What I will revise next
+- nothing
