@@ -104,11 +104,11 @@ CREATE POLICY memory_candidates_company ON memory_candidates
 
 ### TO CONFIRM (founder)
 
-- **`learning-rules.md` is yours and does not exist yet.** It sets what counts as evidence, the minimum number of independent assignments, which sources may never become a lesson alone, the scopes, and the pass bar. The code has no defaults for the dream rules or the pass bar on purpose.
-- **The dream model.** The cheapest model that qualifies on your measures; the qualifying eval and the choice go in `venture/docs/decision-log.md`.
-- **The gate's pass bar:** `minHeldOutCases`, `minCodePassRate`, `minJudgeScore`, written before the first dream.
-- **The privacy flow and action** for experience and memory in `personal-data-flows.md` (the optional `privacy` stamp on an experience records it).
-- **Whether a shared lesson keeps its origin company id.** The proposal is yes, for provenance.
+- ~~`learning-rules.md` is yours and does not exist yet.~~ **Confirmed (2026-12-27, Faqeha Noor):** `venture/docs/learning-rules.md` is confirmed and recorded in `venture/docs/decision-log.md`. **Dream run is NOT authorized yet** (implementation/eval evidence/Step 44 budget verification + separate run authorization still required).
+- **The dream model.** Still TO CONFIRM: choose cheapest model that qualifies on documented eval; record model id/dataset/results/cost/latency in `venture/docs/decision-log.md`.
+- ~~**The gate's pass bar:** `minHeldOutCases`, `minCodePassRate`, `minJudgeScore`, written before the first dream.~~ **Confirmed (2026-12-27):** `minHeldOutCases=20`, `minCodePassRate=0.95`, `minJudgeScore=0.90` (0-1), judge != author, held-out separate, code checks first.
+- ~~**The privacy flow and action** for experience and memory in `personal-data-flows.md`~~ **Confirmed (2026-12-27):** experience = `mask and restore`; memory/lesson = `mask`; no raw secrets/PII; mappings internal.
+- ~~**Whether a shared lesson keeps its origin company id.**~~ **Confirmed (2026-12-27):** yes, keep origin company ID.
 
 ### What is left
 
