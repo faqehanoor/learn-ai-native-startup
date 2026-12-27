@@ -37,7 +37,7 @@
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Fill the action column in `docs/personal-data-flows.md` (one action + one line per flow) and the retention line; record the two hardest choices in the decision log.
+1. ~~Fill the action column in `docs/personal-data-flows.md` (one action + one line per flow) and the retention line; record the two hardest choices in the decision log.~~ **Done (provisional, 2026-12-27):** action column (20 flows) + retention line filled in `venture/product/docs/personal-data-flows.md`; two hardest choices recorded there and in `venture/docs/decision-log.md`. Pending expert/legal review before real customer data.
 2. Choose the operating point per flow once the model is measured.
 3. ~~Enable the Workers Paid plan for the Container, or accept the free-plan limitation in writing.~~ Accepted in writing on 21 Dec 2026: staying on the free plan (decision log, 21 Dec). The filter is tested locally only.
 4. Have a qualified expert confirm the field's personal-data claims.

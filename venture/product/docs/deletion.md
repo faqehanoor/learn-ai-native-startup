@@ -34,19 +34,26 @@ Drafted with my AI (20 Dec 2026). The logic is `src/deletion/deletion.ts`, run b
 - Records a law or contract requires us to keep: the books and the audit trail for the period
   the law sets, with their personal content erased.
 
-## How long we keep things (proposed: I decide, in the decision log)
+## How long we keep things (provisional founder decision, 2026-12-27)
 
-| Record | Kept after the customer leaves | Why |
+**Status:** provisional founder decision, pending review and confirmation by a qualified lawyer and tax adviser. This is not legal advice. If a legal, regulatory, tax, accounting, contractual, or security-investigation hold applies, the affected records are kept until that hold is lifted (and only the minimum required records are held).
+
+| Record / category | Retention period | Why / notes |
 | --- | --- | --- |
-| Books, entries, decisions, evidence | 7 years (proposal) | bookkeeping and tax rules; my accountant confirms |
-| Receipts | until deletion (proposal: 7 years with the books) | evidence for the entries |
-| Conversations and drafts | 30 days (proposal) | support and disputes, then gone |
-| Usage rows | 12 months, then aggregated without identity | measuring |
-| Logs and gateway logs | the platform's shortest setting | never needed for the books |
-| API keys, connector refs | deleted at once | no reason to keep |
+| Active account data (case file, books, receipts, company records) | Retain until account deletion or contract termination | Needed to provide the service while the account is active. |
+| Deletion requests (company/conversation data we control) | Complete within 30 days of a verified request | Founder commitment for the pilot; deletion is verified per store and recorded in a lineage record. |
+| Backups / platform copies containing deleted data | Purge deleted data within 35 days | Allows backup rotation to expire; provider backup schedules must be confirmed before real customer data arrives. |
+| Audit and operational logs | 180 days | Troubleshooting and operations. |
+| Security/audit events needed for an investigation | Up to 1 year when needed for an investigation | Exception for active security/fraud/incident investigations; keep minimum necessary and document the hold. |
+| Invoices, payment, and tax/accounting records | 7 years | Subject to applicable legal and accounting requirements; accountant/lawyer confirms exact scope. |
+| Usage rows | 12 months, then aggregated without identity (or deleted earlier if not needed) | Measurement/cost tracking; no content. |
+| API keys, connector refs, access grants | Deleted at once on revocation/deletion (or within the 30-day deletion window) | No reason to keep after access ends. |
+
+**Legal holds / exceptions:** any record subject to a legal, tax, accounting, contractual, dispute, or security-investigation hold is retained until the hold ends. The hold reason, scope, and end date must be documented. Personal content not required by the hold is still erased where possible.
 
 ## What is not built yet
 
 The deploy-time adapters for Neon, R2 and the Durable Objects (`scripts` currently run on the
-made-up in-memory world with `--dry-run`), and the retention periods above are proposals until I
-choose them.
+made-up in-memory world with `--dry-run`). Retention periods are decided provisionally above but
+provider backup/log retention settings and legal/tax confirmation are still required before real
+customer data arrives.

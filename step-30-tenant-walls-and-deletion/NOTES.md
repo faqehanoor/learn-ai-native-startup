@@ -22,7 +22,7 @@
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Choose the retention periods in `deletion.md` and log them in `venture/docs/decision-log.md` (this is my decision, written before my AI's).
+1. ~~Choose the retention periods in `deletion.md` and log them in `venture/docs/decision-log.md` (this is my decision, written before my AI's).~~ **Done (provisional, 2026-12-27):** retention periods recorded in `venture/docs/decision-log.md` and applied in `venture/product/docs/deletion.md` (plus privacy notice / personal-data-flows alignment). Pending review/confirmation by a qualified lawyer and tax adviser; legal/contractual/tax/security-investigation holds must be documented.
 2. Build the deploy-time deletion adapters (Neon, R2, Durable Objects) and run the deletion of a made-up company on a Neon branch from staging; keep the lineage output.
 3. Make the CI check required for merging to `main` in the fork's settings.
 4. Practice questions; commit, tag `step-30-done`, push.
