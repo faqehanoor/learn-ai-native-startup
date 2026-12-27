@@ -13,8 +13,9 @@ Answered on 21 Dec 2026, without AI help; marked afterwards by the practice-ques
 
 - Created `venture/evidence/channel/experiment-01.md`, `experiment-02.md` and `experiment-03.md` with the plan sections only: title and date, the channel line left blank (from `venture/docs/channel.md`), a hypothesis placeholder plus one marked AI proposal, steps, the number, the time, an empty results table and a blank learning section.
 - Not run yet: no experiment has started, so no numbers are filled in.
-- TO CONFIRM (founder): the channel; your own hypothesis and the number that would refute it for each experiment; the hourly rate for CAC.
-- Left for the founder: log the channel in the decision log before the AI argues, rewrite or reject each AI proposal, approve each outreach batch, run the experiments, and fill the results from the tracker.
+- **Updated 2026-12-27 (founder-confirmed):** channel chosen/logged = Outbound (direct messages to independent retail shop owners), provisional hypothesis. See `venture/docs/channel.md` and decision log. Initial experiment: 20 outreach attempts; reconsider if <3 meaningful conversations or stronger evidence elsewhere. No verified results claimed.
+- TO CONFIRM (founder): your own hypothesis and the number that would refute it for each experiment; the hourly rate for CAC.
+- Left for the founder: rewrite or reject each AI proposal, approve each outreach batch, run the experiments, and fill the results from the tracker.
 
 ## What I would do differently
 
