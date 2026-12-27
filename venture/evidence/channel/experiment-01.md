@@ -1,46 +1,28 @@
-# Outbound Experiment 01 — MOCK DATA
+# Outbound Experiment 01 — Results (Founder-reported)
 
 **Founder:** Faqeha Noor  
-**Channel:** Instagram  
-**Target:** 20 independent retail shop owners  
-**Status:** Synthetic demonstration only — no real outreach performed.
+**Date recorded:** 2026-12-27  
+**Channel:** Outbound (direct messages to independent retail shop owners)  
+**Status:** Founder-reported summary. Raw per-contact log/details not included in this file.
 
-> **WARNING:** This file contains MOCK/SYNTHETIC data only. It is not customer validation, not real outreach evidence, and must not be used as proof in metrics, funnel, or gate decisions.
+> Evidence note: This is a founder-reported result summary. It is stronger than the mock file, but still limited because per-message logs, consent records, and conversation notes are not attached here.
 
-| # | Shop / Owner (fictional) | Channel | Message | Reply | Meaningful | Consent | Mock learning |
-|---|---|---|---|---|---|---|---|
-| 1 | Ali General Store | Instagram | Sent (mock) | Yes | Yes | Yes | Uses a paper register |
-| 2 | City Mart | Instagram | Sent (mock) | Yes | Yes | Yes | Tracks expenses separately |
-| 3 | Noor Cosmetics | Instagram | Sent (mock) | No | No | No | No response |
-| 4 | Ahmed Stationers | Instagram | Sent (mock) | Yes | Yes | Yes | Monthly totals take time |
-| 5 | Family Grocery | Instagram | Sent (mock) | No | No | No | No response |
-| 6 | Smart Mobile Shop | Instagram | Sent (mock) | Yes | No | No | Asked what the product does |
-| 7 | Fresh Corner | Instagram | Sent (mock) | Yes | Yes | Yes | Wants simpler records |
-| 8 | Royal Garments | Instagram | Sent (mock) | No | No | No | No response |
-| 9 | New Life Pharmacy | Instagram | Sent (mock) | Yes | Yes | Yes | Uses spreadsheets |
-| 10 | Madina Store | Instagram | Sent (mock) | No | No | No | No response |
-| 11 | Bright Electronics | Instagram | Sent (mock) | Yes | Yes | Yes | Daily expenses are difficult to track |
-| 12 | Star Book Depot | Instagram | Sent (mock) | No | No | No | No response |
-| 13 | Daily Needs Shop | Instagram | Sent (mock) | Yes | Yes | Yes | Wants monthly summaries |
-| 14 | Classic Footwear | Instagram | Sent (mock) | No | No | No | No response |
-| 15 | Urban Accessories | Instagram | Sent (mock) | Yes | No | No | Not interested currently |
-| 16 | Green Basket | Instagram | Sent (mock) | Yes | Yes | Yes | Uses manual records |
-| 17 | Al-Rehman Mart | Instagram | Sent (mock) | No | No | No | No response |
-| 18 | Trendy Boutique | Instagram | Sent (mock) | Yes | Yes | Yes | Interested in a demo |
-| 19 | Easy Home Store | Instagram | Sent (mock) | No | No | No | No response |
-| 20 | Happy Kids Store | Instagram | Sent (mock) | Yes | Yes | Yes | Wants expense categorization |
+## Results
 
-## Mock results (not real evidence)
+- Messages sent: 20/20
+- Replies: 10
+- Meaningful conversations: 5/20
+- Interested in trying/demo: At least 1
 
-- Outreach sent: 20 simulated
-- Replies: 11 simulated
-- Meaningful conversations: 9 simulated
-- Interested to try/demo: 1 simulated
-- What this mock scenario illustrates:
-  1. Some retailers may still rely on paper records.
-  2. Monthly summaries and expense tracking may be useful problem areas.
-  3. A simple demo could be tested as a next research step.
+## Key learning
+- Outreach generated responses from potential retail-shop customers.
+- Further validation is needed to understand their bookkeeping pain points and current record-keeping processes.
+- Interest in trying a demo was expressed, but willingness to become a pilot customer is not yet confirmed.
 
-**Decision:** No real channel decision can be made from synthetic data.
+## Decision
+Change channel because the first outreach experiment generated replies, but the number of meaningful conversations and strength of customer interest need further validation. I will test another channel and compare the quality of responses.
 
-**Evidence classification:** MOCK / SYNTHETIC — NOT CUSTOMER VALIDATION.
+## Rule context (from channel decision)
+Original change criterion: reconsider if 20 valid outreach attempts produce fewer than 3 meaningful conversations, or another channel produces stronger documented evidence. Result recorded here: 5/20 meaningful conversations (meets the >=3 threshold), but founder chose to test another channel for stronger evidence/fit.
+
+**Evidence classification:** FOUNDER-REPORTED — PARTIAL EVIDENCE (raw logs/consent not attached).

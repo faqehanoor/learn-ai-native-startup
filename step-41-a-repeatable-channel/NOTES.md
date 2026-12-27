@@ -16,7 +16,8 @@ Answered on 21 Dec 2026, without AI help; marked afterwards by the practice-ques
 - **Updated 2026-12-27 (founder-confirmed):** channel chosen/logged = Outbound (direct messages to independent retail shop owners), provisional hypothesis. See `venture/docs/channel.md` and decision log. Initial experiment: 20 outreach attempts; reconsider if <3 meaningful conversations or stronger evidence elsewhere. No verified results claimed.
 - TO CONFIRM (founder): your own hypothesis and the number that would refute it for each experiment; the hourly rate for CAC.
 - Left for the founder: rewrite or reject each AI proposal, approve each outreach batch, run the experiments, and fill the results from the tracker.
-- **2026-12-27:** `venture/evidence/channel/experiment-01.md` contains **MOCK/SYNTHETIC** data only (no real outreach). Do not count as validation/evidence.
+- **2026-12-27:** `venture/evidence/channel/experiment-01-mock.md` contains **MOCK/SYNTHETIC** data only (no real outreach). Do not count as validation/evidence.
+- **2026-12-27:** `venture/evidence/channel/experiment-01.md` now contains founder-reported real outreach summary (20 sent, 10 replies, 5 meaningful conversations, >=1 demo interest). Raw per-contact logs/consent notes not attached; treat as partial evidence. Founder chose to test another channel next.
 
 ## What I would do differently
 
