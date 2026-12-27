@@ -37,7 +37,7 @@ worker's revenue is an allocation of the customer's fee, labelled as such.
 | FX rate | 280 PKR/USD | **assumed** by the founder, not a measured rate | `first-price.md` |
 | Model calls | $0.2070 | **estimated**: prices quoted, tokens guessed | `venture/product/docs/cost-report.md` |
 | Runtime | $0.0005 | **estimated**: 5 minutes at $0.0001 a minute, no measurement | `cost-report.md` |
-| Review (30 min at $10/h) | $5.0000 | **estimated**: no measured review time, no quoted reviewer rate | `cost-report.md` |
+| Review (30 min at $10/h) | $5.0000 | **provisional founder estimate** (2026-12-27): reviewer rate USD 10/hour, 30 minutes per close (0.5 hr) until measured; no measured review time, no quoted reviewer rate yet | `cost-report.md`, decision log 2026-12-27 |
 | Privacy filter Container | not measured | **PENDING**: needs a Container run and the Containers pricing page | `privacy-filter-eval.md` |
 | **Total direct cost** | **$5.2075** | estimated | `cost-report.md` |
 | **Contribution I at PKR 2,500** | **$3.7211** | estimated (price hypothesis x cost model) | `first-price.md` |

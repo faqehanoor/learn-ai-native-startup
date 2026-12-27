@@ -33,7 +33,7 @@
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Confirm or rewrite the "Done when" sentence, and decide the reviewer's hourly rate and the review minutes to use until they are measured.
+1. Confirm or rewrite the "Done when" sentence. ~~Decide the reviewer's hourly rate and the review minutes to use until they are measured.~~ **Done (provisional, 2026-12-27):** reviewer rate USD 10/hour; review time 30 minutes per close (0.5 hr) until measured (recorded in decision log / unit-economics).
 2. On the first pilot month: run the statement on the month's usage rows and the downloaded bills (aggregate only, no customer names in anything committed), reconcile, and explain every difference over five percent in `unit-economics.md`.
 3. Decide the price: at the estimated cost, PKR 2,500 is below both the 50% and the 70% floor.
 4. Fill CAC, LTV and payback from my pilot and outreach records when there are any; never from a guess.
