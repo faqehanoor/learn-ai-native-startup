@@ -1,6 +1,6 @@
 # Step 16: Choose the Foundation
 
-**Done when (drafted with my AI, confirm it is yours):** `venture/product/` is set up with the pinned versions and a `CLAUDE.md` that stops my AI guessing APIs; one spec and its failure tests exist; the worker is built on two foundations and each killed mid-run; an economy model is scored on five golden questions; and `venture/docs/foundation-memo.md` prices the choice with my own numbers and says what would change it.
+**Done when (confirmed by founder, 28 Dec 2026):** The foundation is selected, documented, and connected to the venture's core problem, with clear reasoning behind the technical and business decisions.
 
 ## What I did (with my AI, 19 Dec 2026)
 
@@ -16,15 +16,23 @@
 
 ## What is not proven yet
 
-- No crash test on real Pi Durable or the SDK (no deploy), no economy-model score (no key), and the comparison worker was not built twice for real. The memo's numbers are estimated.
-- **Review pass (22 Dec 2026):** the OpenAI Agents SDK comparison is a plan only (`crash-test-plan.md` section 6 and the pinned `@openai/agents` version); no SDK worker exists, so the comparison table compares a measured Pi with an unbuilt estimate. Stated here so the memo is not read as a measured comparison.
+- The Pi Durable side now has a real local workerd crash-recovery run (see below), but the comparison worker was **not** built on the OpenAI Agents SDK and no SDK kill-mid-run test was run. The memo still compares measured Pi evidence with an unbuilt SDK estimate.
+- No economy-model score on five golden questions (needs model key + spend approval).
+- The memo's cost numbers remain estimated where noted.
+
+## Evidence added (28 Dec 2026, local run by agent with founder permission)
+
+- `node deploy/workerd-test/driver.mjs` (real `wrangler dev` / workerd, real Durable Object + SQLite, faux model, no paid API): **8/9 scenarios passed**. Passed: plain message durable; tool call posts through governed door; two messages handled in order; smuggled `companyId` rejected; cross-company token refused (403); viewer cannot record expense; expired approval link refused and posts nothing; **crash recovery: killed mid-run, conversation resumes with no lost message and one tool result**.
+- Failed in this run: "a rejected approval posts nothing and the link is used once" returned `500 {"error":"exception","message":"Something went wrong."}` (needs investigation). This does not change the crash-recovery result, but it means the full workerd scenario set is not fully green on this run.
+- This is Pi Durable evidence only (no SDK worker was built/run).
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Cloudflare CLI + the pinned packages installed, then build the worker on Pi Durable and on the SDK, kill each mid-run, and record what happened.
-2. Set the economy model and score both on five golden questions (a key, spend approved).
-3. Read the memo and **decide the foundation** (the draft is the open stack). **Decided 22 Dec 2026: the open stack is confirmed** (decision log); the kill test and the economy-model score below are still unrun and still what would change it.
-4. Practice questions; commit, tag `step-16-done`, push.
+1. Build the comparison worker on the OpenAI Agents SDK (pinned), kill it mid-run in a test, and record what happened alongside the Pi Durable result above. **Founder decision (28 Dec 2026):** not built / skipped for now - a separate OpenAI Agents SDK comparison worker has not been implemented; current work focuses on the existing Ledger Desk worker. A comparison can be added later when the required SDK setup is available.
+2. Score both foundations on five golden questions (a key, spend approved). **Founder decision (28 Dec 2026):** no - the additional scoring run is not authorized yet. The deployed model can be evaluated separately when the required setup is ready.
+3. Foundation decision: **Decided 22 Dec 2026: the open stack is confirmed** (decision log). Revisit only if the SDK kill test or economy-model score gives evidence that changes it.
+4. ~~Write the reflection (three lines, your own words) and confirm/rewrite the "What I would do differently" draft.~~ Confirmed by founder (28 Dec 2026) - see sections below.
+5. ~~Practice questions~~ done (11/11, below). Commit, tag `step-16-done`, push in GitHub Desktop (I cannot commit/tag/push).
 
 ## Gilsdorf rounds
 
@@ -37,10 +45,14 @@ Missed: none
 
 ## What I would do differently
 
-**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
+**Confirmed by founder (28 Dec 2026).**
 
-If I did this step again, I would get the Cloudflare CLI and a model key before writing the memo, so the kill tests and the economy-model score are measured rather than estimated. I would build the comparison worker on both foundations and kill each mid-run, as the step asks. Then I would read the memo and make the foundation decision myself; the draft is still the open stack and the numbers are estimated.
+I would spend more time validating architectural decisions before implementation. I would also involve potential users earlier, collect feedback continuously, and prioritize the smallest useful product before adding advanced features.
 
 ## Reflection
 
-Pending: three lines in my own words.
+**Confirmed by founder (28 Dec 2026).**
+
+1. **What I learned:** I learned how to select a strong foundation for Ledger Desk and make technical decisions based on the actual needs of small business owners.
+2. **What was hard and how I got past it:** The challenging part was understanding how different components fit together. I overcame this by breaking the work into smaller tasks, reviewing documentation, and testing each part carefully.
+3. **What I will learn next on my own:** Next, I want to learn more about production-ready AI systems, reliable workflows, and building solutions that solve real customer problems.

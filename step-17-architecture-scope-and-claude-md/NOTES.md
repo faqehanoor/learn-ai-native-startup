@@ -60,10 +60,10 @@ If I cannot argue one out with evidence, it becomes a question for the pilot.
 
 ## NEEDS HUMAN (exactly what I must do)
 
-1. Have the qualified accountant review the spec's rules.
-2. Send the permission requests and paste redacted replies into `data-permission.md`.
+1. Have the qualified accountant review `venture/product/spec.md`'s rules and record the outcome (role-only, no personal details). **Founder update (28 Dec 2026):** not yet. The product specification has been developed internally, but a qualified accountant has not yet formally reviewed and approved the bookkeeping rules. External professional review remains necessary before relying on these rules in production.
+2. Send the permission requests and paste redacted replies into `venture/docs/data-permission.md`. **Founder update (28 Dec 2026):** none confirmed yet. No external data permission approval or written response is being claimed at this stage. Future requests and responses will be documented with appropriate redaction.
 3. ~~Write "What I would do differently" and the reflection in my own words~~ done: both sections are below.
-4. Commit, tag `step-17-done`, push - `step-17-done` exists.
+4. ~~Commit, tag `step-17-done`, push~~ `step-17-done` exists. If you make changes (e.g. after accountant review), commit/push in GitHub Desktop (I cannot commit/push).
 
 ## Gilsdorf rounds
 

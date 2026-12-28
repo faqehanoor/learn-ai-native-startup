@@ -30,7 +30,7 @@ const KINDS = [
 
 type Usage = { models: Record<string, { input: number; output: number; totalTokens: number; cost: { total: number } }>; tools: Record<string, unknown> };
 
-const headers = { authorization: `Bearer ${TOKEN}`, "content-type": "application/json" };
+const headers = { authorization: `Bearer ${TOKEN}`, "content-type": "application/json", "user-agent": "ledger-cost-measurement/1.0" };
 const url = (path: string) => `${BASE_URL}${path}?company=${COMPANY}&conversation=${CONVERSATION}`;
 
 async function usage(): Promise<Usage> {
