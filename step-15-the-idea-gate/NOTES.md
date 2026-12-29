@@ -1,6 +1,7 @@
 # Step 15: The Idea Gate
 
 **Defence 2 (recorded 22 Dec 2026):** https://youtu.be/VTIKpqjzJno
+**Combined defence video (founder-provided, for all defences):** https://youtu.be/C5v9IWyevy4
 
 **Done when (drafted with my AI, confirm it is yours):** `venture/docs/idea-gate.md` has the four gates with linked evidence for and against, the exit questions answered, my decision with what would reverse it, the vertical decision checked against interview evidence, and one thing I had missed; a second AI has reviewed it, Defence 2 is recorded, and the step is tagged `step-15-done`.
 
@@ -52,3 +53,5 @@ Missed: none
 - **What was hard and how I got past it:** deciding to proceed while two gates were empty was hard. I wrote the gaps plainly in the document instead of hiding them behind the decision.
 - **What I will learn next on my own:** how to get one real customer action (a pilot, a letter of intent or a referral) and a retest of the v2 changes, which are the two missing pieces.
 
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

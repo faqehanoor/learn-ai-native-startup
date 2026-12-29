@@ -19,6 +19,11 @@
 - Gap identification: 10/11
 - Overall: 10/11
 
+## Practice questions
+
+- No separate step practice-question set (exam-prep step). Practice/revision done through case drills, fault drills, examiner questions, and Diagnostic 2.
+- Diagnostic 2 recorded in `exam/diagnostic-2.md`; drill answers in `exam/drills/`; progress in `exam/progress.md`.
+
 ## Hours spent
 
 - 2 hrs
@@ -28,3 +33,5 @@
 1. What I learned: I learned how to identify security, privacy, tenant-isolation, compliance, and reliability weaknesses in AI-native applications.
 2. What was hard: Connecting technical mistakes to their real business and security consequences was challenging, but reviewing each case through diagnosis, impact, and solutions helped me understand them.
 3. What I will learn next: I will independently practise threat modeling, database security, authorization, durable workflows, and evidence-based compliance decisions.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

@@ -16,7 +16,7 @@ on size, only on honesty.
 
 ## What is measured
 
-- **The product's tests:** 532 passed, 16 skipped, 0 failed (22 Dec 2026, `venture/product`).
+- **The product's tests:** 711 passed, 0 failed (30 Dec 2026, `venture/product`, Neon configured; 87 test files passed). Previous local run without Neon: 662 passed, 49 skipped, 0 failed (29 Dec 2026). Earlier snapshot: 532 passed / 16 skipped (22 Dec 2026).
 - **The eval:** the economy model 7/15 on the dev set and the frontier 5/15, held-out 2/5 both, with the judge's cost separate (`../toolkit/tiny-worker/eval-report.md`).
 - **One real model job's cost:** 3,594 input + 164 output tokens = $0.0011445 (`step-18` NOTES).
 - **A staging deployment:** `ledger-desk-pi-staging` answers `/health` and refuses the wrong company (`step-20` NOTES).

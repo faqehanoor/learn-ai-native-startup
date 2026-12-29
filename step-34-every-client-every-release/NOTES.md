@@ -36,6 +36,8 @@
 5. Answer the eleven practice questions on my own and write three reflection lines.
 6. Commit, tag `step-34-done`, push.
 
+**Evidence gap (honest):** no dated connector-eval report files are committed in `venture/product/evals/reports/` yet (the directory is missing). When a real run is done, commit the JSON/Markdown report so the score is traceable (the same gap Maryam's board feedback flagged).
+
 ## Practice questions
 
 Practice: 10 of 11 (1 B, 2 A D, 3 C, 4 D, 5 C, 6 B, 7 B, 8 D, 9 B, 10 A, 11 B)
@@ -56,3 +58,5 @@ If I did this step again, I would get the Claude API key and staging token befor
 1. I learned that connector reliability depends on automated evals, cross-client testing, client matrices, and CI release gates to catch regressions before deployment.
 2. The hardest part was understanding how the eval set tests a deployed connector. I got past it by reviewing the difference between calling the connector through its `/mcp` endpoint and testing tool functions directly.
 3. Next, I will learn more about MCP protocol testing, automated connector evaluations, model updates, and building reliable cross-client release pipelines.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

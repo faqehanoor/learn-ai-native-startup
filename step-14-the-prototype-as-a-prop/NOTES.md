@@ -83,3 +83,4 @@ If I did this step again, I would test the four v2 changes in another round of s
 - **Why I accepted Gilsdorf Round 2 at 9/10:** The five prototype sessions were documented using observable behaviour, with participants' comments recorded separately. The solution changes are linked to session IDs. However, two gaps remain: the v2 changes need another testing round, and actual expert review time has not been measured. I accepted the 9/10 score under the documented-gap rule. I have not treated either gap as resolved.
 
 - **My next experiments:** I plan to test the v2 changes with another group of participants, paying particular attention to the "not sure" option and outlet summaries. I also want to conduct a timed expert review of a real, appropriately authorized bookkeeping case so that I can replace the 30-minute estimate with measured evidence.
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

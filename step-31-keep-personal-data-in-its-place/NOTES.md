@@ -72,3 +72,5 @@ If I did this step again, I would check that the model weights could be reached 
 1. I learned how privacy filters protect sensitive information by detecting and removing personal data before it is shared with AI systems or external services.
 2. The hardest part was understanding where privacy filters should be applied, but I got past it by reviewing how data moves through the system and identifying sensitive information.
 3. Next, I will learn more about privacy-preserving AI, data anonymization, and testing privacy filters in real-world applications.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

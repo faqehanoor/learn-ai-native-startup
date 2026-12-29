@@ -1,6 +1,6 @@
 # The channel
 
-**Founder:** Faqeha Noor  
+**Founder:** the founder (name kept out of the repo)  
 **Date decided:** 2026-12-27
 
 ## My choice (founder)

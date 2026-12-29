@@ -77,3 +77,5 @@ If I did this step again, I would prove the wall on real Postgres from the start
 - What I learned: row-level security only protects me when it is forced AND the connection can't bypass it - the owner role could read everything despite the policy, while a worker role with NOBYPASSRLS was walled off. I also learned that the tenant must be set once per transaction from a verified source, and that isolation is proven by trying to cross the wall (0 rows when acme asks for beta), never by just seeing my own rows.
 - What was hard and how I got past it: the FORCE test kept passing for the wrong reason, because FORCE only affects the table's owner and the owner bypasses policies anyway. Two connections (setup on the owner, assertions on the worker) and re-aiming the FORCE test at the policy fixed it: each wall test went red when its guard was broken and green when restored, 16/16.
 - What I will learn next on my own: step 6, evals - a golden set, a measured score and what one call costs.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

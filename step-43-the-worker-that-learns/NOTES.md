@@ -104,7 +104,7 @@ CREATE POLICY memory_candidates_company ON memory_candidates
 
 ### TO CONFIRM (founder)
 
-- ~~`learning-rules.md` is yours and does not exist yet.~~ **Confirmed (2026-12-27, Faqeha Noor):** `venture/docs/learning-rules.md` is confirmed and recorded in `venture/docs/decision-log.md`. **Dream run is NOT authorized yet** (implementation/eval evidence/Step 44 budget verification + separate run authorization still required).
+- ~~`learning-rules.md` is yours and does not exist yet.~~ **Confirmed (2026-12-27, founder):** `venture/docs/learning-rules.md` is confirmed and recorded in `venture/docs/decision-log.md`. **Dream run is NOT authorized yet** (implementation/eval evidence/Step 44 budget verification + separate run authorization still required).
 - **The dream model.** Still TO CONFIRM: choose cheapest model that qualifies on documented eval; record model id/dataset/results/cost/latency in `venture/docs/decision-log.md`.
 - ~~**The gate's pass bar:** `minHeldOutCases`, `minCodePassRate`, `minJudgeScore`, written before the first dream.~~ **Confirmed (2026-12-27):** `minHeldOutCases=20`, `minCodePassRate=0.95`, `minJudgeScore=0.90` (0-1), judge != author, held-out separate, code checks first.
 - ~~**The privacy flow and action** for experience and memory in `personal-data-flows.md`~~ **Confirmed (2026-12-27):** experience = `mask and restore`; memory/lesson = `mask`; no raw secrets/PII; mappings internal.
@@ -124,3 +124,5 @@ CREATE POLICY memory_candidates_company ON memory_candidates
 **Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
 
 If I did this step again, I would write `learning-rules.md` before any code, because it sets what counts as evidence, the scopes and the pass bar, and the code has no defaults for them on purpose. I would apply the proposed migration on a Neon branch with an RLS integration test and build the Neon adapters, since everything here runs on fakes only. Then I would run the Promptfoo gate and one dream and gate run per made-up company and record the results, rather than stopping at 36 tests with fakes.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

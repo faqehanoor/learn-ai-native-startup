@@ -57,3 +57,5 @@ If I did this step again, I would get the reviewer's rate and the review minutes
 1. I learned how contribution margin, CAC, LTV, payback period, and price floors help founders understand whether their business model is financially sustainable. I also learned why sensitivity analysis matters.
 2. Understanding how these numbers connect was challenging. I approached them by looking at each metric separately and understanding how changes in costs, pricing, and customer acquisition affect profitability.
 3. I will practise calculating CAC, LTV, contribution margins, and payback periods using realistic business examples.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

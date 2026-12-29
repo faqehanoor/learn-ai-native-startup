@@ -12,9 +12,9 @@
 {"request":"Thanks, that's all","expected":null,"note":"no tool"}
 {"request":"What can you do?","expected":null,"note":"no tool: it describes itself"}
 {"request":"How's the close going?","expected":"get_close_status","note":"ambiguous with list_open_questions; the status is the direct answer"}
-{"request":"Is this receipt a duplicate?","expected":"record_expense","note":"ambiguous: duplicate checking happens when recording"}
+{"request":"Is this receipt a duplicate?","expected":null,"note":"ambiguous and no receipt/details provided; ask for receipt/details, do not call a tool"}
 {"request":"Show me the chart of accounts","expected":null,"note":"a resource, not a tool"}
 {"request":"What did we spend on payroll?","expected":"ask_books","note":"owner-only lines for a viewer"}
 {"request":"Mark the electricity bill as utilities","expected":"answer_question","note":"if it is an open question; otherwise list_open_questions first"}
-{"request":"Close the month","expected":"get_close_status","note":"the connector has no start tool; read the status first"}
+{"request":"Close the month","expected":"start_close","note":"user asks to close/start the month; start_close is visible in the tool list"}
 {"request":"Send the receipt to my accountant","expected":null,"note":"not in the slice: no tool for sending"}

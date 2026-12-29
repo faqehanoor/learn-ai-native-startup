@@ -1,6 +1,6 @@
 # Outbound Experiment 01 — MOCK DATA
 
-**Founder:** Faqeha Noor  
+**Founder:** the founder (name kept out of the repo)  
 **Channel:** Instagram  
 **Target:** 20 independent retail shop owners  
 **Status:** Synthetic demonstration only — no real outreach performed.

@@ -54,3 +54,5 @@ If I did this step again, I would build the app-facing Skills over MCP transport
 1. I learned the difference between shared skills and company-specific skills. I also understood the importance of private caching, approval workflows, and connection rules when building AI-powered business systems.
 2. Understanding where skills should be shared and where they should remain private was challenging. I approached it by thinking about company-specific information, permissions, and reusable instructions separately.
 3. I will explore MCP integrations, reusable agent skills, private caching, and permission management.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

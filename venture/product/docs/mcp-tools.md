@@ -5,15 +5,15 @@ Every tool comes from `src/tools/registry.ts` - the same definitions the worker 
 
 | Tool | Use it when | Do not use it | Inputs | Output | Errors say | Hints |
 | --- | --- | --- | --- | --- | --- | --- |
-| `get_close_status` | The user asks where a month's close stands | Nothing is to be changed | `period` YYYY-MM | open, pending question, record count | The period's format, and what a valid one looks like | read-only |
-| `list_open_questions` | Before answering, or when asked what is waiting | No question is expected | none | matter id, period, question | - | read-only |
-| `answer_question` | The owner has answered in their own words | The answer is a guess | `matterId`, `answer` | the record id | Which field is wrong | not destructive |
-| `record_expense` | The owner says a payment happened, with a receipt | The amount or supplier is unknown | supplier, date, amount, currency, category, receipt hash | status, evidence id, message | What is missing, and to ask the owner | destructive |
-| `approve_close` | A reviewer decides a pending close action | A chat reply says "yes" | `intentId` | approved id | The role needed | destructive |
+| `get_close_status` | The user asks how the close is going or what a month's close status/state is | The user wants the waiting list or wants to resolve items | `period` YYYY-MM | open, pending question, record count | The period's format, and what a valid one looks like | read-only |
+| `list_open_questions` | The user asks what is waiting / for the open-question list, or you need a `matterId` before answering | The user only wants overall close status | none | matter id, period, question | - | read-only |
+| `answer_question` | The owner has answered an open question in their own words and you have the `matterId` | No `matterId` yet (call `list_open_questions` first) or the answer is a guess | `matterId`, `answer` | the record id | Which field is wrong | not destructive |
+| `record_expense` | The owner provides expense details and a receipt to record | Receipt/details are missing, or the user is only asking if a receipt is a duplicate | supplier, date, amount, currency, category, receipt hash | status, evidence id, message | What is missing, and to ask the owner | destructive |
+| `approve_close` | A reviewer decides a pending close-approval action and you have the `intentId` from the close/approval flow that created it | No `intentId` (do not get it from `get_close_status`; ask reviewer or retrieve from approval flow), or a chat reply says "yes" | `intentId` | approved id | The role needed; how to find the pending approval intent | destructive |
 | `ask_books` | A question about the user's own money | The period is in the future | one typed query | total, entries, as-of date, hidden lines | The query shape | read-only |
-| `start_close` | The user asks to start or run a month's close | The user only asks where it stands | `period` YYYY-MM | task id, status, how to poll | The period's format | not destructive |
-| `get_job_status` | After `start_close`, or when asked where the close is | No close was started | `period` YYYY-MM | task id, status, detail | The period's format | read-only |
-| `review_open_questions` | The user asks what needs them for a month | The month is closed | `period` YYYY-MM | the review screen's text answer and payload | The period's format | read-only |
+| `start_close` | The user asks to start, run, or close the month | The user only asks how the close is going / wants status | `period` YYYY-MM | task id, status, how to poll | The period's format | not destructive |
+| `get_job_status` | After `start_close`, or when asked where the close job is | No close was started | `period` YYYY-MM | task id, status, detail | The period's format | read-only |
+| `review_open_questions` | The user wants to work through/resolve what needs them for a month (review screen/workflow) | The user only wants status or the raw waiting list | `period` YYYY-MM | the review screen's text answer and payload | The period's format | read-only |
 
 `submit_review` and `save_review_draft` are screen-only: hidden from the model, still checked on every call.
 | `search_documents` | The user asks about their own policies or rulings | Nothing has been uploaded | `query` | passages or rules, each citing document and line (a rule its version), or a plain abstention | - | read-only |

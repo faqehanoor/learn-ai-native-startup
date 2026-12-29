@@ -47,3 +47,5 @@ Tests under `venture/product/test/releases/` (new folder): `types.test.ts`, `can
 **Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
 
 If I did this step again, I would make the canary share, rollback policy and learning budget decisions first and log them, because ten percent and the other defaults are only starting points. I would then wire the worker to read a release's manifest and do a real release of an approved step 43 lesson to a made-up company with the canary comparison shown, since nothing outside the new folder was touched. I would also write the typed-tool spec myself and run the golden set before and after, then fill `docs/learning-report.md` from measured numbers only.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

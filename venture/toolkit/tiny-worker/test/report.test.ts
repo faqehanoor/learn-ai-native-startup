@@ -34,9 +34,47 @@ describe("the eval report", () => {
 
   it("compares frontier and economy: score, cost per job and the failures the economy model added", () => {
     expect(report).toContain("## Comparison (frontier vs economy)");
-    expect(report).toContain("| Frontier (claude-sonnet-5-5) | 1/2 (50%) | 0 | $0.002875 |");
-    expect(report).toContain("| Economy (z-ai/glm-5.3:free) | 2/2 (100%) | 0 |");
+    // The judge-independent category result sits beside the combined score.
+    expect(report).toContain("| Model | Score | Category right (code) | Errors | Cost per job |");
+    expect(report).toContain("| Frontier (claude-sonnet-5-5) | 1/2 (50%) | 1/2 | 0 | $0.002875 |");
+    expect(report).toContain("| Economy (z-ai/glm-5.3:free) | 2/2 (100%) | 2/2 | 0 |");
     expect(report).toContain("**Failures the economy model added** (frontier right, economy wrong; 2 cases both models answered): none.");
+  });
+
+  it("shows the always-ASK baseline next to the scores, counted once per case and not per model", () => {
+    // The mock's two dev cases (C01, C02) are both coded, run on two models: 2 cases, 0 ASK.
+    expect(report).toContain("## Baselines");
+    expect(report).toContain("Expected answers on the dev set: 2 coded and 0 ASK (of 2 cases). A worker that always answers ASK would be category-right on 0/2 (0%)");
+    const clone = JSON.parse(JSON.stringify(raw)) as typeof raw;
+    const target = clone.results.results.find(
+      (r: { provider: { label: string }; vars: { id: string } }) => r.provider.label === "economy" && r.vars.id === "C02",
+    );
+    target.vars.expected = "ASK";
+    const changed = buildReport(parseResults(clone), "2026-12-19");
+    expect(changed).toContain("Expected answers on the dev set: 1 coded and 1 ASK (of 2 cases). A worker that always answers ASK would be category-right on 1/2 (50%)");
+  });
+
+  it("names a judge-only failure as a reason failure, never as a right category answered wrongly", () => {
+    const clone = JSON.parse(JSON.stringify(raw)) as typeof raw;
+    // Frontier passes C01; make the economy model pass the category but fail the judge's reason.
+    const target = clone.results.results.find(
+      (r: { provider: { label: string }; vars: { id: string } }) => r.provider.label === "economy" && r.vars.id === "C01",
+    );
+    target.success = false;
+    target.score = 0;
+    target.gradingResult = {
+      reason: "1 assertion failed",
+      componentResults: [
+        { pass: true, score: 1, reason: "Category 5100 is right." },
+        { pass: false, score: 0.2, reason: "The reason is generic and names no evidence from the bank line." },
+      ],
+    };
+    const changed = buildReport(parseResults(clone), "2026-12-19");
+    expect(changed).toContain("- C01: category right (5100 = 5100), but the judge graded the reason weak");
+    expect(changed).not.toContain("expected 5100, economy answered 5100");
+    expect(changed).toContain("### C01 - z-ai/glm-5.3:free");
+    expect(changed).toContain("- Failed check: category right, reason judged weak");
+    expect(changed).not.toContain("## Failures (wrong answers)");
   });
 
   it("counts a provider error as an error, not as a wrong answer", () => {
@@ -124,11 +162,17 @@ describe("the eval report", () => {
     target.response.output = '{"category":"5200","reason":"wrong"}';
     target.gradingResult = { reason: "1 assertion failed", assertions: [{ pass: false, score: 0, metric: "javascript", reason: "Category 5200 is wrong; the right one is 5100." }] };
     const changed = buildReport(parseResults(clone), "2026-12-19");
-    expect(changed).toContain("- C01: expected 5100, economy answered 5200");
+    expect(changed).toContain("- C01: expected 5100, economy answered 5200 (category wrong)");
+    expect(changed).toContain("- Failed check: category wrong");
     expect(changed).toContain("| Economy (z-ai/glm-5.3:free) | 1/2 (50%) |");
   });
 
   it("refuses a file that is not Promptfoo's results", () => {
     expect(() => parseResults({ nope: true })).toThrow(/does not look like Promptfoo/);
+  });
+
+  it("keeps Promptfoo's export time so regenerating a report does not change its run date", () => {
+    const parsed = parseResults({ ...raw, metadata: { exportedAt: "2026-12-25T12:00:54.091Z" } });
+    expect(parsed.metadata?.exportedAt?.slice(0, 10)).toBe("2026-12-25");
   });
 });

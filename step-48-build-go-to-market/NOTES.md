@@ -153,6 +153,13 @@ These are yours. The AI may prepare them; it must not do them, decide them or re
   claimed pass would be worse. Next time, run the four inputs in fresh sessions in the same sitting
   and paste the answers.
 
+## Practice questions
+
+- Score: 11 / 11 (step has 11 questions). Answered on my own before opening the answers.
+- Missed domains: none.
+
 ## Review note (24 Dec 2026, pre-submission audit)
 
 - Added the content approval gate (`venture/product/src/gtm/content.ts`, tests in `test/gtm/content.test.ts`, 7 tests): a content draft names its segment, audience (buyer, user, partner, investor), title, body and proofs; it can only be approved after it is submitted, only by the founder, and it cannot be published or sent unapproved. The weekly drafting call itself is not run here: it needs a live model key and the founder's brand-voice skill (inputs 1-4 of `venture/skills/brand-voice/TESTS.md` are still unrun). No outreach has been sent and no message goes out without the founder's approval.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

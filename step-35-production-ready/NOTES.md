@@ -1,5 +1,7 @@
 # Step 35: Production Ready
 
+Defence 5 link (founder-provided, used as combined defence video): https://youtu.be/C5v9IWyevy4
+
 **Done when (drafted with my AI; not confirmed by me yet):** my load harness can replay ten times my pilot's close volume, including the busiest moment when every close starts at once, it refuses to run without an explicit budget cap and stops for my approval after printing its cost estimate, my service levels are measured from usage rows with alerts only on the symptoms customers feel, and my runbook, restore drill and incident drill can be followed by someone who is not me.
 
 ## What was done (with my AI, 21 Dec 2026)
@@ -62,3 +64,5 @@ If I did this step again, I would set the budget cap first and run the real load
 1. I learned that making a product work is not enough. A production-ready system also needs load testing, alerts, restore drills, runbooks, and incident response plans. Reliability must be tested before real customers depend on the product.
 2. The difficult part was understanding how to prepare for failures before they happen. I understood this by separating monitoring, recovery, and incident response into clear responsibilities.
 3. I will explore load-testing tools, monitoring systems, alert configuration, and backup restoration practices.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

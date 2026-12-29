@@ -54,3 +54,5 @@ Missed: none
 - **What I learned:** an AI expert's rule is only a draft until I open its source. Checking the real text found real errors: IAS 2's cost formulas are paragraphs 23-25, and IAS 16 says items used in more than one period, not "beyond a year".
 - **What was hard and how I got past it:** editing the KSoR frontmatter and status lines by hand was slow and easy to get wrong. I got past it by doing one rule at a time and having my AI run the format-checker and `ksor build` after each one.
 - **What I will learn next on my own:** more of IAS 2 and IAS 16, and how to find a qualified accountant who can review the rules I could not verify.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

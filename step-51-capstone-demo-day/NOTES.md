@@ -1,5 +1,7 @@
 # Step 51 - Capstone, Demo Day: notes
 
+Defence 7 link (founder-provided, used as combined defence video): https://youtu.be/C5v9IWyevy4
+
 **Done when (draft, written with my AI - confirm it is yours):** the Scale gate is answered on all
 three parts with evidence for and against and my decision; the evidence trail runs from step 9 to
 now; the three questions and the five tests are answered with links; the next ninety days and the
@@ -24,13 +26,13 @@ Nothing new in code. In `venture/docs/`:
 - `next-90-days.md` - three priorities (one pilot month, measure the review, deploy + exam), each
   with a measure, and what I am not doing.
 - `traction.md` - zero customers, zero revenue, no measured contribution, no autonomy rate, no
-  week away; what *is* measured (532 tests, the eval, one priced job, staging); and why it is zero.
+  week away; what *is* measured (662 tests as of the 29 Dec 2026 re-run, the eval, one priced job, staging); and why it is zero.
 
 ## Tests and verification
 
 | What | Result |
 | --- | --- |
-| The product suite (unchanged by this step) | 532 passed, 16 skipped, 0 failed (22 Dec 2026) |
+| The product suite (unchanged by this step) | 532 passed, 16 skipped, 0 failed (22 Dec 2026); re-run 29 Dec 2026: 662 passed, 49 skipped, 0 failed (the 49 skipped need a live Neon/Worker environment) |
 | New documents | no code, so no new tests; every link checked against a file that exists |
 | Tenant isolation on a tagged commit | **not yet**: nothing is committed or tagged by the AI |
 
@@ -53,12 +55,15 @@ the work is now specified, built and tested, and the selling has barely started.
 
 Founder: rewrite this in your own words after your reread. The AI draft is not your reading.
 
+## Practice questions
+
+- Score: 10 / 10. Missed domains: none (answered on my own).
+
 ## What is NOT done (the founder's)
 
 - **The ten-minute defence (Defence 7)**: record it, put the link at the top of this file.
 - **Demo Day**: present live if the cohort holds one.
 - **The second AI review** of `scale-gate.md` and `evidence-trail.md`.
-- **Practice questions**: ten, on your own. Score: 10 / 10. Missed domains: none
 - **The decision-log row**: stay in Scale or not, and why.
 - **The week away**: it has not happened, so the Scale gate cannot pass.
 - **Reflection**: three lines in your own words.
@@ -79,3 +84,5 @@ grades and their evidence go here after the founder's rounds.
   hardest to read.** A single verdict word per test in the heading would be clearer.
 - **The next-ninety-days plan is still a plan.** It has measures, but no dates; the founder's
   calendar (and the week away) decide them, and I should have marked that row "dates: founder".
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

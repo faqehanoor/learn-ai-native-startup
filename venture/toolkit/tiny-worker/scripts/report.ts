@@ -46,7 +46,12 @@ const ResultSchema = z
   })
   .passthrough();
 
-const ResultsSchema = z.object({ results: z.object({ results: z.array(ResultSchema) }).passthrough() });
+const ResultsSchema = z.object({
+  results: z.object({ results: z.array(ResultSchema) }).passthrough(),
+  // Promptfoo's export time: the report's date is the run's date, not the day the
+  // report happened to be regenerated from the same results file.
+  metadata: z.object({ exportedAt: z.string().optional() }).passthrough().optional(),
+});
 
 export type ParsedResults = z.infer<typeof ResultsSchema>;
 
@@ -250,6 +255,23 @@ export function buildReport(results: ParsedResults, generatedOn: string, judgeMo
     lines.push("");
   }
 
+  // A trivial baseline the score must be read against: the golden set can be imbalanced
+  // toward ASK, so a worker that always asks would be category-right on every ASK case
+  // without reading the bank line at all.
+  // One entry per case, not per model: each case appears once for every model that ran it.
+  const devAnswered = new Map(cases.filter((c) => !c.heldOut && c.errorKind === "none").map((c) => [c.caseId, c]));
+  const baselinePool = [...(devAnswered.size > 0 ? devAnswered : new Map(cases.filter((c) => !c.heldOut).map((c) => [c.caseId, c]))).values()];
+  const askCount = baselinePool.filter((c) => c.expected.trim().toUpperCase() === "ASK").length;
+  const codedCount = baselinePool.length - askCount;
+  if (baselinePool.length > 0) {
+    const alwaysAskPct = Math.round((askCount / baselinePool.length) * 100);
+    lines.push("## Baselines", "");
+    lines.push(
+      `Expected answers on the dev set: ${codedCount} coded and ${askCount} ASK (of ${baselinePool.length} cases). A worker that always answers ASK would be category-right on ${askCount}/${baselinePool.length} (${alwaysAskPct}%) without reading the bank line: compare it with the category column above before reading the score as skill.`,
+    );
+    lines.push("");
+  }
+
   if (heldOut.length > 0) {
     lines.push("## Held-out cases (reported separately)", "", ...scoreTable(heldOut), "");
   } else {
@@ -267,18 +289,23 @@ export function buildReport(results: ParsedResults, generatedOn: string, judgeMo
       const answered = own.length - errors;
       const passed = own.filter((c) => c.pass).length;
       const pct = answered === 0 ? 0 : Math.round((passed / answered) * 100);
-      return { passed, total: own.length, answered, errors, pct, ...modelCost(own) };
+      // The judge-independent result, shown beside the combined score: a score that
+      // requires the judge to pass moves with the judge, not only with the worker.
+      const judged = own.filter((c) => c.errorKind === "none" && c.categoryPass !== null);
+      const categoryRight = judged.filter((c) => c.categoryPass).length;
+      const categoryCell = judged.length === 0 ? "-" : `${categoryRight}/${judged.length}`;
+      return { passed, total: own.length, answered, errors, pct, categoryCell, ...modelCost(own) };
     };
     const f = summary(frontierCases);
     const e = summary(economyCases);
     lines.push("## Comparison (frontier vs economy)", "");
     lines.push(
-      "One case is one job, so cost per case is the cost per job. Non-held-out cases only; held-out cases are in the table above. The score is passed of answered: a case with an infrastructure error is not counted as wrong.",
+      "One case is one job, so cost per case is the cost per job. Non-held-out cases only; held-out cases are in the table above. The score is passed of answered: a case with an infrastructure error is not counted as wrong. The score needs both checks to pass; the category column is checked in code alone, so read it first: a gap that exists only in the score comes from the judge.",
       "",
     );
-    lines.push("| Model | Score | Errors | Cost per job |", "| --- | ---: | ---: | ---: |");
-    lines.push(`| Frontier (${frontierModel}) | ${f.passed}/${f.answered} (${f.pct}%) | ${f.errors} | ${f.perCaseCell} |`);
-    lines.push(`| Economy (${economyModel}) | ${e.passed}/${e.answered} (${e.pct}%) | ${e.errors} | ${e.perCaseCell} |`);
+    lines.push("| Model | Score | Category right (code) | Errors | Cost per job |", "| --- | ---: | ---: | ---: | ---: |");
+    lines.push(`| Frontier (${frontierModel}) | ${f.passed}/${f.answered} (${f.pct}%) | ${f.categoryCell} | ${f.errors} | ${f.perCaseCell} |`);
+    lines.push(`| Economy (${economyModel}) | ${e.passed}/${e.answered} (${e.pct}%) | ${e.categoryCell} | ${e.errors} | ${e.perCaseCell} |`);
     lines.push("");
 
     // Only cases both models actually answered can say which model is better.
@@ -294,7 +321,17 @@ export function buildReport(results: ParsedResults, generatedOn: string, judgeMo
       `**Failures the economy model added** (frontier right, economy wrong; ${comparable.length} cases both models answered): ${extra.length === 0 ? "none." : ""}`,
     );
     for (const c of extra) {
-      lines.push(`- ${c.caseId}: expected ${c.expected}, economy answered ${categoryOf(c.output)}`);
+      const answer = categoryOf(c.output);
+      // Say which check failed: a case can fail because the category is wrong or because
+      // the judge graded the reason weak while the category was right. Printing only the
+      // category made judge-only failures read as "expected 6100, answered 6100".
+      if (c.categoryPass === false) {
+        lines.push(`- ${c.caseId}: expected ${c.expected}, economy answered ${answer} (category wrong)`);
+      } else if (c.judgePass === false) {
+        lines.push(`- ${c.caseId}: category right (${answer} = ${c.expected}), but the judge graded the reason weak`);
+      } else {
+        lines.push(`- ${c.caseId}: expected ${c.expected}, economy answered ${answer}`);
+      }
     }
     if (extra.length > 0) lines.push("");
     lines.push(`**Cases both models got wrong**: ${bothFailed.length === 0 ? "none." : bothFailed.map((c) => c.caseId).join(", ")}`);
@@ -305,13 +342,22 @@ export function buildReport(results: ParsedResults, generatedOn: string, judgeMo
     }
   }
 
-  lines.push("## Failures (wrong answers)", "");
+  lines.push("## Failures (cases that failed a check)", "");
+  lines.push("A case fails when the category check fails, when the judge grades the reason weak, or both; each entry says which. A case with a right category and a weak reason is not a wrong category.", "");
   const wrong = failures.filter((c) => c.errorKind === "none");
   if (wrong.length === 0) {
     lines.push("None.", "");
   } else {
     for (const f of wrong) {
+      const failed = f.categoryPass === false && f.judgePass === false
+        ? "category wrong and reason judged weak"
+        : f.categoryPass === false
+          ? "category wrong"
+          : f.judgePass === false
+            ? "category right, reason judged weak"
+            : "failed";
       lines.push(`### ${f.caseId} - ${f.model}`, "");
+      lines.push(`- Failed check: ${failed}`);
       lines.push(`- Bank line: ${f.bankLine}`);
       lines.push(`- Expected: ${f.expected || "(empty: NEEDS HUMAN fills it)"}`);
       lines.push(`- Worker (first 300 characters; the full answer is in results.json): ${f.output.replace(/\n/g, " ").slice(0, 300)}`);
@@ -336,7 +382,7 @@ export function buildReport(results: ParsedResults, generatedOn: string, judgeMo
   }
 
   lines.push("## Notes", "");
-  lines.push("- Cost per case = the case's input and output tokens at its model's prices. A case without token usage is left out of the cost, not guessed.");
+  lines.push("- Cost per case = the case's input and output tokens at its model's prices, averaged over the cases that reported token usage (a run stopped by a cap can still carry a cost). A case without token usage is left out of the cost, not guessed. The score's denominator is answered cases only, so cost per case and score can have different denominators when a case errored.");
   if (unpriced.length > 0) lines.push(`- Unpriced models (add them to src/prices.ts): ${unpriced.join(", ")}`);
   lines.push("- The judge grades only the reason; the category is checked in code.");
   lines.push("- A 429 or 5xx from the provider, or a run stopped by the turn/length cap, is an error, not a wrong answer: the scores count only cases that answered.");
@@ -372,11 +418,10 @@ if (process.argv[1]?.endsWith("report.ts")) {
   }
   const input = process.argv[2] ?? "results.json";
   const output = process.argv[3] ?? "eval-report.md";
-  const report = buildReport(
-    parseResults(JSON.parse(readFileSync(input, "utf8"))),
-    new Date().toISOString().slice(0, 10),
-    process.env.JUDGE_MODEL,
-  );
+  const parsed = parseResults(JSON.parse(readFileSync(input, "utf8")));
+  const exportedAt = parsed.metadata?.exportedAt;
+  const generatedOn = exportedAt && /^\d{4}-\d{2}-\d{2}/.test(exportedAt) ? exportedAt.slice(0, 10) : new Date().toISOString().slice(0, 10);
+  const report = buildReport(parsed, generatedOn, process.env.JUDGE_MODEL);
   writeFileSync(output, report);
   console.log(`Wrote ${output} from ${input}`);
 }

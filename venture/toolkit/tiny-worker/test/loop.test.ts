@@ -77,4 +77,40 @@ describe("the tiny worker loop", () => {
     expect(result.stopReason).toBe("dollar_cap");
     expect(result.trace).toHaveLength(1);
   });
+
+  it("hands a thrown tool error back to the model as a tool result instead of ending the run", async () => {
+    const toolCall: Reply = {
+      stop_reason: "tool_use",
+      content: [{ type: "tool_use", id: "toolu_1", name: "lookupCategories", input: { business: "Sunrise Bakery" } }],
+      usage: { input_tokens: 100, output_tokens: 10 },
+    };
+    const answer: Reply = {
+      stop_reason: "end_turn",
+      content: [{ type: "text", text: '{"category":"ASK","reason":"The chart lookup failed."}' }],
+      usage: { input_tokens: 120, output_tokens: 20 },
+    };
+    const seen: unknown[] = [];
+    const result = await runWorker({
+      model: async ({ messages }) => {
+        // Snapshot the conversation: the loop keeps mutating the same array after the call.
+        seen.push(structuredClone(messages));
+        return seen.length === 1 ? toolCall : answer;
+      },
+      modelId: MODEL,
+      system: SYSTEM_PROMPT,
+      messages: [{ role: "user", content: DEFAULT_TASK }],
+      tools: [lookupCategoriesSchema],
+      runTool: () => {
+        throw new Error("chart not found");
+      },
+    });
+
+    expect(result.stopReason).toBe("end_turn");
+    expect(result.trace).toHaveLength(2);
+    // The second call saw the tool's error as its result, so the model could still answer.
+    const secondCallMessages = seen[1] as Array<{ role: string; content: unknown }>;
+    const toolResult = secondCallMessages.at(-1);
+    expect(toolResult?.role).toBe("user");
+    expect(JSON.stringify(toolResult?.content)).toContain("chart not found");
+  });
 });

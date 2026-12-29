@@ -39,3 +39,5 @@ Missed: none
 - The tracker and `venture/evidence/interviews/` hold 11 real interviews (INT-01–INT-11), including INT-11 (21 Dec 2026). **Founder confirmed on 24 Dec 2026:** all provided interviews (INT-01 to INT-11, including INT-04, INT-09 and INT-10) are real.
 - Current counts/writing were reconciled on 24 Dec 2026 to use "11 real interviews (INT-01–INT-11), founder-confirmed real on 24 Dec 2026" where current counts are stated. Historical Gilsdorf round notes were left as they were written at the time.
 - Synthesis 2 now includes INT-11. The founder should still review the wording and confirm the idea-gate decision in `venture/docs/idea-gate.md`.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

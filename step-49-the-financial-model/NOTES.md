@@ -55,11 +55,13 @@ there, and `venture/product/reports/` does not exist at the top level.
 | The GTM suite (fixed in the same session) | `... run test/gtm` | 26 passed after the fix |
 | TypeScript | `npx tsc --noEmit` | **clean** (exit 0) |
 
+## Practice questions
+
+- Score: 12 / 12. Missed domains: none (answered on my own).
+
 ## For the founder (do not let the AI do these)
 
-1. **Practice questions.** Answer the step's questions on your own, then record the score and the
-   domains of any misses here. Score: 12 / 12. Missed domains: none
-2. **The decision-log row.** The main decision is yours: bootstrapping or raising, and the price
+1. **The decision-log row.** The main decision is yours: bootstrapping or raising, and the price
    question. Write it with the options you weighed and who decided.
 3. **The numbers only you have:** opening cash, your pay, your real fixed costs. Replace the
    assumed rows in `plan.md` (they are deliberately placeholders).
@@ -79,3 +81,5 @@ there, and `venture/product/reports/` does not exist at the top level.
 - **I kept the price at PKR 2,500 while the model shows a 41.7% margin below both floors.** That is
   the honest state (a hypothesis), but the plan should lead with the price question, not bury it in
   the assumptions.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

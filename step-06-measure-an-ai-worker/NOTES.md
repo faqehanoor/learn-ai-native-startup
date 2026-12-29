@@ -1,6 +1,7 @@
 # Step 06: Measure an AI Worker
 
 **Defence 1 (recorded 22 Dec 2026):** https://youtu.be/guANAUxz_Cg
+**Combined defence video (founder-provided, for all defences):** https://youtu.be/C5v9IWyevy4
 
 **Done when (drafted with my AI, confirm it is yours):** the twenty-case golden set exists with my expert's answers, the Promptfoo eval runs the worker on two models, checks the category in code and the reason with a judge, writes `eval-report.md` with the score, the failures and the cost per case, the held-out score is reported separately, and I have chosen which model to use - all backed by Defence 1.
 
@@ -139,3 +140,5 @@ If I did this step again, I would check a provider's free-tier daily quota befor
 - What was hard and how I got past it: the first real eval came back half errors and half real misses. Every frontier call returned HTTP 400 with an unknown cause, and every economy miss was an ASK line the model forced into a chart code. I kept the failed results as evidence, swapped the frontier tier for a model that answered a probe, and fixed the report script, which crashed on errored rows whose grading result is null.
 - What I will learn next on my own: how a human expert grades the judge's reasons, and how to re-run the held-out cases after a golden answer changes (C04 changed on 21 Dec, so the held-out score must be refreshed before Defence 1).
 - What I would do differently: check a provider's free-tier daily quota before starting a 40-call run (two premium Gemini models ran out mid-run), and run the judge in the same pass from the start instead of planning it as a second pass.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

@@ -2,7 +2,7 @@
 
 **Audience:** Pilot partner (independent retail shop owner-manager) / accounting-practice partner. Also usable as an early pre-seed conversation pack, but not a fundraising claim.  
 **Date:** 2026-12-29  
-**Founder:** Faqeha Noor (see `venture/founder-bio.md`)  
+**Founder:** the founder (name kept out of the repo; see `venture/founder-bio.md`)  
 **Rule:** Every claim below links to a file in `venture/docs/` or `venture/evidence/`. Unsupported claims were removed.
 
 ## 1) Problem
@@ -27,7 +27,7 @@
 
 - **What it is:** Ledger Desk is an AI-assisted bookkeeping service/product concept for independent retail owner-managers: AI prepares the monthly close package; a qualified human reviews before delivery; owner approves/corrects. Evidence: `venture/CLAUDE.md`, `venture/docs/vertical-decision.md`, `venture/docs/first-price.md`.
 - **Product shape (Universal AI Application):** One core, two faces (standalone worker + MCP connector/app surfaces) with governed records/door; five-test status is partly passed (honest). Evidence: `venture/docs/universal-ai-application.md`, `venture/docs/three-questions.md`.
-- **Current build evidence (not customer traction):** Product tests recorded as 532 passed / 16 skipped / 0 failed (2026-12-22 snapshot) and staging deployment recorded. Evidence: `venture/docs/traction.md`.
+- **Current build evidence (not customer traction):** Product tests recorded as 711 passed / 0 failed (2026-12-30, Neon configured; 87 files passed) and staging/live smoke-check recorded. Previous run without Neon: 662 passed / 49 skipped (2026-12-29). Evidence: `venture/docs/traction.md`.
 - **Safety/control claim (limited):** The design requires human review/approval; uncertain entries flagged; no professional approval claimed until qualified review happens. Evidence: `venture/docs/first-price.md`, `venture/docs/vertical-decision.md`, `venture/docs/contract-of-success.md`.
 
 ## 4) Numbers (contribution, price, CAC, LTV, payback, runway)
@@ -55,7 +55,7 @@
 
 ## 6) Team
 
-- **Founder:** Faqeha Noor, agentic AI engineer; solo founder. Evidence: `venture/founder-bio.md`, `venture/docs/founders.md`.
+- **Founder:** the founder, agentic AI engineer; solo founder. Evidence: `venture/founder-bio.md`, `venture/docs/founders.md`.
 - **Working pattern:** ~10 hours/week; AI co-founder/developer used for building; founder decides/approves. Evidence: `venture/docs/founders.md`, `venture/CLAUDE.md`.
 - **Gap:** No committed qualified accountant/domain reviewer yet (named route exists, commitment not secured). Evidence: `venture/docs/founders.md`, `venture/docs/vertical-decision.md`, `venture/docs/first-price.md`.
 
@@ -80,7 +80,7 @@ Evidence basis for ask/terms: `venture/docs/contract-of-success.md`, `venture/do
 | Price PKR 2,500 is hypothesis | `venture/docs/first-price.md`, `venture/docs/finance/plan.md` | Supported |
 | Contribution/margin are model estimates | `venture/docs/first-price.md`, `venture/docs/unit-economics.md`, `venture/docs/finance/plan.md` | Supported |
 | CAC/LTV/payback/runway unknown | `venture/docs/unit-economics.md`, `venture/docs/finance/plan.md` | Supported |
-| Product/test snapshot 532 passed | `venture/docs/traction.md` | Supported (snapshot) |
+| Product/test snapshot 711 passed (Neon configured) | `venture/docs/traction.md` | Supported (snapshot) |
 | No committed accountant reviewer yet | `venture/docs/founders.md`, `venture/docs/vertical-decision.md` | Supported |
 
 ## Self-review (3 rounds)

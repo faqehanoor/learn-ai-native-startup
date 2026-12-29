@@ -19,6 +19,12 @@
 - Booking decision: not yet graded
 - Overall: not yet graded
 
+## Practice questions
+
+- No separate step practice-question set (exam-prep step). Practice done through timed Mock A and Mock B (Part I, Domains 1–8).
+- Mock A: 105/105 (100%), 180 min (20 Dec 2026) — recorded in `work/sittings.md`, misses in `work/missed-a.md`.
+- Mock B: 105/105 (100%), 110 min (25 Dec 2026) — recorded in `work/sittings.md`, misses in `work/missed-b.md`.
+
 ## Hours spent
 
 - 6.8 hours
@@ -28,3 +34,5 @@
 1. I learned that strong Part I mock results do not show I am ready for the whole exam, because Domain 9 is not covered in them.
 2. The hard part was objective 7.3: my funnel answer was weak twice. I kept it marked as improving, even after meeting the bar on the examiner answers.
 3. Next, I will learn Domain 9 through Part II, starting with how an ambient worker acts only once per event.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

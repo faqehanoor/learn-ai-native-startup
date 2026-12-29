@@ -30,3 +30,5 @@ If I did this step again, I would log the channel in the decision log before ask
 1. I learned that customer acquisition needs a repeatable process rather than random marketing activities. Choosing one channel, testing hypotheses, measuring the funnel, and tracking CAC can help identify what actually works.
 2. The difficult part was understanding how to choose a channel and measure its performance. I understood that every experiment should have a clear hypothesis and measurable outcome.
 3. I will explore marketing funnels, customer acquisition experiments, conversion rates, and channel performance measurement.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

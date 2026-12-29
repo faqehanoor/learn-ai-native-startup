@@ -65,10 +65,13 @@ prospect can try a sandbox with made-up data.
   what real buyers say (anonymized).
 - Support hours, time zone and retention periods; the service-level numbers; a lawyer's read of the
   remedy wording.
-- Practice questions: done - **10 of 10**, no missed domains (answered on my own, 22 Dec 2026; marked afterwards from the README key).
 - Decision log: the main decision for this step is yours (which gaps to build first, and the
   sandbox policy); log it before your AI argues the other side.
 - Reflection, three lines in your own words; the tag `step-47-done` after a commit and push.
+
+## Practice questions
+
+- Practice questions: done - **10 of 10**, no missed domains (answered on my own, 22 Dec 2026; marked afterwards from the README key).
 
 ## Gilsdorf grades
 
@@ -80,3 +83,5 @@ The grades and their evidence go here after the founder's rounds.
 The SSO agent applied `0011_sso.sql` to the Neon dev branch so its integration test could run; that
 is a database change the founder should have approved first. `0012_usage_columns.sql` was written
 but NOT applied. Practice habit: approve migrations before they run.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

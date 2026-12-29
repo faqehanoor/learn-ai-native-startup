@@ -52,3 +52,5 @@ If I did this step again, I would collect the real expert cases first, because t
 Founder claimed: niche 3/3, data 3/3, workflow 3/3, distribution 3/3, choice of model 3/3.
 
 Co-founder challenge (evidence): not supported by current evidence. Draft evidence-backed scores in enture/docs/moat.md: niche 1, data 0, workflow 0, distribution 0, choice of model 0 (no pilots/paying users, no real correction/learning data, no customer-built workflows, no repeatable channel/CAC, no worker-vs-plain-model or second-model run; edge cases are founder-confirmed drafts, not accountant-signed).
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

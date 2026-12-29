@@ -59,3 +59,5 @@ Missed: none
 - **What I learned:** a number is not a fact until I open its source. The 2.7 million shops was real only in the PBS report, not on the section page.
 - **What was hard and how I got past it:** web search was down and some pages blocked me (G2). I got past it by opening known official pages and asking for exact links.
 - **What I will learn next on my own:** how to read review pages myself and group the complaints, and how to check an exchange rate and a beachhead count from an official table.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

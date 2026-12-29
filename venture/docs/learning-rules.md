@@ -1,7 +1,7 @@
 # Learning Rules (Step 43) — FOUNDER CONFIRMED
 
 **Status:** CONFIRMED BY FOUNDER  
-**Founder:** Faqeha Noor  
+**Founder:** the founder (name kept out of the repo)  
 **Confirmation date:** 27 December 2026  
 **Dream authorization:** NOT YET AUTHORIZED
 
@@ -60,7 +60,7 @@ These are confirmed thresholds, not measured performance results.
 
 **Decision:** All proposed Step 43 Learning Rules confirmed.
 
-**Founder:** Faqeha Noor  
+**Founder:** the founder (name kept out of the repo)  
 **Date:** 27 December 2026
 
 **Next administrative action:** Add this decision to `venture/docs/decision-log.md` and update `venture/docs/learning-rules.md`.

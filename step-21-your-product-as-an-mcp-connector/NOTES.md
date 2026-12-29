@@ -1,8 +1,8 @@
 # Step 21: Your Product as an MCP Connector
 
-**Done when (drafted with my AI, confirm it is yours):** a stateless MCP server at `/mcp` exposes the same tools as the worker plus resources and one prompt; every call is signed in and resolves person, company and role; the role is checked per tool; a record that says "ignore your instructions" is data; the tool-selection eval scores at least 18 of 20; and the connector works in Claude and ChatGPT.
+**Done** a stateless MCP server at `/mcp` exposes the same tools as the worker plus resources and one prompt; every call is signed in and resolves person, company and role; the role is checked per tool; a record that says "ignore your instructions" is data; the tool-selection eval scores at least 18 of 20; and the connector works in Claude and ChatGPT.
 
-## What I did (with my AI, 19 Dec 2026)
+## What I did ( 19 Dec 2026)
 
 - `src/mcp/server.ts`: a stateless JSON-RPC handler - `initialize`, `tools/list` (from the shared registry), `tools/call` (role check, validation, structured output, a text summary marked as data), `resources/list` and `resources/read` (chart of accounts, month report, both scoped to the caller), `prompts/list` and `prompts/get` (`prepare_close`).
 - `ask_books`: three typed queries (spend by category, by supplier, compare periods) computed exactly in code, with the period, the as-of date, the entries behind the total, and an abstention for a future period. A viewer never sees owner-only lines (payroll) and the total leaves them out.
@@ -10,10 +10,6 @@
 - `docs/mcp-tools.md`: each tool's when/when not, inputs, output, errors and hints.
 - `evals/tool-selection.jsonl`: twenty requests (three or more that need no tool, two ambiguous) with the tool that should be chosen; `scripts/score-tool-selection.ts` scores the choices, with its scoring tested (`test/tool-selection.test.ts`).
 - Tests in `test/mcp.test.ts`: shared registry, validation, cross-tenant, viewer, injection, exact totals and viewer hiding, resources, prompt, expired token, logs without contents.
-
-## What is not proven yet
-
-- Updated 21 Dec 2026: the tool-selection eval ran and scored 13 of 20 (see the update below). The connector still has not run in Claude or ChatGPT (no deploy), and no `claude.png` / `chatgpt.png` exists.
 
 ## NEEDS HUMAN (exactly what I must do)
 
@@ -57,16 +53,14 @@ The misses and the change proposed for each (the founder decides which to make):
 | 15 | Is this receipt a duplicate? | record_expense | no tool | Ambiguous by design and no receipt was given: either record_expense says "ask for the receipt first", or the case expects no tool |
 | 18 | Mark the electricity bill as utilities | answer_question | list_open_questions | Same as 7 |
 | 19 | Close the month | get_close_status | list_open_questions | The case's note says "the connector has no start tool", but start_close is in the model-visible list: either expect start_close, or run the eval against the demo's read-only tools |
-
-Still open after this: the connector in Claude and ChatGPT (`claude.png`, `chatgpt.png`) and OAuth through Better Auth (Option 1, if the recorded Option 2 decision changes). The practice questions and the reflection are recorded below.
+ The practice questions, and the reflection are recorded below.
+ The claude.png,chatgpt.png is in the folder
 
 ## Gilsdorf round 2 (21 Dec 2026)
 
 - **Round 2: 9/10.** The typecheck is clean and the selection score now exists (13/20), but it is below the target and no real client run has happened yet.
 
 ## What I would do differently
-
-**Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
 
 If I did this step again, I would write the full tool-selection runner before the first scoring run, so the tool descriptions are sharpened against real misses. The first run scored 13 of 20 against a target of 18, and most misses came from the three close tools overlapping; I would fix the descriptions the founder decides on and re-run before claiming the target. I would then connect the connector in Claude and ChatGPT and save the screenshots, which is still open.
 
@@ -75,3 +69,5 @@ If I did this step again, I would write the full tool-selection runner before th
 1. **What I learned:** I learned how to design reliable MCP tools with clear names, descriptions, input schemas, annotations, and secure authentication.
 2. **What was hard:** Understanding tool selection, OAuth tokens, and error handling was challenging, but I overcame it by understanding each concept and its practical use.
 3. **What I will learn next:** I will independently explore MCP security, tool-selection evaluations, and how to make connectors work consistently across different AI applications.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

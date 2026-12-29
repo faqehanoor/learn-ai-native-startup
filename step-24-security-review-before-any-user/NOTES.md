@@ -1,5 +1,7 @@
 # Step 24: Security Review Before Any User
 
+Defence 3 link (founder-provided, used as combined defence video): https://youtu.be/C5v9IWyevy4
+
 **Done when (drafted with my AI, confirm it is yours):** `security-review.md` has a threat model covering the messaging channel, findings in all five areas each fixed with a test or accepted in writing with a date, a Promptfoo red-team run against staging recorded as findings and passing on the fixed product, a person's review of sign-in, secrets and data handling, and `privacy-notice.md` and `pilot-terms.md` written with the lawyer note; Defence 3 recorded.
 
 ## What I did (with my AI, 20 Dec 2026)
@@ -53,3 +55,5 @@ If I did this step again, I would run the red-team config against staging before
 1. I learned how to review an AI application's security using threat models, AI reviews, human checks, least privilege, and automated red-team testing.
 2. The hardest part was understanding how to identify security risks and decide whether to fix or formally accept them. I got past it by connecting each risk with the correct defence and verification test.
 3. Next, I will independently explore Promptfoo, practical threat modelling, and continuous security testing to make AI applications safer.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

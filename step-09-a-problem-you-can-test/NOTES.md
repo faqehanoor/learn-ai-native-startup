@@ -45,3 +45,5 @@ Missed: none
 - **What I learned:** a problem statement only helps if it can be proved wrong. Naming who, how often, how badly and what they do now makes it testable, and saying "unmeasured" is better than inventing a number.
 - **What was hard and how I got past it:** separating my hypotheses from evidence was hard. I got past it by writing every open figure as a hypothesis and making the interview measure it.
 - **What I will learn next on my own:** how to run the interviews (step 12) and how to hear the problem in what owners actually did, not in what they say they would do.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

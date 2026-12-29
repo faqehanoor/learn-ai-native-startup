@@ -44,3 +44,5 @@ If I did this step again, I would time one real review and get a real accountant
 - What I learned: a price is a hypothesis, and the cost model shows which line decides it - review was 96% of the cost, so the margin lives or dies on review minutes and the reviewer's fee, not on model tokens.
 - What was hard and how I got past it: the anchor. I first priced from a guess (PKR 2,500); when the interviews showed owners paying 12,000-15,000, the easy move was to raise it, but I kept 2,500 as a test with an owner, because two quotes are not a decision.
 - What I will learn next on my own: measure one real review (its minutes and the accountant's fee) in step 14, and ask an owner what they think of the price.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

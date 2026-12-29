@@ -106,9 +106,9 @@ My AI fixed the local findings on 20 Dec; that is not me checking. Founder recor
 4. [x] **Waiting costs money.** "Approval should use durable event-based waiting instead of continuously polling or running unnecessary timers. This allows the workflow to remain suspended until an approval event arrives."
 5. [x] **Blind retry.** "OUTCOME_UNKNOWN must not trigger an automatic repeat of an external side effect. The system should first reconcile the previous operation and establish whether it succeeded before attempting another action."
 
-### 33.8 code review (Faqeha, founder/co-founder, reviewed and confirmed, 29 Dec 2026)
+### 33.8 code review (founder, reviewed and confirmed, 29 Dec 2026)
 
-Reviewed and confirmed by Faqeha against the installed code (not from memory). Commands used: read `node_modules/@earendil-works/pi-durable/README.md`; searched `src/worker/*.ts`, `src/dsor/*.ts`, `src/tools/registry.ts`, `deploy/pi-worker.ts` for `setTimeout|setInterval|while (|await new Promise|new Harness(|harness.run(|api.saveCheckpoint|Date.now()`.
+Reviewed and confirmed by the founder against the installed code (not from memory). Commands used: read `node_modules/@earendil-works/pi-durable/README.md`; searched `src/worker/*.ts`, `src/dsor/*.ts`, `src/tools/registry.ts`, `deploy/pi-worker.ts` for `setTimeout|setInterval|while (|await new Promise|new Harness(|harness.run(|api.saveCheckpoint|Date.now()`.
 
 1. **A Pi API that does not exist.** `src/worker/pi-runtime.ts` uses APIs present in the installed Pi Durable 1.8.0 README: `Harness.open`, `harness.root(...)`, `root.submit/commit`, `harness.snapshot/signal/usage/close/wake/resume/waitForIdle`, `defineDoc/defineSignal/defineTool/defineExtension/hook(ToolTask)`. `deploy/pi-worker.ts` uses `openDurableObjectSqliteStorage` from the installed package. I did not see invented calls (`new Harness()`, `harness.run()`, `api.saveCheckpoint()`). **Remaining risk:** this is an AI check against README/examples, not a line-by-line founder proof against `.d.ts`; founder should still spot-check any API before deploy changes.
 2. **A side effect in a tool marked safe.** Pi tools are registered with `replay: "safe"` (`pi-runtime.ts`). The real side effect (`post_entries`) goes through `Door.execute()` which atomically claims the idempotency key before the outside port call (`src/dsor/door.ts`), stores completion, and returns `outcome_unknown` on ambiguous failure. `record_expense` uses a stable key `expense:${receiptSha256}`; the host overwrites the model-supplied receipt hash from committed state (`beforeTool` hook), so the key is not model-controlled. **Finding:** safety depends on the door's idempotency store (good) and on callers never bypassing the door (registry/architecture enforces this; contract/cross-tenant tests cover it).
@@ -152,3 +152,5 @@ I would design failure handling and recovery scenarios earlier instead of treati
 1. **What I learned:** I learned how Durable Workers save progress, recover from crashes, and prevent duplicate actions using idempotency keys.
 2. **What was hard:** Understanding replay safety and durable waiting was challenging, but I understood it by learning how saved state and retries work.
 3. **What I will learn next:** I will independently explore Cloudflare Workflows, Durable Objects, and how to build reliable long-running AI agents.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

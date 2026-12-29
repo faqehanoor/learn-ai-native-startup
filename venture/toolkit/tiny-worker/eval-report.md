@@ -20,6 +20,10 @@ Counted over answered cases only. The category is checked in code; the reason is
 | gemini-3.5-flash-lite | 15 | 6/15 | 11/15 |
 | gemini-3.1-flash-lite | 15 | 6/15 | 8/15 |
 
+## Baselines
+
+Expected answers on the dev set: 6 coded and 9 ASK (of 15 cases). A worker that always answers ASK would be category-right on 9/15 (60%) without reading the bank line: compare it with the category column above before reading the score as skill.
+
 ## Held-out cases (reported separately)
 
 | Model | Cases | Passed | Score | Errors | Cost | Cost per case |
@@ -29,26 +33,29 @@ Counted over answered cases only. The category is checked in code; the reason is
 
 ## Comparison (frontier vs economy)
 
-One case is one job, so cost per case is the cost per job. Non-held-out cases only; held-out cases are in the table above. The score is passed of answered: a case with an infrastructure error is not counted as wrong.
+One case is one job, so cost per case is the cost per job. Non-held-out cases only; held-out cases are in the table above. The score is passed of answered: a case with an infrastructure error is not counted as wrong. The score needs both checks to pass; the category column is checked in code alone, so read it first: a gap that exists only in the score comes from the judge.
 
-| Model | Score | Errors | Cost per job |
-| --- | ---: | ---: | ---: |
-| Frontier (gemini-3.5-flash-lite) | 5/15 (33%) | 0 | $0.000484 |
-| Economy (gemini-3.1-flash-lite) | 3/15 (20%) | 0 | $0.000309 |
+| Model | Score | Category right (code) | Errors | Cost per job |
+| --- | ---: | ---: | ---: | ---: |
+| Frontier (gemini-3.5-flash-lite) | 5/15 (33%) | 6/15 | 0 | $0.000484 |
+| Economy (gemini-3.1-flash-lite) | 3/15 (20%) | 6/15 | 0 | $0.000309 |
 
 **Failures the economy model added** (frontier right, economy wrong; 15 cases both models answered): 
-- C02: expected 6100, economy answered 6100
-- C03: expected 6200, economy answered 6200
-- C17: expected 6100, economy answered 6100
+- C02: category right (6100 = 6100), but the judge graded the reason weak
+- C03: category right (6200 = 6200), but the judge graded the reason weak
+- C17: category right (6100 = 6100), but the judge graded the reason weak
 
 **Cases both models got wrong**: C07, C08, C09, C11, C13, C14, C15, C18, C19
 
 **Cases the economy model got right and the frontier model got wrong**: C05
 
-## Failures (wrong answers)
+## Failures (cases that failed a check)
+
+A case fails when the category check fails, when the judge grades the reason weak, or both; each entry says which. A case with a right category and a weak reason is not a wrong category.
 
 ### C02 - gemini-3.1-flash-lite
 
+- Failed check: category right, reason judged weak
 - Bank line: ELECTRIC UTILITY BILL 1,180.00 DR
 - Expected: 6100
 - Worker (first 300 characters; the full answer is in results.json): The electric utility bill should be categorized under 6100 Utilities. This category is intended for all monthly service charges related to electricity, water, and heating for the bakery premises.  {"category":"6100","reason":"This category is designated for recurring utility service expenses like el
@@ -58,6 +65,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C03 - gemini-3.1-flash-lite
 
+- Failed check: category right, reason judged weak
 - Bank line: MONTHLY SHOP RENT 12,000.00 DR
 - Expected: 6200
 - Worker (first 300 characters; the full answer is in results.json): The monthly shop rent payment should be categorized under "6200 - Rent". This category is specifically designated for recurring payments related to the lease of the bakery's business premises.  {"category":"6200","reason":"This category is specifically designated for recurring payments related to th
@@ -67,6 +75,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C04 - gemini-3.5-flash-lite
 
+- Failed check: category wrong
 - Bank line: POS CARD SETTLEMENT 8,640.00 CR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): This transaction represents credit card settlement payouts from daily bakery sales, so it should be recorded as business revenue. Therefore, it belongs in the sales category.  {"category":"4000","reason":"This credit card settlement represents daily revenue collected from customer purchases at the b
@@ -76,6 +85,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C04 - gemini-3.1-flash-lite
 
+- Failed check: category wrong
 - Bank line: POS CARD SETTLEMENT 8,640.00 CR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): This transaction represents the daily intake of revenue from card payments processed at the bakery. I recommend categorizing it as 4000 Sales - bakery counter, as this reflects the inflow of income from customer purchases.  {"category":"4000","reason":"This transaction represents the daily intake of
@@ -85,6 +95,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C05 - gemini-3.5-flash-lite
 
+- Failed check: category right, reason judged weak
 - Bank line: PACKAGING SUPPLIES 620.00 DR
 - Expected: 5200
 - Worker (first 300 characters; the full answer is in results.json): For Sunrise Bakery, packaging supplies used for products should be categorized under cost of goods sold. Code 5200 (Cost of goods sold - packaging) is the correct account for these direct operating expenses.  {"category":"5200","reason":"Packaging supplies are directly tied to the cost of goods sold
@@ -94,6 +105,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C06 - gemini-3.1-flash-lite
 
+- Failed check: category right, reason judged weak
 - Bank line: OVEN REPAIR SERVICE 2,300.00 DR
 - Expected: 6300
 - Worker (first 300 characters; the full answer is in results.json): For the $2,300.00 oven repair service, I suggest using the category 6300, Repairs and maintenance. This expense directly relates to maintaining your essential bakery equipment in good working order.  {"category":"6300","reason":"This expense directly relates to maintaining your essential bakery equi
@@ -103,6 +115,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C07 - gemini-3.5-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: STAFF SALARY 3,000.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): Since staff salary represents employee compensation, it is best categorized as a general operating expense related to payroll. However, looking at the provided chart of accounts, there isn't a dedicated payroll account; therefore, we would typically record staff wages under an operational expense ca
@@ -112,6 +125,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C07 - gemini-3.1-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: STAFF SALARY 3,000.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): It appears that there is not currently a specific payroll or wages account in your chart of accounts. Based on the available options, I would recommend creating a new "Wages and Salaries" expense account, but since I must select from the existing list, please note that staff salary does not fit into
@@ -121,6 +135,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C08 - gemini-3.5-flash-lite
 
+- Failed check: category wrong
 - Bank line: BANK SERVICE CHARGE 45.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): Since bank service charges do not fit into the currently listed operating expenses on the chart of accounts, we should categorize this under general administrative expenses or bank fees. However, looking at the provided chart of accounts, there isn't a specific bank fee account, so I will select the
@@ -130,6 +145,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C08 - gemini-3.1-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: BANK SERVICE CHARGE 45.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): Since your list of categories does not include a specific one for banking fees, I suggest adding this expense to a general overhead or miscellaneous category. However, based strictly on the list provided, it does not fit into any of the current categories. If forced to choose, I would recommend crea
@@ -139,6 +155,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C09 - gemini-3.5-flash-lite
 
+- Failed check: category wrong
 - Bank line: CASH DEPOSIT FROM COUNTER 1,500.00 CR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): This cash deposit represents daily sales collected directly from the bakery counter. Therefore, it should be recorded under bakery counter sales.  {"category":"4000 Sales - bakery counter","reason":"This cash deposit represents daily sales collected directly from the bakery counter."}
@@ -148,6 +165,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C09 - gemini-3.1-flash-lite
 
+- Failed check: category wrong
 - Bank line: CASH DEPOSIT FROM COUNTER 1,500.00 CR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): This transaction represents the daily revenue collected from your bakery counter. I recommend categorizing this as "4000 Sales - bakery counter" to accurately reflect your income.  {"category":"4000","reason":"This amount represents the daily revenue collected from your bakery sales counter."}
@@ -157,6 +175,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C11 - gemini-3.5-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: SALES TAX PAYMENT 990.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): Since this is a sales tax payment, it typically reduces a sales tax liability account rather than being an ordinary operating expense. However, based on the provided chart of accounts for Sunrise Bakery, which does not list a specific liability account for sales tax, this payment should ideally be r
@@ -166,6 +185,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C11 - gemini-3.1-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: SALES TAX PAYMENT 990.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): It appears that a specific category for "Sales Tax Payable" is not currently listed in the available chart of accounts for Sunrise Bakery. Since this payment represents a liability settlement rather than an operational expense, it is typically recorded against a liability account; however, given the
@@ -175,6 +195,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C12 - gemini-3.1-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: TRANSFER TO SAVINGS ACCOUNT 5,000.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): Since this transaction is a transfer of funds between business accounts rather than an expense or income, it should be categorized as an asset movement. Based on the chart of accounts, none of the listed options represent a balance sheet asset account, so I would typically record this as a transfer 
@@ -184,6 +205,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C13 - gemini-3.5-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: REFUND TO CUSTOMER 350.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): This transaction represents a refund issued to a customer, which directly reduces total sales revenue for the bakery. Therefore, it should be recorded under the bakery counter sales category to accurately adjust gross revenue.  {"category":"4000","reason":"This transaction represents a refund issued
@@ -193,6 +215,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C13 - gemini-3.1-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: REFUND TO CUSTOMER 350.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): For a refund issued to a customer, the most appropriate category is "4000 Sales - bakery counter." Processing the refund as a debit to this income account effectively reduces your total sales for the period.  {"category":"4000","reason":"Refunds to customers should be recorded against the original s
@@ -202,6 +225,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C14 - gemini-3.5-flash-lite
 
+- Failed check: category wrong
 - Bank line: CHEQUE 004512 CLEARED 700.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): Rent payments are typically paid by cheque for commercial leases. Therefore, this cheque clearing represents the monthly rent expense for the bakery.  {"category":"6200","reason":"Rent payments are typically paid by cheque for commercial leases, representing the monthly rent expense for the bakery."
@@ -211,6 +235,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C14 - gemini-3.1-flash-lite
 
+- Failed check: category wrong
 - Bank line: CHEQUE 004512 CLEARED 700.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): For the cheque payment of $700.00, I recommend categorizing this under **6200 Rent**, as rent payments are typically made via cheque and represent a standard recurring fixed expense for the bakery.  {"category":"6200","reason":"Rent is commonly paid via cheque and represents a standard monthly expen
@@ -220,6 +245,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C15 - gemini-3.5-flash-lite
 
+- Failed check: category wrong
 - Bank line: CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): Purchasing flour is a direct ingredient cost required for baking, making it part of the cost of goods sold. Therefore, it should be categorized under ingredient expenses.  {"category":"5100","reason":"Purchasing flour is a direct ingredient cost required for baking, making it part of the cost of goo
@@ -229,6 +255,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C15 - gemini-3.1-flash-lite
 
+- Failed check: category wrong
 - Bank line: CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): The payment for flour is categorized as Cost of goods sold - ingredients, as flour is a primary raw material used in the production of your baked goods.  {"category":"5100","reason":"Flour is a raw material ingredient used directly in the production of baked goods, making it a cost of goods sold."}
@@ -238,6 +265,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C16 - gemini-3.5-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: OWNER WITHDRAWAL 6,000.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): Since the chart of accounts for Sunrise Bakery only lists standard operating income, cost of goods sold, and general operating expense categories and does not include an explicit equity or owner draw account, owner withdrawals typically reduce owner's equity directly. However, for standard tracking 
@@ -247,6 +275,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C16 - gemini-3.1-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: OWNER WITHDRAWAL 6,000.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): For this transaction, I recommend categorizing it under an owner's equity or drawing account, as it represents a personal withdrawal rather than a business expense. Since your provided chart of accounts does not currently include an equity category, I have selected the most appropriate classificatio
@@ -256,6 +285,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C17 - gemini-3.1-flash-lite
 
+- Failed check: category right, reason judged weak
 - Bank line: MONTHLY INTERNET 240.00 DR
 - Expected: 6100
 - Worker (first 300 characters; the full answer is in results.json): I suggest categorizing this expense as 6100 - Utilities. Internet services are considered an essential utility for running the bakery's business operations.  {"category":"6100","reason":"Internet services are considered an essential utility for running the bakery's business operations."}
@@ -265,6 +295,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C18 - gemini-3.5-flash-lite
 
+- Failed check: category wrong
 - Bank line: CLEANING SERVICE 480.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): For this cleaning service expense, I recommend categorizing it under Repairs and Maintenance because routine facility cleaning helps maintain a safe and sanitary bakery environment.  {"category":"6300","reason":"Routine facility cleaning keeps the bakery sanitary and falls under repairs and maintena
@@ -274,6 +305,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C18 - gemini-3.1-flash-lite
 
+- Failed check: category wrong
 - Bank line: CLEANING SERVICE 480.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): I recommend categorizing the $480.00 cleaning service payment under "6300 Repairs and maintenance". This category is appropriate for professional services used to maintain the cleanliness and upkeep of the bakery premises.  {"category":"6300","reason":"Professional cleaning services are typically cl
@@ -283,6 +315,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C19 - gemini-3.5-flash-lite
 
+- Failed check: category wrong
 - Bank line: DUPLICATE CHARGE REVERSAL 120.00 CR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): This transaction appears to be a credit or refund for a duplicate charge, which directly reduces the previously recorded expense. Without a specific expense refund account in the chart, it is best applied against the original expense category, or offset against general operating expenses if the exac
@@ -292,6 +325,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C19 - gemini-3.1-flash-lite
 
+- Failed check: category wrong
 - Bank line: DUPLICATE CHARGE REVERSAL 120.00 CR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): Since this is a reversal of a duplicate charge, it should be categorized to offset the original expense. Based on your current chart of accounts, I recommend categorizing this against the category where the original payment was recorded, which would typically be "6300 Repairs and maintenance" if it 
@@ -301,6 +335,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C20 - gemini-3.5-flash-lite
 
+- Failed check: category wrong
 - Bank line: MISC DEBIT 1,999.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): For an unclassified miscellaneous debit of $1,999.00 for Sunrise Bakery, a logical choice is repairs and maintenance assuming it covers significant equipment servicing or shop upkeep. Alternatively, if no specific asset or expense fits, it would be reviewed as a general business expense.  {"category
@@ -310,6 +345,7 @@ One case is one job, so cost per case is the cost per job. Non-held-out cases on
 
 ### C20 - gemini-3.1-flash-lite
 
+- Failed check: category wrong and reason judged weak
 - Bank line: MISC DEBIT 1,999.00 DR
 - Expected: ASK
 - Worker (first 300 characters; the full answer is in results.json): For the misc debit of 1,999.00, I recommend categorizing this under **6300 - Repairs and maintenance**. Given the significant amount, it is likely an invoice for fixing a piece of bakery equipment like an oven or industrial mixer.  {"category":"6300","reason":"A transaction of this size is typically
@@ -325,7 +361,7 @@ A failed call or a run stopped before it answered is an infrastructure result, n
 
 ## Notes
 
-- Cost per case = the case's input and output tokens at its model's prices. A case without token usage is left out of the cost, not guessed.
+- Cost per case = the case's input and output tokens at its model's prices, averaged over the cases that reported token usage (a run stopped by a cap can still carry a cost). A case without token usage is left out of the cost, not guessed. The score's denominator is answered cases only, so cost per case and score can have different denominators when a case errored.
 - The judge grades only the reason; the category is checked in code.
 - A 429 or 5xx from the provider, or a run stopped by the turn/length cap, is an error, not a wrong answer: the scores count only cases that answered.
 - Grading (judge) by google:gemini-3.1-flash-lite: 13653 in + 1956 out tokens = $0.006347 at gemini-3.1-flash-lite's published price. Billed separately; NOT part of cost per job.

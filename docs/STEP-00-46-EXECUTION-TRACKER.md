@@ -29,7 +29,7 @@ part that its acceptance criteria depend on.
 
 **Repository baseline (20 Dec 2026):**
 - Root: `learn-ai-native-startup-fork`; branch `main`; remote `origin`
-  `https://github.com/faqehanoor/learn-ai-native-startup.git`; latest commit
+  `https://github.com/<github-username>/learn-ai-native-startup.git` (username kept out of the repo); latest commit
   `2132b01 step-19: verify the workflow on real Neon records`.
 - 128 changed paths: 29 modified, 99 untracked (venture work for steps 20–30 is
   largely uncommitted).

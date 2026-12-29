@@ -47,7 +47,13 @@
 - Toolkit tests: not taken (skipped)
 - Starting at: step 1 (the Founder's Toolkit)
 
+## Practice questions
+
+- N/A (Step 0 is the readiness check; no practice-question set in this step).
+
 ## Reflection
 - What I learned: I learned that the academy's skills are code I can check, and that their self-tests behave differently on Windows and Linux: the same scripts pass fully under WSL but not in PowerShell. I also confirmed my starting point: I am skipping the toolkit tests and starting at step 1.
 - What was hard and how I got past it: The work-checker self-test failed 4 of 51 checks in PowerShell and the practice-questions one crashed. Instead of editing academy-owned files, I ran both under WSL (Ubuntu 22.04), where all 51 and all 33 tests passed.
 - What I will learn next on my own: Step 1, my founder workspace, and how to run the academy's scripts from WSL whenever a self-test matters.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

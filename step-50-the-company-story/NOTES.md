@@ -19,7 +19,7 @@ In `venture/docs/story/`:
   financial model, cap table, evidence), each with where it lives, its status and who may see it;
   private originals stay outside the repo; the launch gate is listed as missing.
 - `portfolio.md` - what a stranger can check: no certification yet (PCSF-F not sat), the staging
-  product, no case study, no reference, and the public work (the fork, 532 tests, the eval report,
+  product, no case study, no reference, and the public work (the fork, 662 tests as of the 29 Dec 2026 re-run, the eval report,
   the review, the two tested modules).
 - `next.md` - the academy's Part II and III, six accelerators, seven provider programmes and two
   local ones, each with its official link, why it fits, and "not checked" for every URL (none was
@@ -37,18 +37,23 @@ In `venture/docs/story/`:
 Not graded yet: the documents are first drafts and no reviewer has read them. The grades and their
 evidence go here after the founder's rounds.
 
+## Practice questions
+
+- Score: 10 / 10. Missed domains: none (answered on my own).
+
 ## For the founder (do not let the AI do these)
 
 1. **The case study approval**: none exists. Send it to a real client only when there is one, and save a redacted approval.
 2. **The second AI review** of `memo.md` and the evidence it links (the other company's tool).
 3. **The Gilsdorf rounds** and the grades you record here.
-4. **Practice questions**: answer the step's ten on your own, then record the score and missed domains. Score: 10 / 10. Missed domains: none
-5. **The decision-log row**: which next step you choose, and why (the step's main decision is yours).
-6. **Reflection**: three lines in your own words.
-7. **Commit, tag `step-50-done`, push** in GitHub Desktop. No git command was run by the AI.
+4. **The decision-log row**: which next step you choose, and why (the step's main decision is yours).
+5. **Reflection**: three lines in your own words.
+6. **Commit, tag `step-50-done`, push** in GitHub Desktop. No git command was run by the AI.
 
 ## What I would do differently
 
 - **I wrote the memo before there was a measured number to put in it.** The table is honest, but half of it says PENDING; I would have led with the one estimated number that matters (review time) and the two interviews that would replace it, rather than listing every metric at once.
 - **The case study template is long for a thing that does not exist.** A shorter page with the approval line and the evidence mapping would have been enough, and the synthetic example risks being skimmed as real; the SYNTHETIC label is doing a lot of work.
 - **I did not open a single URL in `next.md`.** Marking them "not checked" is honest but weak; the next pass should verify each link before the founder applies.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

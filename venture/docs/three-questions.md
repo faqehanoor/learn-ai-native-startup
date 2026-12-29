@@ -29,7 +29,7 @@ With **durable AI Workers, MCP Apps and the three governed records**:
 | DSoR - acts | The governed door: authority re-checked, idempotency, a decision before any answer, an intent before any side effect | `../product/src/dsor/` |
 | Trust | Better Auth, roles, forced row-level security, cross-tenant tests | `../product/src/tenant/`, `../product/test/cross-tenant/`, `security/security-page.md` |
 
-The product tests: **532 passed, 16 skipped, 0 failed** (22 Dec 2026).
+The product tests: **711 passed, 0 failed** (30 Dec 2026, Neon configured; 87 files passed). Previous run without Neon: 662 passed, 49 skipped, 0 failed (29 Dec 2026).
 
 ## 3. How did I enter the market?
 

@@ -48,3 +48,5 @@ Built in code with fakes: no model key, no paid call, no deploy, no git.
 **Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
 
 If I did this step again, I would pick the two operations and write the role contracts myself before the dispatcher is built, because the code enforces a contract but does not write one. I would register the internal tenant and the two workers in the control plane and wire escalations to the real approval channel, since everything so far runs with fakes and no deploy. Then I would take the real week away and log it in `week-away.md`, which is the only way to know the company runs without me.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

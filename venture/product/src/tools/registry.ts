@@ -104,7 +104,7 @@ const currency = z.enum(["PKR", "USD"]);
 const getCloseStatus = defineTool({
   name: "get_close_status",
   description:
-    "Read the state of one month's close for the caller's shop: whether it is open, the pending question, and how many records the case file holds. Use it when the user asks where the close stands. It never changes anything.",
+    "Read the state of one month's close for the caller's shop. Use it when the user asks how the close is going or what the state/status of a month is (open or not, pending question, how many records the case file holds). It answers status only; it does not list the waiting questions or resolve them, and it never changes anything.",
   input: z.object({ period }).strict(),
   output: z.object({
     period: z.string(),
@@ -123,7 +123,7 @@ const getCloseStatus = defineTool({
 const listOpenQuestions = defineTool({
   name: "list_open_questions",
   description:
-    "List every question the worker is waiting on, across the caller's shop's matters. Use it before answering questions or when the user asks what is waiting. Each item names its matter so answer_question can use it.",
+    "List the waiting list of unresolved questions/blockers the worker is waiting on, across the caller's shop's matters. Use it when the user asks what is waiting or needs the list of open questions (including before answering one). Each item gives the matterId and period so answer_question can use it. It returns the list only; it does not report overall close status and does not resolve anything.",
   input: z.object({}).strict(),
   output: z.array(z.object({ matterId: z.string(), period: z.string(), question: z.string() })),
   annotations: { readOnlyHint: true, destructiveHint: false },
@@ -136,7 +136,7 @@ const listOpenQuestions = defineTool({
 const answerQuestion = defineTool({
   name: "answer_question",
   description:
-    "Record the shop owner's answer to an open question in the case file. Use it only with the owner's own words, after list_open_questions gave you the matterId. It records the answer as confirmed by a person; it never guesses one.",
+    "Record the shop owner's answer to an open question in the case file. Use it only with the owner's own words. It requires a matterId; if the user names an issue but gives no matterId, call list_open_questions first to find the right matter, then answer. It records the answer as confirmed by a person; it never guesses one.",
   input: z.object({ matterId: z.string().min(1), answer: z.string().min(1).max(2000) }).strict(),
   output: z.object({ recorded: z.string() }),
   annotations: { readOnlyHint: false, destructiveHint: false },
@@ -161,7 +161,7 @@ const answerQuestion = defineTool({
 const recordExpense = defineTool({
   name: "record_expense",
   description:
-    "Record one expense in the shop's books through the governed door, with its receipt hash as evidence. Use it when the owner says a payment happened. The amount is a decimal string with at most two places. It may come back refused (approval needed) or outcome_unknown (never a success).",
+    "Record one expense in the shop's books through the governed door, with its receipt hash as evidence. Use it only when the owner provides the expense details and receipt needed to record it. If the user asks whether a receipt is a duplicate or mentions an expense but gives no receipt/details to check or record, ask them to provide the receipt/details; do not call this tool. The amount is a decimal string with at most two places. It may come back refused (approval needed) or outcome_unknown (never a success).",
   input: z
     .object({
       supplier: z.string().min(1).max(200),
@@ -199,7 +199,7 @@ const recordExpense = defineTool({
 const approveClose = defineTool({
   name: "approve_close",
   description:
-    "Approve a pending close action by its intent id. Only an owner or a reviewer may call it. In the chat faces this is the reviewer's own signed-in act; the worker never approves for them. It is destructive: it lets a posting proceed. The first call asks for a confirmation and changes nothing; call it again with the sealed requestState, or with the fallback code in an app that cannot show a form.",
+    "Approve a pending close action by its intentId. Requires the intentId for the pending close-approval action created by the close/approval flow. Do not obtain or infer an intentId from get_close_status, because that tool does not return one. Do not guess IDs. If the intentId is unavailable, ask the reviewer to identify the pending approval intent or retrieve it from the approval flow that created it. Only an owner or a reviewer may call it. In the chat faces this is the reviewer's own signed-in act; the worker never approves for them. It is destructive: it lets a posting proceed. The first call asks for a confirmation and changes nothing; call it again with the sealed requestState, or with the fallback code in an app that cannot show a form.",
   input: z.object({ intentId: z.string().min(1), requestState: z.string().min(1).optional(), confirmationCode: z.string().min(1).optional() }).strict(),
   output: z.union([
     z.object({ approved: z.string() }),
@@ -231,7 +231,7 @@ const approveClose = defineTool({
 const startClose = defineTool({
   name: "start_close",
   description:
-    "Start one month's close as a long-running task and return its handle at once. Use it when the user asks to start or run the close. Follow it with get_job_status, or the Tasks extension where the app supports it. Starting the same month twice finds the first task.",
+    "Start one month's close as a long-running task and return its handle at once. Use it when the user asks to start, run, or close the month (begin the close process). Do not use it when the user only asks how the close is going or wants status; use get_close_status for that. Follow it with get_job_status, or the Tasks extension where the app supports it. Starting the same month twice finds the first task.",
   input: z.object({ period }).strict(),
   output: z.object({ taskId: z.string(), status: z.string(), period: z.string(), detail: z.string(), pollWith: z.literal("get_job_status") }),
   annotations: { readOnlyHint: false, destructiveHint: false },
@@ -378,7 +378,7 @@ const reviewActions = z
 const reviewOpenQuestions = defineTool({
   name: "review_open_questions",
   description:
-    "Open the review screen for one month's close: the open questions, each with the worker's suggestion, where the person accepts or corrects them. Use it when the user asks what needs them for a month. It also returns a complete text answer for apps without screens. It changes nothing until the person submits.",
+    "Open the review screen/workflow for one month's close: the open questions, each with the worker's suggestion, where the person accepts or corrects them. Use it when the user wants to work through or resolve what needs them for a month (a review UI), not when they only want close status or the raw waiting list. It also returns a complete text answer for apps without screens. It changes nothing until the person submits.",
   input: z.object({ period }).strict(),
   output: z.object({ text: z.string(), payload: reviewPayloadSchema }),
   annotations: { readOnlyHint: true, destructiveHint: false },

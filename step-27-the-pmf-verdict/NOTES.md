@@ -1,11 +1,19 @@
 # Step 27: The PMF Verdict
 
+Defence 4 link (founder-provided, used as combined defence video): https://youtu.be/C5v9IWyevy4
+
 **Done when (drafted with my AI, confirm it is yours):** `pmf-verdict.md` has all seven sections, every number against its step 25 target exactly as committed, the Sean Ellis result with its sample size, the effort test, the verified autonomy rate, the case against with my answer, the diagnosis if a target was missed, and my decision with what would reverse it; a second AI reviewed it without my AI's grades; Defence 4 is recorded.
 
 ## What I did (with my AI, 20 Dec 2026)
 
 - `venture/docs/pmf-verdict.md`: the template with the seven sections, the target table, the survey with its sample size, the effort test, the autonomy baseline, the case against, the three diagnostic questions and the decision with what reverses it.
 - The rule written at the top: it is filled only from real pilot data against targets committed before the first user; nothing is filled from hope.
+
+## Decision (mine; not made yet)
+
+- **Decision:** not made yet.
+- **Why:** the pilot has not run, so the survey, retention, revenue, referral and the autonomy rate have no real values. I will decide only after sections 1–4 are filled from real pilot data against the committed targets.
+- **What would change it:** real pilot evidence showing whether targets were met (or a clear miss with a diagnosis).
 
 ## What is not proven yet
 
@@ -42,3 +50,5 @@ If I did this step again, I would not treat the verdict document as done until t
 1. I learned how to evaluate product-market fit using real pilot evidence, compare results against pre-defined targets, and make an honest decision to launch, adjust, pivot, or return to the Idea stage.
 2. The hardest part was understanding how to interpret mixed results without changing the original targets. I got past it by comparing every metric with its target and considering both positive and negative evidence.
 3. Next, I will independently explore product-market fit diagnostics, customer loyalty, and evidence-based product decisions.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

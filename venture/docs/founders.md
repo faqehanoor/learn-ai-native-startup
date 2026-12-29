@@ -2,7 +2,7 @@
 
 ## Who owns what
 
-### Builder (FAQEHA NOOR)
+### Builder (the founder - name kept out of the repo)
 - Code, tests, tech stack, specs
 - The AI Worker, MCP connector, evals, deployment
 - Evidence gathering (interviews, notes)
@@ -46,7 +46,7 @@ If the disagreement is about **neither** (a business choice like pricing or prio
 
 | Who | Hours per week |
 |---|---|
-| Builder (FAQEHA NOOR) | ~30 hours |
+| Builder (the founder) | ~30 hours |
 | Expert  | ~5 hours (two working sessions per step, plus rule approvals) |
 
 ### If time changes

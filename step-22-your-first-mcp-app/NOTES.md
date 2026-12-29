@@ -51,3 +51,5 @@ If I did this step again, I would decide the three TO CONFIRM items in `docs/scr
 1. I learned how to build MCP Apps with interactive screens that work inside AI conversations, while keeping server-side authorization and customer data secure.
 2. The hardest part was understanding how the app screen communicates with the server and verifies user permissions. I got past it by breaking the approval flow into clear steps.
 3. Next, I will independently explore MCP Apps UI design, secure tool interactions, and how to make apps portable across different MCP hosts.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

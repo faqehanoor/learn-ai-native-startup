@@ -33,6 +33,12 @@
 - Patterns: 8/10
 - Baseline and decision: 8/10
 
+## Practice questions
+
+- Practice answers recorded in `exam/my-answers.md` (542/542 answered; score recorded in `exam/readiness.md`).
+- Diagnostic 1 (seed 1) recorded in `exam/diagnostic-1.md` / `exam/diagnostic-1-score.md`.
+- Missed-question revision tracked in `exam/patterns.md` and the Step 53 plan.
+
 ## Hours spent
 
 - 3 hrs
@@ -42,3 +48,5 @@
 1. I learned how the PCSF-F exam is structured, how its domains are weighted, and how to identify the areas I need to revise.
 2. It was hard to map every objective to its evidence and choose honest ratings, but I worked through the exam guide and checked the evidence paths.
 3. Next, I will practise the weaker objectives, especially in Domain 4, and improve my understanding through fresh exam questions.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

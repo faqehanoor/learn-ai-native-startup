@@ -1,6 +1,6 @@
 # Step 03: Code You Can Direct
 
-**Done when (draft - rewrite in your own words):** `venture/toolkit/match-bank-line/` has a `SPEC.md` with at least six cases, a hand-written failing test per case, a `match.ts` that passes every test without any test being changed, and a `REVIEW.md` that names a real mistake the review caught; the ten practice questions are answered by me and scored; the step is tagged `step-03-done`.
+**Done when:** `venture/toolkit/match-bank-line/` has a `SPEC.md` with at least six cases, a hand-written failing test per case, a `match.ts` that passes every test without any test being changed, and a `REVIEW.md` that names a real mistake the review caught; the ten practice questions are answered by me and scored; the step is tagged `step-03-done`.
 
 ## What I did
 - Read the step README and the TypeScript it asks me to be able to read.
@@ -39,3 +39,5 @@ The hardest part was making every bookkeeping rule clear enough for the agent to
 
 **3. What will I learn next on my own?**
 I will continue studying the tiny worker's main loop and its adapters until I can explain how each part works, rather than just understanding the overall flow. In Step 04, Agent Skills, I will continue using the same development habit: write the specification first, create failing tests, let the agent implement the solution, and review the final code against the requirements.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

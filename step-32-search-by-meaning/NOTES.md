@@ -58,3 +58,5 @@ If I did this step again, I would deploy early so the retrieval set runs on the 
 1. I learned how semantic search with pgvector helps find relevant information based on meaning, while hybrid search improves results for exact names and codes. I also learned why citations, approved rules, tenant isolation, and correct abstention are important.
 2. The hardest part was understanding how to balance finding relevant passages with avoiding unsupported answers, but I got past it by comparing retrieval results and learning when the system should abstain.
 3. Next, I will learn more about pgvector, hybrid search, retrieval evaluation, and building reliable document-search systems with secure background processing.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

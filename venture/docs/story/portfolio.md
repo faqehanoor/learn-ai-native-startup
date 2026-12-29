@@ -4,7 +4,7 @@ Written 2026-12-29. This page lists what a stranger can verify without taking my
 
 ## Founder
 
-- **Name / role:** Faqeha Noor — founder, agentic AI engineer (Ledger Desk). Evidence: `venture/founder-bio.md`, `venture/docs/founders.md`.
+- **Name / role:** the founder (name kept out of the repo) — agentic AI engineer (Ledger Desk). Evidence: `venture/founder-bio.md`, `venture/docs/founders.md`.
 - **Working mode:** Solo founder; ~10 hours/week reported for Ledger Desk. Evidence: `venture/docs/founders.md`.
 - **Contact:** Not published in this repo on purpose (privacy rule). Evidence: `venture/CLAUDE.md`.
 
@@ -28,7 +28,7 @@ Written 2026-12-29. This page lists what a stranger can verify without taking my
 | Problem/market/price/gate docs | `venture/docs/problem.md`, `venture/docs/market.md`, `venture/docs/first-price.md`, `venture/docs/idea-gate.md` | Discovery + explicit unknowns |
 | Interview/prototype evidence (anonymized) | `venture/evidence/interviews/`, `venture/evidence/prototype-sessions.md` | Discovery artifacts (small sample) |
 | Product code | `venture/product/` | Real implementation (TypeScript) |
-| Automated tests (recorded snapshot) | `venture/docs/traction.md` (532 passed / 16 skipped, 2026-12-22 snapshot) | Test evidence as recorded |
+| Automated tests (recorded snapshot) | `venture/docs/traction.md` (711 passed / 0 failed, 2026-12-30 with Neon configured; prior 662 passed / 49 skipped without Neon) | Test evidence as recorded |
 | Financial model (tested code) | `venture/product/src/reports/financial-model.ts`, `venture/product/test/finance/` | Model logic + tests exist |
 | Story/memo/data room drafts | `venture/docs/story/` | Evidence-linked communication artifacts |
 

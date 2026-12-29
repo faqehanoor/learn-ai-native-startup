@@ -31,6 +31,22 @@ export type LoopResult = {
   costMicroUsd: number;
 };
 
+// A tool that throws is reported back to the model as an error result instead of being
+// thrown out of the whole run: the model can correct the call or answer without it, and
+// the trace and cost so far are kept. The error message is the tool's own text; callers
+// must not put keys in tool errors (the provider adapters never do).
+function runToolSafely(
+  runTool: (name: string, input: unknown) => unknown,
+  name: string,
+  input: unknown,
+): string {
+  try {
+    return JSON.stringify(runTool(name, input)) ?? "null";
+  } catch (error) {
+    return JSON.stringify({ error: error instanceof Error ? error.message : String(error) });
+  }
+}
+
 export async function runWorker(opts: {
   model: Model;
   modelId: string;
@@ -76,7 +92,7 @@ export async function runWorker(opts: {
         .map((block) => ({
           type: "tool_result" as const,
           tool_use_id: block.id,
-          content: JSON.stringify(opts.runTool(block.name, block.input)),
+          content: runToolSafely(opts.runTool, block.name, block.input),
         }));
       messages.push({ role: "user", content: results });
     } else if (reply.stop_reason === "end_turn") {

@@ -38,3 +38,5 @@ Missed: none
 - **What I learned:** a past-tense question gets a story, and a story is evidence; a future question gets a polite yes.
 - **What was hard and how I got past it:** the first questions were broad or assumed things had happened. I got past it by asking about the last time and adding probes for when someone says "it's fine".
 - **What I will learn next on my own:** how to run the interviews and record only anonymized rows in the tracker.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

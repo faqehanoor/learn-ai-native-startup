@@ -194,7 +194,7 @@ Reading is never blocked: the paid check always allows it.
 
 ## Founder to write
 
-### Practice questions
+## Practice questions
 
 Practice: 10 of 10 (1 B, 2 C, 3 A, 4 A D, 5 B, 6 D, 7 B, 8 C, 9 A, 10 D)
 Missed: none
@@ -228,3 +228,5 @@ _founder to write: the pricing decision (model, unit, price, limits) with the op
 **Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
 
 If I did this step again, I would create the Stripe test-mode account and keys first, because the gateway is still a fake and the Stripe adapter is a skeleton that throws. I would make the pricing decision before writing the pricing config, since every field is required with no default and the decision is still blank. I would also have a lawyer read the order form, terms and renewal documents and answer the open questions in `payments-from-abroad.md` with a bank or tax adviser before any customer sees them.
+
+Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.
