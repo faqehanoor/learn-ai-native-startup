@@ -1,111 +1,69 @@
-# Vertical decision
+# Vertical decision (draft)
 
-Draft (19 Dec 2026), finalized at the Idea gate in step 15. Every score is 0 (fails),
-1 (unclear) or 2 (passes), with the evidence or the question a later step must answer.
-Scores that rest on an opinion are 1 by rule, not 2.
-Updated 20 Dec 2026: the founder chose the beachhead, the buyer and the first price
-(section 3 and the decisions at the end); the scores above them are unchanged.
+Step 7 draft. Finalized at the Idea gate (step 15). Evidence is marked where it is real; items without evidence are hypotheses or open questions.
 
-## 1. The body of work (one sentence)
+## 1. The body of work
 
-**Keeping the books for independent retailers with one to three shops and closing them
-by the fifth working day of each month**: the owner sends expenses (receipts, bank
-lines), the records are kept, the month is closed, and the owner gets a review-ready
-package plus straight answers about their money, for a monthly fee per business.
-
-Not "AI for accounting" (an industry): the work, the buyer, the frequency and the
-result are named.
+Preparing a review-ready monthly bookkeeping package for independent retail owner-managers in Pakistan who supervise their own books, covering 1–3 shops with 2–10 employees. The package includes categorized transactions, matched receipts, supplier records, a monthly financial summary, and flagged discrepancies, delivered by the fifth working day of each month for the owner to review, approve, or request corrections.
 
 ## 2. The eight tests
 
-| # | Test | Score | Evidence, or the open question for a later step |
-| --- | --- | --- | --- |
-| 1 | One body of work, not an industry | 2 | The sentence above names the work (keep and close the books), the buyer (independent retail, 1-3 shops), the frequency (monthly) and the result (a review-ready package). |
-| 2 | Recurs often enough to matter | 2 | Bookkeeping is daily and the close is monthly, and the owner is on the same cycle every month. The recurrence is the business's own cycle, not a guess. |
-| 3 | Costs the buyer real time or money today | 1 | Almost certainly yes (owners pay bookkeepers or spend evenings on it), but I have **no customer evidence yet**. Question for step 12: what do owners spend in time and money, measured? |
-| 4 | A buyer with a budget can say yes without a committee | 1 | An owner-manager can decide alone. A working hypothesis was recorded on 20 Dec: the owner-manager signs and pays (see the decisions at the end). **No interview has yet confirmed who actually pays**, so the score stays 1. Question for step 12: who actually pays? |
-| 5 | You can reach twenty buyers in a month | 1 | No contact list yet. Question for step 11: which list or association gets me to twenty? |
-| 6 | A person can check the output | 2 | The first slice is a review-ready package with authority checks, audit evidence and the entries behind each answer; a bookkeeper or accountant can check each entry against its receipt and bank line. |
-| 7 | You can get the data, with the rights to use it | 1 | Receipts and bank statements come from the owner under our agreement, but **no customer has given any yet** and no agreement exists. Question for step 12 and 26: will owners hand over their books, and on what terms? |
-| 8 | A committed domain expert | 1 (required) | No human expert is committed yet. The AI-expert route is used, with a named route to a signature in the accountant review (`venture/evidence/accountant-review-draft.md`). Correction (24 Dec 2026): an earlier version of this row said "each rule source-checked"; that was not true - 13 of the 20 rules lacked primary-source verification at the step 08 review (see `venture/ksor/knowledge/rules/`). A 0 here would stop the vertical; this is 1, not 2, until a qualified person signs. |
+| # | Test | Score | Evidence / open question |
+|---|---|---:|---|
+| 1 | It is one body of work you can name, not an industry. | 2 | Evidence: the work is named as one concrete outcome — a review-ready monthly bookkeeping package for independent retail owner-managers in Pakistan (1–3 shops, 2–10 employees), delivered by the 5th working day, with defined contents and an owner approval step. Not "AI for accounting." |
+| 2 | It recurs, often enough to matter. | 1 | Evidence (limited): the service is designed as a monthly package, and retail businesses generally need recurring record-keeping. Not verified with target owners. Open question (step 9/11/12): Do independent retail owner-managers (1–3 shops) consistently need/want a monthly bookkeeping package, and is monthly the right cadence? |
+| 3 | It costs the buyer real time or money today. | 1 | Evidence (limited): owners manually organize sales, expenses, receipts, and supplier records, which likely consumes time. No verified time measurements, financial-loss figures, or invoices. Open question (step 9/12): How many hours and/or how much money do these owners currently spend on monthly bookkeeping, and what mistakes/penalties does it cause? |
+| 4 | A buyer with a budget can say yes without a committee. | 1 | Evidence (limited): the owner-manager is the proposed buyer/decision-maker and could approve/pay directly. No verified budget authority or willingness to pay (no paid pilot, no confirmed purchase). Open question (step 12/13): Will the owner-manager pay a monthly fee for this, and what price can they realistically approve? |
+| 5 | You can reach at least twenty buyers in a month. | 1 | Evidence (plan, not yet proven): LinkedIn outreach is available, but 20 qualified grocery owner-managers have not been identified. Direct visits to Gulshan-e-Iqbal grocery markets: not yet verified/arranged. Retailer WhatsApp groups: access not confirmed. Bookkeeper/accountant referrals: no confirmed contacts yet. No verified prospect list and no outreach completed. Open question (step 11/12): Can I identify and contact 20 qualified owner-managers (1–2 shop grocery, Gulshan-e-Iqbal, Karachi) in 30 days and get meaningful conversations? |
+| 6 | A person can check the output, so the work can be reviewed and signed. | 1 | Evidence (limited): the package is checkable against source records (sales/expense records, receipts, supplier information). A qualified accountant or experienced bookkeeper could review categories, verify entries, flag discrepancies, and confirm readiness for owner approval. No named reviewer committed and no independent review completed. Open question (step 11/12): Can I secure a qualified accountant/experienced bookkeeper to review a sample monthly package against source records and give documented feedback? |
+| 7 | You can get the data the work needs, with the rights to use it. | 1 | Evidence (limited): required monthly records identified — POS sales exports/daily summaries, bank statements/deposit slips/payment records, WhatsApp/digital receipt photos, cash sales/expense notebooks/registers, supplier invoices/payment records. Not verified that owners will share these or grant clear permission; cash records may be incomplete. Open question (step 11/12): Will 1–3 shop owners in Karachi provide the required monthly records with clear permission to process and review them? (Test with consenting owners using synthetic/anonymized samples first; get explicit permission before any real records.) |
+| 8 | A committed domain expert is on the team, or AI-as-expert route with verified rules and a named route to a qualified person's signature. | 1 | Evidence (AI-as-expert route, provisional): AI will draft/prepare bookkeeping rules and outputs, but AI output is not treated as qualified accounting approval. Uncertain transactions must be flagged; human review required before customers rely on the package. Named route to sign-off: paid review by a qualified accountant in Karachi (approached via local accounting practices or independent bookkeeper referrals), targeted in step 11/12, before any customer relies on a package. Gaps: no reviewer agreed yet, no completed primary-source rule-verification record, no professional sign-off obtained. Open actions (required before relying on work): (a) verify each key bookkeeping rule against a primary source (law/regulator/professional standard) and record "AI expert, verified against [source]"; (b) secure the qualified accountant review/sign-off on that route; (c) do not present AI-generated packages as professionally approved until review happens. If no qualified reviewer can be secured, pause customer-facing delivery or limit to record-organization (no professional accounting approval claimed). |
 
-Total: 11 of 16. The weak tests are the customer ones (3, 4, 5, 7), and they are what steps 11, 12, 26 and 27 exist to answer.
+**Total: 9/16.** Tests 2–8 are hypotheses/open questions; none scored 0. Test 8 is a 1 (not a 0) but is fragile until the AI-expert route is fully evidenced and a qualified reviewer is secured.
 
 ## 3. The beachhead
 
-Candidates inside the vertical:
+**Beachhead:** Independent grocery shops with 1–2 outlets and 2–10 employees in Gulshan-e-Iqbal, Karachi, where the owner directly supervises daily sales, expenses, and bookkeeping.
 
-1. **Independent retailers with 1-3 shops.** Reach: trade associations and local retail groups; a shop owner's problem is monthly and painful.
-2. **Independent bookkeepers** who each serve many small clients. Reach: their professional communities; they may be the stronger buyer because they already do the work.
-3. **Small restaurants and cafes.** Reach: local food business groups; frequent cash and supplier flows.
+**Why this group:** Narrow segment with frequent daily sales, regular purchases, supplier transactions, and recurring expenses (hypothesis) — a consistent monthly bookkeeping workload. Single owner-manager decision-maker.
 
-**DECIDED (20 Dec 2026, the founder): start with 1, independent retailers with 1-3 shops.**
-Why: it is the group the venture can learn the workflow from, the owner is one
-decision-maker, and the later documents (the target profile, the market sizing) already
-assume them.
-
-- **The buyer is the owner-manager** (a hypothesis: they sign and pay; test 4 stays 1
-  until an owner confirms it).
-- **The first price is PKR 2,500 per shop per month** (a hypothesis, not a quote;
-  `first-price.md` finds +$3.72 a month per shop at a 30-minute review, negative at 60).
-
-What would change it: interviews showing owners don't feel the cost or won't share
-their books, or that bookkeepers are the real buyer. The Idea gate (step 15) re-checks
-this choice against interview evidence.
+**Honest limits:** Grocery is a hypothesis (not yet validated vs clothing/mobile/cosmetics). Access to 20 qualified owners in 30 days is not yet proven (no confirmed market-visit plan, no WhatsApp group access, no confirmed bookkeeper contacts; LinkedIn only channel available). Local access and willingness to pay still need validation (steps 11–13).
 
 ## 4. Work or software
 
-**Sell the finished work** (already the venture's recorded direction in `venture/CLAUDE.md`):
-keep the books and close them, priced per business per month, with an expert reviewing
-what the customer relies on.
+**Choice:** Sell finished work — a monthly bookkeeping result, priced per shop (AI-prepared, qualified human review before delivery, owner approves).
 
-Why: the customer wants the result, not another dashboard; the work is checkable
-(entries behind each answer); responsibility for quality is the company's; and the
-price is tied to a result. What scales is the review, not the data entry.
+**Reasons:** Retail owners need accurate, organized monthly records rather than another tool to operate. The outcome is checkable (review-ready package by the 5th working day) and the company takes responsibility for preparation quality, with uncertain items flagged and human review required.
 
-What would change my mind: owners say they only want a tool and will do the work
-themselves; expert review makes the margin impossible; or evidence shows the buyer
-is a bookkeeper who wants software, not a firm.
+**What would change my mind:** Customer feedback shows owners prefer managing the process themselves and are willing to pay for a self-service tool (and that this produces better adoption than a done-for-you result).
 
-## 5. The case against, and my answer
+## 5. Claude's case against, and your answer
 
-Five objections, most serious first, as a sceptical investor would put them:
+**Sceptical-investor case (strongest 5, most serious first):**
 
-1. **One mistake in someone's books is catastrophic, and nobody trusts a one-person AI firm with their money.** Evidence that would prove this wrong: a pilot where an owner signs off on a month's close and renews.
-2. **Bookkeeping is a commodity: QuickBooks/Xero plus a cheap accountant already exists.** Proof otherwise: a measured time or cost saved per close, with the owner paying for it.
-3. **You have no customer evidence, no channel, no certification.** Proof otherwise: interviews, a signed pilot, one repeatable channel.
-4. **The AI can't be trusted to categorize; the error rate will be hidden in the "review".** Proof otherwise: a golden set with measured accuracy, and every entry traceable to its source.
-5. **Retention will be poor once the novelty ends.** Proof otherwise: a pilot that renews, with the owner using it every month.
+1. **No real willingness to pay (demand + pricing).** Owners may prefer "free" substitutes (own time, notebook/Excel, cheap part-time bookkeeper). A monthly fee may be unaffordable or unjustified. Disproof: 10+ interviews show concrete money/time loss; ≥3 owners sign a paid pilot/LOI at a stated price. Proof: owners refuse paid pilot and stick with current workaround.
+2. **Trust and bookkeeping-accuracy liability (trust + accuracy).** Wrong/missed/guessed entries create tax/cash problems; clean-looking but wrong books are worse than messy books. Cash-heavy mixed spending makes accuracy hard. Disproof: pilot on real (anonymized) records meets agreed error threshold, discrepancies flagged, independent accountant confirms review-ready. Proof: material errors/misses; accountant refuses sign-off; owner must recheck every line.
+3. **Data too messy and hard to collect by day 5 (operational).** Cash/paper/WhatsApp/bank-slip records may arrive late/incomplete; chasing records may erase time savings. Disproof: ≥5 target shops provide records with <X hours owner effort and package delivered by day 5 for 2 consecutive months. Proof: late/incomplete records, refusal to share, or day-5 deadline missed.
+4. **Substitutes are "good enough" and competition crowded.** Excel, part-time bookkeepers/accountants, POS tools, QuickBooks/Xero/local apps, free generic AI. Disproof: owners show current substitute misses deadlines/causes penalties/lost money and prefer a delivered result. Proof: owners satisfied with low-cost substitute and see no meaningful gap.
+5. **Segment fragmented and context-risky (market).** "Retail" spans grocery/clothing/mobile/cosmetics/wholesalers with different workflows; Pakistan cash/informal-supplier/tax/language/trust realities add risk. Disproof: one narrowed shop type in one area shows consistent workflow across ≥10 reachable owners; qualified accountant confirms package contents fit local needs. Proof: workflows/required outputs vary too much or compliance makes package insufficient/risky.
 
-**The strongest is 1**, and my answer: trust is the product, not a feature. The first
-slice is deliberately a *review-ready* package (authority checks, audit evidence,
-replay-safe actions, human approval), a qualified accountant signs the domain rules
-before a customer relies on them, and the pilot asks the owner to sign each close. If
-an owner will not sign off a first close, objection 1 is right and the vertical must
-change. That is what step 15's gate tests.
+**Strongest objection (founder's choice): #1 — No proven willingness to pay.**
 
-## 6. The entry route: piggyback first (a draft, confirmed at the Idea gate)
+**Founder's answer:** Retail owners may prefer Excel, notebooks, or low-cost bookkeepers instead of paying for Ledger Desk. I will test this by interviewing at least 10 qualified retail owners, showing a working sample, recording their actual monthly bookkeeping costs, and asking whether they would commit to a paid pilot at a clearly stated price. If they refuse, I will reconsider the target customer, pricing, or business model rather than assume demand exists.
 
-The four PPP questions for the systems my buyers already run (QuickBooks, Xero,
-Shopify, Square, bank portals):
+## 6. The entry route
 
-| Question | Answer | Why |
-| --- | --- | --- |
-| API maturity | Yes | QuickBooks Online and Xero have documented APIs; the banks are the weak part. |
-| Marketplace presence | Yes | Each has an app marketplace where small businesses look for add-ons: the QuickBooks App Store, the Xero App Marketplace, the Shopify App Store, the Square App Marketplace. |
-| Fragmentation | Yes | Many systems, each different, often more than one per shop. |
-| AI applicability | Yes | The work is checkable against rules, and an expert can review it. |
+**Choice: Native-first for MVP (draft).** The first MVP will accept structured CSV/Excel records and receipt files supplied with permission, rather than depending on a POS or accounting-platform API. This avoids sandbox/vendor-review and unreliable local API assumptions blocking the first pilot. Piggyback adapters are reconsidered after step 12 evidence and at each gate.
 
-**Route: piggyback first.** Reach customers where they already work, put one governed
-door over the incumbents' systems (an adapter per vendor) with an expert AI worker on
-top, and pivot to a direct channel only when measured triggers say it pays. Staying
-expert-in-the-middle is a valid end state. Revisit this at every gate: it is a
-decision with conditions, not a rule.
+**PPP four questions (systems named; evidence honest/mostly unverified):**
 
-## Decisions (20 Dec 2026)
+| PPP question | Answer | Evidence |
+|---|---|---|
+| 1. API maturity — complete, stable APIs that let you do the work (including writes)? | Mostly unknown (mixed) | Excel: unknown. Google Sheets: unknown. Local POS software: unknown (depends on provider). Bank statement CSV/online banking portal: unknown (varies by bank). QuickBooks: yes, API available but integration needs verification; local adoption unverified. Xero: yes, API available but local adoption unverified. WhatsApp (receipt photos/invoices): unknown (depends on integration method). No APIs tested; systems used by target Karachi retailers not confirmed. |
+| 2. Marketplace presence — app stores where buyers actually look for add-ons? | Marketplaces exist for some; buyer discovery unknown | Excel: Microsoft AppSource exists (buyer reach unknown). Google Sheets: Google Workspace Marketplace exists (unknown). Local POS: unknown. Bank portals: unknown. QuickBooks: QuickBooks App Store exists (unknown). Xero: Xero App Store exists (unknown). WhatsApp: no conventional bookkeeping add-on marketplace. No evidence Karachi retailers discover/purchase bookkeeping add-ons via these marketplaces. |
+| 3. Fragmentation — several competing systems and no standard between them? | Unclear | Possible formats include Excel/Sheets, local POS exports, bank statements, WhatsApp receipt photos, handwritten cash records. No survey of 10 Karachi retailers; actual system mix unconfirmed. |
+| 4. AI applicability — recurring, checkable work an AI Worker can do inside those systems? | Yes (provisionally) | Recurring monthly tasks: extract receipt/invoice details, categorize sales/expenses using verified rules, match receipts to transactions, organize supplier records, flag missing info/discrepancies, prepare monthly summaries for human review. Checkable against source records with human approval. Limitation: real-world accuracy across actual Karachi retailer systems/records not yet proven. |
 
-- **DECIDED - beachhead:** independent retailers with 1-3 shops (the founder; section 3).
-- **DECIDED - buyer:** the owner-manager signs and pays (a hypothesis to test in step 12).
-- **DECIDED - first price:** PKR 2,500 per shop per month (a hypothesis, untested; the cost model leaves +$3.72 a month per shop at a 30-minute review).
-- **OPEN - input format** before the first workflow: receipts, bank CSV, spreadsheet or paper (`scope.md` leans on a message plus a receipt photo).
-- **OPEN - the expert's sign-off:** a hired professional or the customer's own; no one has committed yet.
+**Open question (step 11/12):** Which systems do at least 10 target retailers currently use, which provide reliable documented access, and do those retailers discover software through marketplaces or through direct/referral channels?
+
+**Route note:** Native-first for MVP matches the current evidence (Q1-Q3 unknown). If step 12 shows a dominant system with reliable API/access and buyer demand for in-system workflow, add a piggyback adapter behind the same port (per PPP). Revisit at each gate.

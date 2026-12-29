@@ -47,8 +47,11 @@ async function main(): Promise<void> {
     now: () => new Date(),
     kept: [
       { store: "Messaging platform copies", reason: "the messaging platform keeps its own copies under its terms" },
-      { store: "AI Gateway logs", reason: "kept by the gateway's retention setting (§ docs/deletion.md)" },
-      { store: "Records the law requires", reason: "books and audit records for the period the law sets" },
+      { store: "Model provider records", reason: "providers keep prompts/outputs under their own terms; we choose providers that don't train on customer data" },
+      { store: "AI Gateway logs", reason: "kept by the gateway's retention setting (see docs/deletion.md); prompt logging off at deploy" },
+      { store: "Worker/MCP logs", reason: "platform log retention is set at deploy; not individually deletable per tenant" },
+      { store: "Backups and platform copies", reason: "expire by rotation; rotation period set at deploy" },
+      { store: "Records the law/contract requires", reason: "books and audit records for the required period, with personal content erased where allowed" },
     ],
   });
   console.log(JSON.stringify(record, null, 2));

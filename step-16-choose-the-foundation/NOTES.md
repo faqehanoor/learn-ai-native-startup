@@ -38,6 +38,18 @@
 
 - **Round 1: 8/10.** Strong: pins, one spec, failure tests, a memo with every number marked. Below 9.5: the kill tests and the economy score have not run.
 
+## 33.8 review checklist (done by founder/agent review, 28 Dec 2026)
+
+Checked against [33.8 When Claude Code gets it wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/when-claude-code-gets-it-wrong/) for the Step 16 comparison files I touched (`src/step16-foundation.ts`, `src/pi-worker.ts`, `src/sdk-worker.ts`, `test/step16-foundation.test.ts`) and noted the real product worker status.
+
+- **1. Invented Pi API:** Step 16 comparison files do **not** call Pi Durable APIs (they are minimal local comparison harnesses). The real product Pi calls are in `src/worker/pi-runtime.ts` / `deploy/pi-worker.ts` and were previously checked against installed Pi Durable 1.8.0 docs (Step 18 notes). No invented Pi API found in the Step 16 files.
+- **2. Side effect in a tool marked safe / bad idempotency key:** Step 16 worker is read-only (`get_spend` has no side effects), so no idempotency key is needed. No `Date.now()`/random key issue. Real product side effects go through the DSOR door with saved idempotency keys (Step 18).
+- **3. Code that keeps the object awake:** No `setTimeout`, `setInterval`, polling loop, or open-promise wait in the Step 16 files. They return responses directly.
+- **4. Trusting a signal:** No approval/signal endpoint in the Step 16 comparison files. Real product approval links are signed/checked (Step 18 notes/tests).
+- **5. Shared state between conversations:** `step16-foundation.ts` uses module-scope Maps for demo test state (`durableStore`) - acceptable only for this local test harness, not a production DO. The real product uses one Durable Object per conversation (`deploy/pi-worker.ts`) and durable storage.
+- **Secrets in files:** none added. Made-up data only.
+- **Verdict:** Step 16 comparison files are safe for their limited purpose (local read-only comparison). Main gap remains the real SDK-in-DO comparison worker and real model scoring (not a code-safety issue found here).
+
 ## Practice questions
 
 Practice: 11/11

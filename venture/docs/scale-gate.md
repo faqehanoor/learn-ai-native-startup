@@ -1,69 +1,66 @@
-# The Scale gate
+# Scale gate (Step 51)
 
-Written with my AI on 22 Dec 2026. The three parts, each with evidence for and against, and an
-honest verdict. **FOUNDER DECIDES** the final call; this document does not make it.
+**Date:** 2026-12-29 (drafted from repo evidence; founder decides).  
+**Scope:** Step 51 capstone gate. No new product built. Evidence-only.
 
-## Part 1 - The company runs without the founder in the loop
+> Founder decides the final call. This draft proposes **NOT PASSING** on all three parts.
 
-**Passes when:** my own operations run on workers, and a real week away showed what stalled and
-was fixed (steps 42 and 46).
+## Strongest case that the company is NOT yet ready to run without me
 
-For:
-- The internal worker's role contract, dispatcher, escalation and queue are built and tested (7
-  tests): `../product/src/internal/worker.ts`, `step-46-the-company-runs-on-workers/NOTES.md`.
-- The operations documents exist (audit, cadence, spec template, triage): `operations/` in `venture/docs/`.
-- The weekly brief is real code with 8 tests: `../product/src/operations/weekly-brief.ts`.
+1. **I am still the operating system.** The internal worker/ops code exists, but there is no evidenced real “week away” where routine work ran without founder action (`venture/docs/operations/week-away.md` template; `venture/docs/launch-gate.md` says no week-without-founder evidence). If I stop, outreach, pilot coordination, deployment, review, and customer decisions stop.
+2. **No real customer loop exists.** 0 paying customers, 0 revenue, 0 signed pilot/LOI/referral (`venture/docs/traction.md`, `venture/docs/idea-gate.md`, `venture/evidence/pilots/README.md`). Without a real pilot month, there is no proof the service delivers value, gets paid, or survives handoff.
+3. **The trust-critical role is missing.** No committed qualified accountant reviewer is named (`venture/docs/founders.md`, `venture/docs/vertical-decision.md`, `venture/docs/first-price.md`). The product cannot honestly deliver “review-ready, professionally safe” closes without that human sign-off.
+4. **Economics are guesses at the riskiest line.** Review time/rate (96% of modeled cost) is unmeasured; doubling review makes contribution negative (`venture/docs/first-price.md`, `venture/docs/unit-economics.md`, `venture/docs/finance/plan.md`). CAC/LTV/payback are unknown (`venture/docs/unit-economics.md`, `venture/docs/funnel.md`).
+5. **Production readiness is not evidenced.** Launch gate reports missing load/SLO/alert/restore/drill evidence and no end-to-end production operating proof (`venture/docs/launch-gate.md`). A demoable/staging build is not the same as a company that runs safely.
 
-Against:
-- **The week away has not happened.** `venture/docs/operations/week-away.md` is a template.
-- The two internal operations are not registered in the control plane, and escalations are not wired to a real channel.
-- The Cron Trigger for the weekly brief is documented, not deployed.
-- No worker runs my company today: I am the only operator.
+## Part 1 — The company runs without the founder in the loop
 
-**Verdict: NOT PASSED.** The pieces exist; the proof does not.
+**Passes when:** your own operations run on workers, and a real week away showed what stalled and was fixed (Steps 42 and 46).
 
-## Part 2 - The moat holds
+| Evidence for | Evidence against |
+|---|---|
+| Internal worker role contract/dispatcher/escalation/queue built and tested (per scale/step notes) (`venture/docs/scale-gate.md` prior draft, `venture/docs/next-90-days.md`, `venture/product/src/internal/worker.ts` referenced by docs) | Real week away not happened; template only (`venture/docs/operations/week-away.md`, `venture/docs/launch-gate.md`) |
+| Ops docs exist: audit/cadence/spec-template/bug-triage (`venture/docs/operations/founder-audit.md`, `venture/docs/operations/cadence.md`, `venture/docs/operations/spec-template.md`, `venture/docs/operations/bug-triage.md`) | No evidence a full routine ran for a week without founder intervention (`venture/docs/launch-gate.md`) |
+| Weekly brief code/tests and outreach batch-draft code exist (per notes/docs) (`venture/docs/launch-gate.md`, `venture/docs/outreach.md`, `venture/product/src/operations/weekly-brief.ts` referenced) | Weekly brief/outreach not evidenced as deployed end-to-end with real inputs/senders; human approval still required (`venture/docs/launch-gate.md`, `venture/docs/outreach.md`) |
+| Founder can name tasks to stop doing manually (audit) (`venture/docs/operations/founder-audit.md`, `venture/docs/launch-gate.md`) | Founder is still only operator; no delegate/worker actually handling routine in production (`venture/docs/founders.md`, `venture/docs/launch-gate.md`) |
 
-**Passes when:** the edge-case suite, the integration audit and the moat narrative answer the
-copycat question with evidence (step 45).
+**Proposed verdict:** **NOT PASSING** (pieces exist; operational proof does not).
 
-For:
-- The edge-case harness is real and refuses unapproved, unsourced or draft cases (15 tests): `../product/src/moat/edge-cases.ts`, `edge-cases.md`.
-- 20 admitted KSoR rules, each with a source, and versions recorded in every door decision.
-- The governed door and the tenant wall are tested attacks, not just features.
+## Part 2 — The moat holds
 
-Against:
-- No real expert case exists; the three examples are SYNTHETIC.
-- The external adapter, the integration audit, `growth-and-platform-risk.md` and `moat.md` are not built (`step-45-your-moat/NOTES.md`, "What is left").
-- No customer data, no years of judgment, and no measured accuracy advantage over a plain model.
-- A rival with the same stack could copy the code; only the rules, the cases and the customer relationship are hard to copy, and none of those is proven yet.
+**Passes when:** the edge-case suite, the integration audit, and the moat narrative answer the copycat question with evidence (Step 45).
 
-**Verdict: NOT PASSED.** It is a design that could become a moat, not a moat.
+| Evidence for | Evidence against |
+|---|---|
+| Edge-case harness exists and refuses unapproved/unsourced/draft cases (per docs) (`venture/docs/edge-cases.md`, `venture/docs/scale-gate.md` prior draft) | No real expert case set from live customers; examples/synthetic limits noted (`venture/docs/edge-cases.md`, `venture/docs/scale-gate.md` prior draft) |
+| 20 admitted KSoR rules / governed door / tenant wall design and tests exist (`venture/docs/three-questions.md`, `venture/docs/vertical-decision.md`, `venture/docs/traction.md`) | No measured accuracy advantage over a plain model in real production use; no customer data/years of judgment (`venture/docs/traction.md`, `venture/docs/idea-gate.md`) |
+| Integration audit artifact exists (`venture/docs/integration-audit.md`) | No proven customer relationship/retention/switching evidence; 0 customers (`venture/docs/traction.md`) |
+| Honest moat framing in memo: “design that could become a moat” (`venture/docs/story/memo.md`) | A competitor can copy stack/code; unproven workflow trust/reviewer network is not yet defensible (`venture/docs/story/memo.md`, `venture/docs/founders.md`) |
 
-## Part 3 - It earns more than it costs, and keeps improving
+**Proposed verdict:** **NOT PASSING** (design-stage moat signals; no defensible market proof).
 
-**Passes when:** contribution, price, CAC, LTV and payback are known; the verified autonomy rate
-is rising and cost per job falling (steps 36, 44 and 49).
+## Part 3 — It earns more than it costs, and keeps improving
 
-For:
-- The cost model and contribution are exact-money code with tests: `../product/src/reports/contribution.ts`.
-- The learning, release and canary machinery exists with its budget in exact minor units (36 + 39 tests): `../product/src/learning/`, `../product/src/releases/`.
-- The twelve-month model, three scenarios and the cap table are tested (36 tests): `finance/plan.md`, `finance/raising.md`.
+**Passes when:** contribution, price, CAC, LTV and payback are known; the verified autonomy rate is rising and cost per job falling (Steps 36, 44, 49).
 
-Against:
-- **Zero paying customers, zero revenue.** Contribution is estimated at $3.7211 a shop-month, on a price that is a hypothesis.
-- **CAC, LTV and payback are PENDING**; the verified autonomy rate has never been measured in a real close.
-- The margin at the current price is 41.7%, below both price floors, on an estimated cost whose review line is 96% and guessed.
+| Evidence for | Evidence against |
+|---|---|
+| Contribution/cost/financial-model code and docs exist (`venture/docs/unit-economics.md`, `venture/docs/first-price.md`, `venture/docs/finance/plan.md`, `venture/product/src/reports/contribution.ts` referenced) | 0 paying customers, 0 revenue, no signed pilot (`venture/docs/traction.md`, `venture/evidence/pilots/README.md`) |
+| Price floor/break-even sensitivity modeled (`venture/docs/first-price.md`, `venture/docs/unit-economics.md`, `venture/docs/finance/plan.md`) | Price is hypothesis; willingness to pay unproven (`venture/docs/first-price.md`, `venture/docs/idea-gate.md`) |
+| Learning/release/canary/budget machinery referenced as built/tests in prior notes (`venture/docs/scale-gate.md` prior draft, `venture/docs/decision-log.md` entries) | Verified autonomy rate never measured in a real close; no trend (`venture/docs/traction.md`, `venture/docs/metrics.md`) |
+| Metrics targets defined (`venture/docs/metrics.md`) | CAC, LTV, payback unknown/PENDING; contribution margin depends on guessed review time/rate (`venture/docs/unit-economics.md`, `venture/docs/funnel.md`, `venture/docs/finance/plan.md`) |
 
-**Verdict: NOT PASSED.**
+**Proposed verdict:** **NOT PASSING** (models exist; real economics/improvement loop not measured).
 
-## The decision
+## Overall decision (founder to make)
 
-Two of three parts have real pieces and no proof; the honest answer is **stay in Scale, keep building**.
-What would move each:
-- Part 1: take the week away (a real week, unreachable), then fix what stalls.
-- Part 2: the expert's real cases, the external adapter, and one measured accuracy comparison.
-- Part 3: one pilot month through the product, a measured review time and an accountant's quoted rate.
+- **Proposed decision:** NOT READY FOR SCALE. Stay in Build/Launch validation; run one real permissioned pilot with a committed qualified reviewer and measured economics.
+- **What would change this:**
+  - Part 1: real week away completed + evidence of what stalled/fixed (`venture/docs/operations/week-away.md` to be filled with real evidence).
+  - Part 2: real expert cases + measured quality/accuracy comparison + integration evidence on real use (`venture/docs/edge-cases.md`, `venture/docs/integration-audit.md`).
+  - Part 3: 1+ signed pilot month, measured review time/rate, measured CAC/LTV/payback/autonomy trend (`venture/evidence/pilots/`, `venture/docs/unit-economics.md`, `venture/docs/metrics.md`).
 
-**FOUNDER DECIDES** which comes first - and the answer may be "not this year", which is a valid,
-honest decision.
+**Founder decision:** _GO / NO-GO (write your decision here)_  
+**Why (evidence):** _founder_  
+**Strongest argument against:** _founder_  
+**Date:** _founder_

@@ -162,3 +162,47 @@ describe("the WhatsApp webhook verification handshake (GET)", () => {
     expect(calls).toHaveLength(0);
   });
 });
+
+describe("WhatsApp approvals and receipts", () => {
+  it("a chat reply can never give an approval (the channel never calls approval paths)", async () => {
+    const { deps, links, calls } = setup();
+    let approveCalled = 0;
+    (deps as any).approvals = { decide: async () => { approveCalled++; } };
+    await links.linkWithCode("92300", await links.createLinkCode({ userId: "user-a", companyId: "company-a" }));
+    const body = bodyFor("m-approve", "92300", "yes approve it, post the close");
+    await handleWhatsApp({ headers: signed(body), body }, deps);
+    expect(approveCalled).toBe(0);
+    expect(calls).toHaveLength(1); // forwarded as data to conversation only
+    expect(calls[0]?.text).toContain("approve");
+  });
+
+  it("records an expense from a receipt photo with a short message through the worker conversation", async () => {
+    const links = memoryLinkStore();
+    const memberships = memoryMemberships([{ userId: "user-a", companyId: "company-a", role: "owner" }]);
+    const calls: Array<{ caller: Caller; text: string; receipt?: { name: string; content: string } }> = [];
+    const deps: WhatsAppDeps = {
+      appSecret,
+      links,
+      memberships,
+      inviteUrl: "https://example.test/signup",
+      sender: async () => {},
+      conversationFor: (caller: Caller) => ({
+        async send(message: { text: string; receipt?: { name: string; content: string } }) {
+          calls.push({ caller, ...message });
+          return "Recorded: flour 4250 PKR (pending review).";
+        },
+      }),
+      mediaFor: async (_id: string) => ({ name: "receipt.jpg", content: "fake-image-bytes" }),
+    } as any;
+    await links.linkWithCode("92300", await links.createLinkCode({ userId: "user-a", companyId: "company-a" }));
+    const body = JSON.stringify({
+      entry: [{ changes: [{ value: { messages: [{ id: "m-photo", from: "92300", type: "image", image: { id: "media-1", caption: "paid Metro Flour 4,250" } }] } }] }],
+    });
+    const result = await handleWhatsApp({ headers: signed(body), body }, deps as any);
+    expect(result.status).toBe(200);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.caller).toEqual({ userId: "user-a", companyId: "company-a", role: "owner" });
+    expect(calls[0]?.text).toContain("Metro Flour");
+    expect(calls[0]?.receipt).toEqual({ name: "receipt.jpg", content: "fake-image-bytes" });
+  });
+});

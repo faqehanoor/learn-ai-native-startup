@@ -1,225 +1,169 @@
 # Security questionnaire answers
 
-Drafted with my AI (21 Dec 2026), answered from this repository. **Preparation, not a
-certification.** Every answer either points at evidence or is marked **GAP**. Nothing here has
-been reviewed by an auditor or a lawyer, and no answer claims a certificate we do not hold. Paths
-are under `learn-ai-native-startup-fork/venture/` unless they start with `product/`.
+Drafted with my AI (29 Dec 2026), answered from this repository. **Preparation, not a certification.** Every answer points at evidence or is marked **GAP**. Nothing here has been reviewed by an auditor or a lawyer, and no answer claims a certificate we do not hold.
 
-How to read: **Yes / Partly / No / GAP**, then the evidence. A "Yes" means the control exists in
-the repo; it does not mean an auditor has verified it.
+**Yes/Partly/No/GAP** = control state in repo/product, not auditor verification.
 
 ## Company and compliance
 
 **Q1. Are you certified (SOC 2, ISO 27001, or another)?**
-No - **GAP.** There is no audit report or certificate. The SOC 2 preparation map is
-`docs/security/framework-review.md`. We say plainly that we are not certified and do not use
-"certification-ready".
+No - **GAP.** No audit report/certificate. SOC 2 preparation map: `venture/docs/security/framework-review.md` (founder-confirmed framework map 2026-12-29).
 
 **Q2. Do you have a written security policy?**
-No - **GAP.** The rules live in `CLAUDE.md`, `product/CLAUDE.md` and `AGENTS.md`, which are
-instructions, not an approved policy. A one-page signed policy is the first remediation item in
-`framework-review.md` section 5.
+No - **GAP.** Rules exist (`AGENTS.md`, `venture/CLAUDE.md`, `venture/product/CLAUDE.md`) but not a signed security policy.
 
 **Q3. Do you have an incident-response plan?**
-No - **GAP.** `docs/security-review.md` is a threat model, not a response plan. There is no
-severity scheme, on-call or notification commitment.
+No - **GAP.** `venture/docs/security-review.md` is a threat model, not an IR plan/contact/severity scheme.
 
 **Q4. When was your last penetration test?**
-Never - **GAP.** No penetration test has run. The Promptfoo red-team config exists
-(`product/evals/redteam/promptfooconfig.yaml`) but has not been run (it needs staging and a model
-key), and a red-team run by an AI is not a penetration test.
+Never - **GAP.** No pen test. Promptfoo red-team config exists (`venture/product/evals/redteam/promptfooconfig.yaml`) but not run/not a pen test.
 
 **Q5. Do you carry cyber insurance?**
 No - **GAP.**
 
 **Q6. Which data-protection laws apply to you?**
-To be determined by a qualified adviser - **GAP.** We are a multi-tenant product and do not
-assume one country: the law where the customer and we operate applies, and GDPR (or UK GDPR)
-applies where EU/UK people's data is processed. `docs/security/framework-review.md` section 1
-says what is mapped and what is not a legal conclusion.
+To be determined by qualified counsel - **GAP.** Founder confirmed SOC 2 control-map + Pakistan-law counsel overlay; GDPR/UK GDPR only if triggered; HIPAA not in scope unless health-data workflow appears (`framework-review.md`, `decision-log.md`).
 
 **Q7. Are you HIPAA compliant?**
-Not applicable to bookkeeping today - to confirm. We are not a healthcare business or business
-associate, and we hold no health data. If a clinic became a customer, a specialist would review it first. No HIPAA certificate is claimed.
+Not applicable today / no - **GAP if scope changes.** No health-data workflow; no HIPAA certification claimed.
 
 ## Data handling
 
 **Q8. What customer data do you process?**
-Business books (transactions, entries, accounts, periods), receipts and documents, messages,
-case records, approvals, usage rows and the audit log. Evidence: `docs/data-permission.md`,
-`product/docs/stores.md`, `docs/privacy-notice.md`.
+Books/transactions/entries/accounts/periods, receipts/documents, messages, case records, approvals, usage rows, audit log, placeholder mappings, search passages. Evidence: `venture/docs/data-permission.md`, `venture/product/docs/stores.md`, `venture/docs/privacy-notice.md`.
 
 **Q9. Where is customer data stored?**
-In Neon Postgres (structured records) and Cloudflare R2 (receipts), with Durable Objects,
-Workflows and Queues for running state. Evidence: `product/docs/stores.md`, `product/docs/architecture.md`.
+Neon Postgres (structured records), Cloudflare R2 (receipts), Cloudflare DO/Workflows/Queues/runtime state. Evidence: `venture/product/docs/stores.md`, `venture/product/docs/architecture.md`.
 
 **Q10. Is data encrypted in transit?**
-Yes, HTTPS/TLS for connections. Evidence: the Worker and MCP server run on Cloudflare over HTTPS
-(`product/docs/architecture.md`); the providers' in-transit encryption is their claim.
+Yes (provider HTTPS/TLS). Evidence: Cloudflare-hosted Worker/MCP; provider claims. **GAP:** end-to-end settings not independently verified.
 
 **Q11. Is data encrypted at rest?**
-By our providers, not by us. Neon states AES-256 at rest and TLS 1.2+ in transit on its security
-page. Cloudflare's R2 and storage settings are **to confirm** - **GAP** in our own record. We hold
-no encryption keys of our own.
+By providers, not by us. Neon states AES-256 at rest/TLS 1.2+ in transit (provider claim). **GAP:** confirm/record R2/DO/Workers settings; no own keys.
 
 **Q12. Do you train AI models on customer data?**
-No. We do not train or fine-tune models. We also require providers not to train on our data, but
-each provider's setting is **not yet confirmed** - **GAP**: see `docs/security/subprocessors.md`
-and `product/docs/platform-policy.md` (TO CONFIRM).
+No (policy/intent). We do not train/fine-tune. **GAP:** provider no-train/retention settings and DPAs not fully confirmed (`subprocessors.md`, `product/docs/platform-policy.md`).
 
 **Q13. Which AI/model providers see customer data?**
-Google (Gemini) for the worker today; OpenRouter and Anthropic appear in evaluation runs. Each is
-listed with what it sees in `docs/security/subprocessors.md`. No provider has a signed DPA yet -
-**GAP**.
+Google Gemini used by worker today; OpenRouter/Anthropic in evals (not intended for customer data). Full list: `venture/docs/security/subprocessors.md`. **GAP:** no DPAs signed.
 
 **Q14. Do you send personal data to models?**
-Only what a job needs, after the step 31 privacy filter. It is a measured layer, not
-anonymization: the rules-only baseline found 100% of emails, phones, account numbers and test
-secrets but 0% of person names; the model run is pending. Evidence:
-`product/docs/privacy-filter-eval.md`, `product/src/privacy/flows.ts` (fail-closed).
+Only what a job needs, subject to privacy controls. Step 31 privacy filter is a **measured control, not anonymization**; runs on our own infrastructure (not a subprocessor; container host is). Measured (100 synthetic made-up cases, balanced 0.5, 2026-12-29, `venture/product/docs/privacy-filter-eval.md`): rules+model merged recall 100% for email/phone/account_number/secret (40/40 each / 20/20), 74.0% for private_person (26 misses: 20 initials, 4 Urdu, 2 Latin) with 22 false person marks; 48 false marks total in merged run. Limits: can miss names/initials/scripts/formats and over-mark business/date text; model-only missed all secrets. Fail-closed for mask/mask-and-restore/refuse flows. Evidence: `product/src/privacy/*`, `product/test/privacy/*`.
 
 **Q15. How is one customer's data kept apart from another's?**
-By a tenant key on every table with forced row-level security, and the company taken from the signed-in session, never from input. Evidence: `product/src/tenant/module.ts:18-24`,
-`product/migrations/0001_tenant_and_rows.sql:18-31`, `0003_usage.sql:18-24`,
-`0004_door_records.sql:49-83`, `0006_privacy_placeholders.sql:21-27`,
-`0007_search_pgvector.sql:53-66`, tested by `product/test/cross-tenant/isolation.test.ts`.
+Tenant key + forced RLS; company from sign-in/session, never input. Evidence: `product/src/tenant/module.ts`, `product/migrations/0001_tenant_and_rows.sql`, `0003_usage.sql`, `0004_door_records.sql`, `0006_privacy_placeholders.sql`, `0007_search_pgvector.sql`, `product/test/cross-tenant/isolation.test.ts`.
 
 **Q16. Do you have a data-retention policy?**
-Partly. `product/src/compliance/retention.ts` implements it per data class with a scheduled job,
-and `product/migrations/0008_audit_and_retention.sql` holds the policy table (not applied). The
-periods are still proposals - **GAP** until the founder decides them; the job deletes nothing
-under a proposal.
+Partly. Code exists (`product/src/compliance/retention.ts`, migration `0008_audit_and_retention.sql`, tests). **GAP:** periods still proposals until founder confirms; cron wiring/deploy not evidenced.
 
 **Q17. Can data be deleted on request?**
-Partly. The deletion logic and verification exist (`product/src/deletion/deletion.ts`,
-`product/docs/deletion.md`), but the scripts run on the in-memory world (`--dry-run`) and have no
-production adapter yet - **GAP**. There is also no published contact address yet - **GAP**.
+Partly. Deletion engine/scripts/docs exist (`product/src/deletion/deletion.ts`, `product/scripts/delete-company*.ts`, `product/docs/deletion.md`). **GAP:** production adapters incomplete (Neon/R2/DO); no published contact/request procedure.
 
 **Q18. Where is your data hosted (data residency)?**
-Neon in AWS `ap-southeast-1` (Singapore), a recorded founder decision. Cloudflare serves globally
-and its data-localization options are not configured - **to confirm**.
+Neon AWS `ap-southeast-1` (Singapore, founder decision). Cloudflare global; localization not configured. **GAP:** confirm regions/settings.
 
 **Q19. Do you log customer content?**
-No. Logs carry company, tool and correlation id only; AI Gateway prompt logging is to be off at
-deploy. Evidence: `product/docs/stores.md`, `product/docs/personal-data-flows.md` row 6.
+No by design. Logs intended to carry company/tool/correlation id only; AI Gateway prompt logging should be off. Evidence: `product/docs/stores.md`, `product/docs/personal-data-flows.md`. **GAP:** verify deployed settings.
 
 **Q20. What are your backup and recovery arrangements?**
-Neon performs daily encrypted backups (its claim). A restore has **never been tested** - **GAP**.
-Durable Objects, Workflows and R2 are not covered by a tested recovery plan.
+Provider backups (Neon claim). **GAP:** no restore drill; R2/DO/Workflow recovery not tested.
 
 ## Access control
 
 **Q21. How do users sign in?**
-Better Auth with the organization plugin (migration `0004_better_auth.sql`); the tenant module
-builds the caller from the session (`product/src/tenant/module.ts:31-34`). The deployed sign-in
-path is not verified from here.
+Better Auth org plugin (`product/migrations/0004_better_auth.sql`); tenant context from session (`product/src/tenant/module.ts`). **GAP:** deployed sign-in path not independently verified here.
 
 **Q22. Is multi-factor authentication enforced?**
-No evidence - **GAP.** It is not configured or verified in this repo. This is remediation item 3
-in `framework-review.md`.
+No evidence - **GAP.**
 
 **Q23. Do you have role-based access control?**
-Yes, in code: three roles (owner, reviewer, viewer) in one table (`product/src/core/roles.ts:3-30`),
-checked in the door and every tool.
+Yes. Roles owner/reviewer/viewer (`product/src/core/roles.ts`) checked in code/door/tools.
 
 **Q24. Is access least-privilege?**
-Partly. The Worker's database role has no BYPASSRLS and no DDL, and each table grants only what it
-needs (`product/migrations/0004_door_records.sql:85-103`, `0007_search_pgvector.sql:68-77`).
-Admin access to the Neon owner role and the Cloudflare account has no break-glass procedure -
-**GAP**.
+Partly. DB role/grants limited; no BYPASSRLS/DDL for worker role (migrations). **GAP:** break-glass/admin access procedure not documented.
 
 **Q25. Do you review who has access, regularly?**
-The control now exists: a monthly per-company access review to the owner
-(`product/src/compliance/access-review.ts`). It is **not scheduled or delivered** yet, and no
-review history exists - **GAP** until it runs.
+Control exists (`product/src/compliance/access-review.ts`, test). **GAP:** not scheduled/delivered; no review history.
 
 **Q26. Do you have an audit log of administrative and data actions?**
-The audit log is built (`product/src/compliance/audit.ts`, `product/migrations/0008_audit_and_retention.sql`) with owner-only reads and append-only storage, beside the DSoR door's records. The live sign-in, role-change, export and deletion paths are **not wired to it yet** - **GAP**.
+Built (`product/src/compliance/audit.ts`, migration 0008, tests), append-only, owner-only read, DSoR approval points to door evidence. **GAP:** live sign-in/role-change/export/delete admin paths not fully wired.
 
 **Q27. What happens to access when someone leaves?**
-`MembershipStore.remove` removes a membership, and a removed member is refused at the next request because the role is re-read every time. There is no deprovisioning runbook - **GAP**.
+Membership removal refuses next request (role re-read). **GAP:** no deprovisioning runbook.
 
 **Q28. Do you run background checks on staff?**
-No - **GAP.** One founder, no employees.
+No - **GAP** (solo founder).
 
 ## Application security
 
 **Q29. Do you validate input?**
-Yes: Zod schemas at every boundary (tool inputs, API bodies, stored records). Evidence:
-`product/CLAUDE.md` ("Schemas and validation"), `product/src/dsor/door.ts:20-25`.
+Yes. Zod schemas at boundaries. Evidence: `product/CLAUDE.md`, `product/src/dsor/door.ts`.
 
 **Q30. Do you protect against prompt injection?**
-Partly. Tool results are returned as data, the KSoR only shows approved rules, and the model never decides authority, arithmetic or the company (`product/src/dsor/door.ts`, `product/CLAUDE.md`). A red-team run has not happened - **GAP**.
+Partly. Tool results treated as data; authority/company not from model; DSoR/KSoR controls. **GAP:** red-team not run.
 
 **Q31. Can the AI take actions without a person?**
-It can call tools within a member's role; it cannot approve a close for a person, and every write goes through the door's controls. Evidence: `product/docs/platform-policy.md`, `product/src/dsor/door.ts:101-215`.
+Within role/tool controls only; governed writes go through door; approvals/irreversible actions require appropriate checks. Evidence: `product/src/dsor/door.ts`, `product/docs/platform-policy.md`.
 
 **Q32. Do you have a secure development lifecycle?**
-Partly: TypeScript strict, tests, typecheck, small commits and tags (`AGENTS.md`). One person writes and reviews the code - **GAP** on independent review.
+Partly. TypeScript strict, tests/typecheck, small commits. **GAP:** single reviewer.
 
 **Q33. How do you manage vulnerabilities and dependencies?**
-`npm audit` is in the deploy checklist. There is no dependency-update policy or code scanner - **GAP**.
+`npm audit` in deploy checklist (`product/docs/deploy.md`). **GAP:** no formal dependency/scan cadence.
 
 **Q34. Is there a code review before release?**
-Only by the founder - **GAP** (no second reviewer).
+Founder only - **GAP.**
 
 ## Availability and resilience
 
 **Q35. Do you offer an SLA?**
-No. The pilot terms say there is no service level yet (`docs/pilot-terms.md`).
+No - **GAP/none** (pilot terms draft).
 
 **Q36. Do you monitor uptime and errors?**
-No external monitoring or alerting - **GAP.**
+No external monitoring/alerting - **GAP.**
 
 **Q37. Do you have a disaster-recovery plan?**
-No tested one - **GAP.**
+No tested plan - **GAP.**
 
 **Q38. How do you test changes before production?**
-`product/docs/deploy.md`: typecheck, tests, then staging before production. Staging has been deployed for earlier demos, not for the current version.
+Deploy checklist requires typecheck/tests/staging before production (`product/docs/deploy.md`). **GAP:** current version staging/prod evidence limited.
 
 ## Vendors and third parties
 
 **Q39. Who are your subprocessors?**
-Cloudflare, Neon, Google, and (when used) OpenRouter, Anthropic; Meta for WhatsApp; Stripe planned. The full list with what each sees is `docs/security/subprocessors.md`.
+See `venture/docs/security/subprocessors.md` (Cloudflare, Neon, Google, OpenRouter/Anthropic eval, Meta WhatsApp, Stripe planned; OpenAI not a subprocessor because filter runs on our infra).
 
 **Q40. Have you signed DPAs with them?**
-No - **GAP.** None is signed. Each provider offers terms (Neon and Stripe publish DPAs; the others are to obtain), but nothing is signed in this venture's name.
+No - **GAP.**
 
 **Q41. Do you review vendors for security?**
-No formal review - **GAP.** The subprocessor list is the first inventory.
+No formal review - **GAP** (inventory started).
 
 ## Privacy
 
 **Q42. Do you have a privacy notice?**
-A draft (`docs/privacy-notice.md`), not reviewed by a lawyer - **GAP**.
+Draft (`venture/docs/privacy-notice.md`) - **GAP** (not counsel-reviewed).
 
 **Q43. How does a person exercise their access or deletion rights?**
-The deletion path exists (Q17), but there is no published contact or request procedure - **GAP**.
+Deletion path exists but no published contact/procedure - **GAP**.
 
 **Q44. Do you have a lawful basis and consent for processing?**
-**GAP** - to be decided with a lawyer. The pilot permission request is in `docs/data-permission.md`, and no customer has replied yet (all pending).
+**GAP** - counsel decision needed; data-permission draft exists (`venture/docs/data-permission.md`).
 
 **Q45. Do you collect sensitive personal data?**
-The product can carry personal data in messages and receipts (names, phones, account numbers) and the books themselves. It does not ask for health, biometric or government-id data. The privacy filter is the measured layer (Q14).
+May process personal data in messages/receipts/books (names/phones/account numbers). No intended health/biometric/gov ID collection. Privacy filter is measured control (Q14).
 
 ## Payments and customer rights
 
 **Q46. Do you handle card data?**
-No. Stripe is planned for step 37 and would handle payment details itself (`docs/security/subprocessors.md`).
+No. Stripe planned to handle payment details. **GAP** until implemented.
 
 **Q47. Do customers have audit rights?**
-No written audit right - **GAP.** The pilot terms are a draft and do not grant one.
+No written audit right - **GAP**.
 
 **Q48. Are you insured?**
 No - **GAP.**
 
----
+## Summary
 
-## The summary a buyer should take away
-
-We have real controls in the product - tenant isolation with forced RLS, a role contract, the
-governed door, approved-only expert rules, a measured privacy filter, deletion logic, and now the
-audit log, access review and retention job - and we have honest gaps in the company around it:
-policy, people, monitoring, vendor agreements, independent testing and certification. The
-remediation order is in `docs/security/framework-review.md` section 5. We would rather say that
-plainly than claim a badge we have not earned.
+Real controls exist in code (tenant isolation/forced RLS, roles, DSoR, privacy filter as measured control, deletion/retention/audit/access-review components, tests). Major gaps remain in policy, vendor DPAs/settings, monitoring/IR/recovery, wiring/scheduling, and independent assurance. See `venture/docs/security/framework-review.md` section 5.

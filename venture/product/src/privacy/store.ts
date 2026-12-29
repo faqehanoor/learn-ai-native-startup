@@ -98,3 +98,24 @@ export function neonPlaceholderStore(sql: PrivacySqlClient): PlaceholderStore {
     },
   };
 }
+
+/**
+ * Scheduled retention job (step 31): delete placeholder mappings older than the
+ * founder's retention period for ONE company, under that company's tenant
+ * context. The caller supplies the list of companies as a service identity;
+ * the store/database refuses any other company's rows.
+ *
+ * Retention is a founder decision (personal-data-flows.md). Do not hardcode it.
+ */
+export async function purgeExpiredPlaceholderMappings(input: {
+  store: PlaceholderStore;
+  companyId: string;
+  retentionDays: number;
+  now: Date;
+}): Promise<number> {
+  if (!Number.isInteger(input.retentionDays) || input.retentionDays < 0) {
+    throw new Error("retentionDays must be a non-negative integer (the founder's decision).");
+  }
+  const cutoff = new Date(input.now.getTime() - input.retentionDays * 24 * 60 * 60 * 1000);
+  return input.store.deleteOlderThan(input.companyId, cutoff);
+}

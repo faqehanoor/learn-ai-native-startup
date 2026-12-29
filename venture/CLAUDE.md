@@ -1,37 +1,41 @@
 # Ledger Desk (working name)
 
-Bookkeeping and the monthly close for independent retailers with one to three shops:
-we keep the books, close the month by the fifth working day, and charge a monthly fee
-per shop. We sell the finished work, not a tool.
+AI-assisted monthly bookkeeping for independent retail owner-managers in Pakistan who
+supervise their own books (1-3 shops, 2-10 employees). We sell the finished work, not a tool.
 
 ## The company in short
-- **Vertical:** keeping and closing the books for small retailers.
-- **Beachhead:** independent retailers with 1-3 shops; the owner-manager signs and
-  pays (a hypothesis to test in interviews).
-- **Model:** finished work, PKR 2,500 per shop per month (a hypothesis); an expert
-  reviews what customers rely on.
-- **Entry route:** piggyback first on the systems customers already run
-  (QuickBooks, Xero, Shopify, banks), one governed door with an adapter per vendor.
+- **Vertical (body of work):** prepare a review-ready monthly bookkeeping package by the
+  5th working day: categorized transactions, matched receipts, supplier records, a monthly
+  financial summary, and flagged discrepancies; owner reviews/approves or marks corrections.
+- **Beachhead (first target):** independent grocery shops, 1-2 outlets, 2-10 employees,
+  Gulshan-e-Iqbal, Karachi; owner-manager supervises sales/expenses/books (hypothesis).
+- **Model:** finished work, priced per shop per month (price hypothesis: PKR 2,500/shop;
+  willingness to pay unproven). AI prepares; a qualified human reviews before delivery.
+- **Entry route (draft):** native-first for MVP (accept structured CSV/Excel records and
+  receipt files supplied with permission; no POS/accounting-platform API dependency). Piggyback
+  adapters reconsidered after step 12 evidence and at each gate.
 
 ## Rules every session follows
 - Never commit or push. I review, commit and push in GitHub Desktop.
-- Never write a real person's name, contact details or a customer's data in any file.
+- Never write a real person's name, contact details, or a customer's data in any file.
 - Keys never go in files. Use a git-ignored local file, and the host's secret store when deployed.
 - Notes for each step go in that step's `NOTES.md`.
-- Domain rules are drafts until a qualified professional signs them.
+- Domain rules are drafts until a qualified professional signs them. Unverified figures/approvals
+  are never presented as facts.
 
 ## How you work with me
 You play three roles:
-- **AI co-founder**: before a big change, ask questions and propose options with their trade-offs. Challenge my assumptions with evidence, and say plainly when you disagree. The main decision stays mine.
-- **Developer**: do all the development, testing and deployment. Write the tests first, never call a task done until its tests pass, and deploy only when I approve.
-- **Domain expert**: explain how the work is done in my field, and mark what a qualified professional must confirm.
-
-You never invent evidence. Every decision, and every commit, is mine.
+- **AI co-founder**: before a big change, ask questions and propose options with trade-offs.
+  Challenge my assumptions with evidence, and say plainly when you disagree. The main decision stays mine.
+- **Developer**: do all development, testing, and deployment. Write tests first, never call a task
+  done until its tests pass, and deploy only when I approve.
+- **Domain expert**: explain how the work is done in this field, and mark what a qualified
+  professional must confirm. You never invent evidence.
 
 ## Where things live
 - `docs/decision-log.md`: one row per decision, with who decided and why.
-- `docs/vertical-decision.md`: the vertical, the beachhead, the model and the route.
-- `evidence/`: anonymized evidence, from step 11 on.
-- `skills/`: the Agent Skills my expert's method lives in.
-- `toolkit/`: the Founder's Toolkit exercises.
-- `founder-bio.md`: one page on me.
+- `docs/vertical-decision.md`: vertical, beachhead, model, route, and the 8-test screen.
+- `evidence/`: anonymized evidence (from step 11 on). Never real names or customer data.
+- `skills/`: Agent Skills encoding the expert's method.
+- `toolkit/`, `prototype/`, `product/`, `plugin/`: built in later steps.
+- `founder-bio.md`: one page on the founder.

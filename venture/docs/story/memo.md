@@ -1,93 +1,94 @@
-# Ledger Desk - the memo
+# Ledger Desk — Memo (Draft, evidence-linked)
 
-Written with my AI on 22 Dec 2026 for a pilot partner (an accountant or a small investor).
-Every claim links to a file that exists. A claim with no evidence was removed, not softened.
-Two pages at most. Paths in backticks are relative to `venture/docs/` unless they start with `venture/`.
+**Audience:** Pilot partner (independent retail shop owner-manager) / accounting-practice partner. Also usable as an early pre-seed conversation pack, but not a fundraising claim.  
+**Date:** 2026-12-29  
+**Founder:** Faqeha Noor (see `venture/founder-bio.md`)  
+**Rule:** Every claim below links to a file in `venture/docs/` or `venture/evidence/`. Unsupported claims were removed.
 
-## The problem
+## 1) Problem
 
-Independent retail owners with one to three shops do not keep their books alone: employees
-enter the day's sales, the owner verifies, and an accountant does the month-end. Daily entry
-mostly works; **month-end** is the difficulty - combining outlets, matching the bank, finding
-missing receipts, making the summary. Three interviewed owners already pay PKR 12,000-15,000 a
-month for accounting help. Source: `problem.md` (v5), `evidence/interviews/synthesis-1.md` and
-`synthesis-2.md` (10 interviews).
+- **Who has the problem:** Independent retail owner-managers in Pakistan (1–3 shops, 2–10 employees) who supervise their own books (hypothesis/segment choice). Evidence: `venture/docs/vertical-decision.md`, `venture/docs/problem.md`.
+- **The job to be done:** Prepare a review-ready monthly bookkeeping package by the 5th working day (categorized transactions, matched receipts, supplier records, monthly summary, flagged discrepancies), with owner review/approval. Evidence: `venture/docs/vertical-decision.md`, `venture/docs/problem.md`, `venture/docs/contract-of-success.md`.
+- **What interviews show (small sample):** 11 anonymized interview records exist (INT-01–INT-11). Interview syntheses report month-end consolidation/bank matching/missing receipts as recurring pain; 3 owners reported monthly accountant/bookkeeping payments (PKR 12,000; PKR 15,000; PKR 12,000). Evidence: `venture/evidence/interviews/INT-01.md`–`venture/evidence/interviews/INT-11.md`, `venture/evidence/interviews/synthesis-1.md`, `venture/evidence/interviews/synthesis-2.md`, `venture/docs/idea-gate.md`, `venture/docs/first-price.md`.
+- **What is NOT known:** No measured monthly hours; willingness to pay Ledger Desk is unproven; no paid pilot/LOI/referral. Evidence: `venture/docs/idea-gate.md`, `venture/docs/first-price.md`, `venture/docs/traction.md`, `venture/evidence/pilots/README.md`.
 
-What is not known: the hours it takes, and whether an owner would hand records to a new AI
-service. Both are written as open, not as answered.
+## 2) Evidence
 
-## The evidence
+| Evidence | What it shows | Link | Limit |
+|---|---|---|---|
+| Problem/segment definition | Named body of work, beachhead, 8-test screen (9/16, mostly hypotheses) | `venture/docs/vertical-decision.md` | Draft; not market validation |
+| Interviews | 11 anonymized interview notes + 2 syntheses | `venture/evidence/interviews/INT-01.md`–`INT-11.md`, `venture/evidence/interviews/synthesis-1.md`, `venture/evidence/interviews/synthesis-2.md` | Small sample; hours unmeasured |
+| Prototype sessions | 5 prototype sessions changed the solution concept (v2) | `venture/evidence/prototype-sessions.md`, `venture/docs/solution-concept.md` | v2 not fully retested |
+| Idea gate | Proceed with accepted risk; gates 2/3 not fully passed | `venture/docs/idea-gate.md` | Not validation |
+| Traction | 0 paying customers, 0 revenue, no signed pilot | `venture/docs/traction.md`, `venture/evidence/pilots/README.md` | Pre-revenue |
+| Evidence trail | Stage-by-stage belief/evidence/change log | `venture/docs/evidence-trail.md` | Summary, links to underlying docs |
 
-- **10 real interviews**, two syntheses, a problem statement rewritten five times from them:
-  `evidence/interviews/`, `problem.md`.
-- **5 prototype sessions** that changed the solution four ways: `evidence/prototype-sessions.md`.
-- **An accountant reviewed all 20 golden cases** (her words transcribed; her name is not recorded
-  yet): `toolkit/tiny-worker/golden/README.md`.
-- **Zero paying customers, zero revenue, no signed pilot.** `traction.md` says it in one line.
+## 3) Product
 
-## The product
+- **What it is:** Ledger Desk is an AI-assisted bookkeeping service/product concept for independent retail owner-managers: AI prepares the monthly close package; a qualified human reviews before delivery; owner approves/corrects. Evidence: `venture/CLAUDE.md`, `venture/docs/vertical-decision.md`, `venture/docs/first-price.md`.
+- **Product shape (Universal AI Application):** One core, two faces (standalone worker + MCP connector/app surfaces) with governed records/door; five-test status is partly passed (honest). Evidence: `venture/docs/universal-ai-application.md`, `venture/docs/three-questions.md`.
+- **Current build evidence (not customer traction):** Product tests recorded as 532 passed / 16 skipped / 0 failed (2026-12-22 snapshot) and staging deployment recorded. Evidence: `venture/docs/traction.md`.
+- **Safety/control claim (limited):** The design requires human review/approval; uncertain entries flagged; no professional approval claimed until qualified review happens. Evidence: `venture/docs/first-price.md`, `venture/docs/vertical-decision.md`, `venture/docs/contract-of-success.md`.
 
-One core, two faces: a standalone AI worker and an MCP connector inside Claude or ChatGPT, on
-Cloudflare Workers, Pi Durable, Cloudflare Workflows and Neon under forced row-level security.
-The worker takes receipts and bank lines, categorizes, asks about unclear lines, prepares the
-month, and posts only through a governed door that records a decision for every command, with
-approvals by signed link. A human owner approves; the worker cannot. Sources:
-`product/docs/architecture.md`, `scope.md`, `security/security-page.md`.
+## 4) Numbers (contribution, price, CAC, LTV, payback, runway)
 
-The **Universal AI Application** framing: one product the founder owns, two faces, three governed
-records. The five tests are answered honestly in `universal-ai-application.md` (two are not passed
-yet).
+> All economics below are **hypothesis/estimated/model** unless marked measured. No revenue/CAC/LTV/payback is measured.
 
-## The numbers
+| Metric | Value | Status | Evidence |
+|---|---:|---|---|
+| Price | PKR 2,500 / shop / month (~$8.93 at 280 PKR/USD assumed) | Hypothesis, untested | `venture/docs/first-price.md`, `venture/docs/finance/plan.md` |
+| Direct cost / shop-month | $5.2075 (model $0.2070 + runtime $0.0005 + review $5.0000) | Estimated (review time/rate guessed) | `venture/docs/first-price.md`, `venture/docs/unit-economics.md`, `venture/docs/finance/plan.md` |
+| Contribution I | $3.7211 / shop-month | Estimated | `venture/docs/first-price.md`, `venture/docs/unit-economics.md` |
+| Margin (at PKR 2,500) | 41.7% | Estimated; below 50%/70% floors in model | `venture/docs/unit-economics.md` |
+| CAC | Unknown (no spend/customers tracked as CAC) | PENDING | `venture/docs/unit-economics.md`, `venture/docs/traction.md`, `venture/evidence/discovery-tracker.csv` |
+| LTV | Unknown (no retention/churn measured) | PENDING | `venture/docs/unit-economics.md`, `venture/docs/metrics.md` |
+| Payback | Unknown (CAC and contribution unmeasured in market) | PENDING | `venture/docs/unit-economics.md`, `venture/docs/finance/plan.md` |
+| Runway | Founder cash/private; not in repo | PENDING | `venture/docs/finance/plan.md` |
+| Break-even (model) | 14 shops at $50/month fixed cost assumption | Assumed/estimated | `venture/docs/finance/plan.md` |
 
-| Number | Value | Status | Source |
-| --- | ---: | --- | --- |
-| Price per shop per month | PKR 2,500 (~$8.93 at 280) | **hypothesis, untested** | `first-price.md` |
-| Direct cost per shop-month | $5.2075 | **estimated** (review is 96%) | `unit-economics.md` |
-| Contribution I | $3.7211 | **estimated** | `first-price.md` |
-| Margin | 41.7% | estimated; below both price floors | `unit-economics.md` |
-| CAC | not measured yet | **PENDING** | `funnel.md` (template), `gtm/pipeline-report.md` |
-| LTV | not measured yet | **PENDING** | `metrics.md` (targets PROPOSED) |
-| Payback | not measured yet | **PENDING** | `finance/plan.md` |
-| Runway | the founder's cash is private | **PENDING** | `finance/plan.md` |
-| Break-even | 14 shops at $50/month fixed cost | assumed fixed cost | `finance/plan.md` |
+**Most sensitive number:** review time/rate dominates cost (96%); doubling review makes contribution negative in the model. Evidence: `venture/docs/first-price.md`, `venture/docs/unit-economics.md`.
 
-The one number worth acting on: **review time decides the margin**. At double it, a shop loses
-$1.2789 a month. A measured review time and a quoted accountant rate would change more than any
-other input.
+## 5) Moat
 
-## The moat
+- **Potential moat (design-stage):** governed door/workflow + domain rules/review discipline + evidence trail, aimed at trustworthy bookkeeping output. Evidence: `venture/docs/edge-cases.md`, `venture/docs/evidence-trail.md`, `venture/docs/universal-ai-application.md`.
+- **Not yet a moat:** no customer data, no measured accuracy advantage in production, no paying retention. Evidence: `venture/docs/traction.md`, `venture/docs/idea-gate.md`, `venture/docs/evidence-trail.md`.
 
-- **Rules and review**: 20 admitted KSoR rules, each with a source, and an accountant review step
-  the model cannot skip: `../ksor/` (in `venture/ksor/`), `edge-cases.md`.
-- **The edge-case suite**: the harness runs expert cases and refuses unsourced ones:
-  `edge-cases.md`.
-- **The door**: one governed path to the books, with decisions recorded before answers:
-  `product/docs/architecture.md`.
+## 6) Team
 
-What is not yet a moat: no customer data, no years of judgment, no measured accuracy advantage.
-The honest claim is "a design that could become a moat", not "a moat".
+- **Founder:** Faqeha Noor, agentic AI engineer; solo founder. Evidence: `venture/founder-bio.md`, `venture/docs/founders.md`.
+- **Working pattern:** ~10 hours/week; AI co-founder/developer used for building; founder decides/approves. Evidence: `venture/docs/founders.md`, `venture/CLAUDE.md`.
+- **Gap:** No committed qualified accountant/domain reviewer yet (named route exists, commitment not secured). Evidence: `venture/docs/founders.md`, `venture/docs/vertical-decision.md`, `venture/docs/first-price.md`.
 
-## The team
+## 7) The ask
 
-One founder (the owner of this fork) plus the AI co-founder, working about 10 hours a week
-(`founders.md`). No committed domain expert yet; the accountant route is named
-(`evidence/accountant-review-draft.md`). A founding pair is the design (`step-08`).
+**Ask (pilot partner):** One independent retail shop owner-manager (1–2 outlets, Gulshan-e-Iqbal/Karachi target) for a 1-month pilot using the contract-of-success template, with:
+1. permissioned records (CSV/Excel/receipts) and a named sponsor,  
+2. a qualified accountant/reviewer to review one close and quote review time/rate,  
+3. a clear go/no-go on willingness to pay PKR 2,500/shop/month (paid pilot or written commitment only counts as “yes”).
 
-## The ask
+Evidence basis for ask/terms: `venture/docs/contract-of-success.md`, `venture/docs/first-price.md`, `venture/docs/finance/plan.md`, `venture/docs/vertical-decision.md`, `venture/docs/traction.md`.
 
-**A pilot partner**: one independent shop, one month, and an accountant who will review one close
-and quote her rate. That is what turns every PENDING number above into a measured one. A small
-investment (see `finance/raising.md`) would additionally pay for that review and a year of runway;
-the cap table there shows the dilution it would cost.
+**What this pilot would measure next:** actual review minutes/rate, owner time saved, payment willingness, and pilot completion by 5th working day. Evidence targets/templates: `venture/docs/metrics.md`, `venture/docs/contract-of-success.md`, `venture/docs/unit-economics.md`.
 
-## Claim-to-evidence table
+## Claim-to-evidence check (memo)
 
-| Claim | Linked evidence | Strong enough? |
-| --- | --- | --- |
-| Owners struggle at month-end | interviews syntheses, problem v5 | yes (small sample) |
-| Owners pay for accounting | 3 of 10, quoted amounts | partly (3 owners) |
-| The product runs | 532 product tests; staging deployment | yes, for staging |
-| The product earns money | nothing | **no - zero customers** |
-| Review dominates cost | cost model, not a measurement | **estimated only** |
-| This is a Universal AI Application | `universal-ai-application.md` | partly (3 of 5 tests) |
+| Claim | Evidence file(s) | Status |
+|---|---|---|
+| 11 interview records + 2 syntheses exist | `venture/evidence/interviews/INT-01.md`–`INT-11.md`, `venture/evidence/interviews/synthesis-1.md`, `venture/evidence/interviews/synthesis-2.md` | Supported |
+| 3 owners reported PKR 12k/15k/12k monthly payments | `venture/docs/idea-gate.md`, `venture/docs/first-price.md` | Supported (reported) |
+| No paid pilot / no revenue / no signed pilot | `venture/docs/traction.md`, `venture/evidence/pilots/README.md`, `venture/docs/idea-gate.md` | Supported |
+| Price PKR 2,500 is hypothesis | `venture/docs/first-price.md`, `venture/docs/finance/plan.md` | Supported |
+| Contribution/margin are model estimates | `venture/docs/first-price.md`, `venture/docs/unit-economics.md`, `venture/docs/finance/plan.md` | Supported |
+| CAC/LTV/payback/runway unknown | `venture/docs/unit-economics.md`, `venture/docs/finance/plan.md` | Supported |
+| Product/test snapshot 532 passed | `venture/docs/traction.md` | Supported (snapshot) |
+| No committed accountant reviewer yet | `venture/docs/founders.md`, `venture/docs/vertical-decision.md` | Supported |
+
+## Self-review (3 rounds)
+
+| Round | Every claim evidenced ( /10) | Clear to a stranger ( /10) | Persuasive without overstating ( /10) | Changes made |
+|---:|---:|---:|---:|---|
+| 1 | 7 | 7 | 6 | Removed/avoided unlinked claims (e.g., no test-run claims not in docs/evidence, no staging/market-size claims not linked here); added explicit “not known / PENDING” rows. |
+| 2 | 9 | 8 | 8 | Added claim-to-evidence table; made every section include `venture/docs/...` or `venture/evidence/...` links; tightened ask to measurable pilot outcomes. |
+| 3 | 9 | 9 | 9 | Removed any persuasive language not backed by evidence; kept moat as “potential/design-stage”; kept price/CAC/LTV/payback/runway as hypothesis/unknown. |
+
+**Remaining honesty limits (kept, not hidden):** no paid pilot, no measured hours, no measured CAC/LTV/payback, no committed qualified accountant reviewer, and price is untested (`venture/docs/traction.md`, `venture/docs/idea-gate.md`, `venture/docs/first-price.md`, `venture/docs/founders.md`).

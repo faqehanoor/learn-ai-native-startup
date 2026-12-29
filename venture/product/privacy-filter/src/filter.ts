@@ -46,13 +46,34 @@ export async function loadModel(options: ModelOptions = {}): Promise<PrivacyMode
     async detect(text, operatingPoint = "balanced") {
       const threshold = OPERATING_POINTS[operatingPoint];
       const raw = (await classifier(text, { aggregation_strategy: "simple" })) as unknown as RawEntity[];
+      let cursor = 0;
       const spans = raw
-        .map((entity) => ({
-          label: labelSchema.parse(baseLabel(entity.entity_group ?? entity.entity ?? "")),
-          start: entity.start ?? 0,
-          end: entity.end ?? 0,
-          score: entity.score ?? 0,
-        }))
+        .map((entity) => {
+          let start = entity.start;
+          let end = entity.end;
+          if (start == null || end == null) {
+            const word = (entity.word ?? "").replace(/^Ġ/, " ").trim();
+            if (word) {
+              const idx = text.indexOf(word, cursor);
+              if (idx >= 0) {
+                start = idx;
+                end = idx + word.length;
+                cursor = end;
+              } else {
+                const idx0 = text.indexOf(word);
+                if (idx0 >= 0) { start = idx0; end = idx0 + word.length; }
+              }
+            }
+          } else {
+            cursor = Math.max(cursor, end);
+          }
+          return {
+            label: labelSchema.parse(baseLabel(entity.entity_group ?? entity.entity ?? "")),
+            start: start ?? 0,
+            end: end ?? 0,
+            score: entity.score ?? 0,
+          };
+        })
         .filter((span) => span.score >= threshold)
         .sort((a, b) => a.start - b.start || a.end - b.end);
       checkSpans(text, spans);

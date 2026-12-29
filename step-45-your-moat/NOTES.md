@@ -46,3 +46,9 @@ If I did this step again, I would collect the real expert cases first, because t
 1. I learned that a company's competitive advantage can come from solving difficult edge cases, building switching costs, and creating valuable integrations. I also learned that founders need pivot triggers and a moat scorecard to evaluate their position.
 2. The difficult part was understanding what makes a product genuinely difficult to replace. I understood that simply having more features does not create a strong competitive advantage. Deep customer understanding and reliable workflows matter too.
 3. I will explore competitive advantage, customer retention, switching costs, integration strategies, and product differentiation.
+
+## Five-moat self-score (founder, 2026-12-29)
+
+Founder claimed: niche 3/3, data 3/3, workflow 3/3, distribution 3/3, choice of model 3/3.
+
+Co-founder challenge (evidence): not supported by current evidence. Draft evidence-backed scores in enture/docs/moat.md: niche 1, data 0, workflow 0, distribution 0, choice of model 0 (no pilots/paying users, no real correction/learning data, no customer-built workflows, no repeatable channel/CAC, no worker-vs-plain-model or second-model run; edge cases are founder-confirmed drafts, not accountant-signed).

@@ -1,47 +1,62 @@
-# Outreach: templates, cadence and the schedule
+# Outreach setup (channel: outbound DMs to shop owners)
 
-Prepared by the AI on 21 Dec 2026. **You approve every batch before anything is sent.**
-Contact details stay outside Git (the tracker holds IDs, segments and status only).
+Drafted 2026-12-29. **Founder approves every batch before anything is sent.** No messages are sent by AI. No personal details go in Git.
 
-## The tracker (in Git, no personal details)
+## Channel
+Outbound direct messages to independent retail shop owners (Gulshan-e-Iqbal beachhead; 1–2 outlets). See `venture/docs/channel.md` and `venture/evidence/channel/experiment-01..03.md`.
 
-| Column | Example |
-| --- | --- |
-| id | `T-014` |
-| segment | accountant / retailer / association |
-| status | `new`, `contacted-1`, `contacted-2`, `replied`, `call`, `pilot`, `no` |
-| date | 2026-12-21 |
+## Tracker (Git-safe)
 
-Names, numbers and emails live in your own private file, joined by `id`.
+- Git tracker (IDs/segment/status/date only): `venture/evidence/channel/tracker.csv`
+- Contact details (names, phone numbers, handles, addresses) stay **outside the repo** in a private file controlled by the founder (not committed). The private file may map an ID to contact details; Git never does.
+- Status values: `new`, `contacted-1`, `contacted-2`, `replied`, `call`, `demo`, `pilot`, `no`, `stopped` (asked to stop / do not contact).
 
-## Templates (drafts - your words win)
+## Message templates (draft — founder reviews before use)
 
-**First message (short, specific):**
+Use plain language. No unproven claims. No personal data. Do not promise price/outcome you cannot prove.
 
-> Subject: a question about closing your clients' books
->
-> Hi - I'm building Ledger Desk, a monthly bookkeeping close for small retailers. You
-> already serve shops like these, so I'd like your view: what takes the most time in
-> their close? If it is useful, I'll show you a working month in 15 minutes.
+### Template A (pain-first, exp-02)
+> Assalam o alaikum. I’m working with small shop owners on month-end bookkeeping (matching sales, receipts, and bank entries). If you handle your shop’s books, can I ask one question: what takes the most time at month end? If it’s useful, I can share a short 15-minute call slot. Reply “stop” anytime and I won’t message again.
 
-**Follow-up 1 (after 4 working days):** one sentence, a new fact or a smaller ask.
+### Template B (accountant-respecting, exp-03)
+> Assalam o alaikum. I’m building a small service that prepares a review-ready month-end bookkeeping package for shop owners, so your accountant can check and you approve it (it doesn’t replace your accountant). If you’re open to it, may I ask: how do you handle month-end records today? Reply “stop” anytime and I won’t message again.
 
-**Follow-up 2 (after 7 more days):** the last one - "should I close this for now?"
+### Follow-up 1 (max 2 follow-ups total)
+> Just a gentle follow-up on my last message. If month-end bookkeeping is not a problem for you, no worries at all. If it is, I’m happy to hear your experience in a short call. Reply “stop” anytime.
 
-## Cadence (at most two follow-ups)
+### Follow-up 2 (final)
+> Last follow-up from me. If you’d like, I can share a 15-minute slot to understand your month-end process. If not, I’ll close this here. Thank you.
 
-Day 0 first message -> day 4 follow-up 1 -> day 11 follow-up 2 -> stop.
+## Follow-up cadence (max 2 follow-ups)
 
-## The schedule (you choose one)
+- Day 0: first message (batch approved by founder).
+- Day 3: follow-up 1 only if no reply and not `stopped`.
+- Day 7: follow-up 2 only if no reply and not `stopped`. Then stop.
+- Stop immediately on any “stop / not interested / don’t contact” response; mark `stopped`/`no`. Never message again.
 
-- **Option A - a Cron Trigger in `venture/product/`:** the Worker drafts each batch
-  from the tracker and waits for your approval. Contact details arrive from a
-  Worker secret, never the repo.
-- **Option B - a scheduled Claude task:** the same draft-and-wait, run in a session.
+## Approval gate (required)
 
-Choice: _to fill_.
+1. Draft batch is prepared from the tracker (IDs/segments/statuses only).
+2. Founder reviews the exact messages + recipient IDs.
+3. Founder approves the batch (written approval in notes/chat).
+4. Only then messages are sent by the founder (or a tool the founder explicitly runs). 
+5. Tracker is updated with status/date (no contact details).
 
-## The rules I must check myself
+## Schedule (founder chooses one)
 
-Unsolicited messages are regulated in my country (and in the recipient's). I check the
-current rules before sending - this document does not state them for me.
+- **Option A — Scheduled Claude task (no product code):** a scheduled task drafts the next batch from `venture/evidence/channel/tracker.csv` and posts it for founder approval. Nothing is sent automatically.
+- **Option B — Cron Trigger in `venture/product/` (code):** a Cron Trigger prepares a draft batch (and/or reminder) on a schedule; delivery still requires founder approval. Needs code + deploy approval; no secrets in chat.
+
+**Founder choice (to confirm):** ____ (A or B). Until chosen, batches are drafted manually on request.
+
+## Unsolicited-message rules (Pakistan) — where you must check (not legal advice)
+
+I cannot state the rules from memory. Before sending unsolicited messages, check the official/current sources and get qualified local advice:
+
+- **PTA (Pakistan Telecommunication Authority)** — official regulations/guidance on unsolicited communications/spam/telemarketing (check PTA’s current rules and any “Do Not Call/unsolicited communication” regime on pta.gov.pk).
+- **PECA 2016 (Prevention of Electronic Crimes Act)** and any applicable rules — check the official text/current enforcement guidance for electronic communications.
+- **Platform terms/policies** for the DM medium you use (Meta/Instagram/WhatsApp/Facebook) — consent, opt-out, messaging limits, and business-messaging rules.
+- **Your own consent/opt-out record** — keep evidence of consent/opt-out outside Git; honour “stop” immediately.
+- **Qualified local adviser** — confirm what applies to your exact message type, channel, and business before scaling.
+
+Also follow `docs/privacy-and-evidence.md`: no real names/contact details in the repo; no invented evidence.

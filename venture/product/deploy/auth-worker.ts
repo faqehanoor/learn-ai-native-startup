@@ -9,6 +9,10 @@ import { createAuth, type AuthEnv } from "./auth.js";
 import { handleApi } from "../src/tenant/api.js";
 import type { MembershipStore } from "../src/tenant/memberships.js";
 import { sessionFromAuth } from "../src/tenant/module.js";
+import { draftOutreachBatch, parseTrackerCsv } from "../src/outreach/batch.js";
+import { runWeeklyBrief, type BriefSender } from "../src/operations/brief-runner.js";
+import type { ContributionSnapshot, FunnelCounts } from "../src/operations/weekly-brief.js";
+import type { UsageRow } from "../src/usage/usage.js";
 
 // The Durable Objects and the Workflow stay bound to this Worker.
 export { ConversationDO, CoordinatorDO } from "./stage2-worker.js";
@@ -20,6 +24,93 @@ type Env = AuthEnv;
 // connection pool's I/O from the request that created it ("Cannot perform I/O on
 // behalf of a different request"). The pool is closed before the request returns.
 export default {
+  // Step 41 (option B): draft outreach batches on a schedule. NEVER sends messages.
+  // Step 42: Monday weekly metrics brief (Cron "0 8 * * 1"). Sends only when
+  // deployment adapters are configured; reads each company's usage under its own
+  // RLS/audited service identity (per-company usageFor). No customer names.
+  async scheduled(controller: ScheduledController, env: Env & {
+    TRACKER_CSV?: string;
+    BRIEF_TO?: string;
+    BRIEF_COMPANY_IDS?: string;
+    BRIEF_USAGE_JSON?: string;
+    BRIEF_PREVIOUS_USAGE_JSON?: string;
+    BRIEF_CONTRIBUTION_JSON?: string;
+    BRIEF_PREVIOUS_CONTRIBUTION_JSON?: string;
+    BRIEF_FUNNEL_JSON?: string;
+    BRIEF_PREVIOUS_FUNNEL_JSON?: string;
+  }, _ctx: ExecutionContext): Promise<void> {
+    const today = new Date().toISOString().slice(0, 10);
+
+    // Monday 08:00 UTC: weekly metrics brief.
+    if (controller.cron === "0 8 * * 1") {
+      const to = env.BRIEF_TO;
+      if (!to) {
+        console.log(JSON.stringify({ kind: "weekly-brief", generatedAt: today, sent: false, note: "BRIEF_TO not configured; no brief sent. Configure per-company RLS usage source + email sender." }));
+        return;
+      }
+      const companyIds = JSON.parse(env.BRIEF_COMPANY_IDS ?? "[]") as string[];
+      const usage = JSON.parse(env.BRIEF_USAGE_JSON ?? "[]") as UsageRow[];
+      const previousUsage = JSON.parse(env.BRIEF_PREVIOUS_USAGE_JSON ?? "[]") as UsageRow[];
+      const contribution = JSON.parse(env.BRIEF_CONTRIBUTION_JSON ?? "null") as ContributionSnapshot | null;
+      const previousContribution = JSON.parse(env.BRIEF_PREVIOUS_CONTRIBUTION_JSON ?? "null") as ContributionSnapshot | null;
+      const funnel = JSON.parse(env.BRIEF_FUNNEL_JSON ?? "null") as FunnelCounts | null;
+      const previousFunnel = JSON.parse(env.BRIEF_PREVIOUS_FUNNEL_JSON ?? "null") as FunnelCounts | null;
+      if (!contribution || !funnel || companyIds.length === 0) {
+        console.log(JSON.stringify({ kind: "weekly-brief", generatedAt: today, sent: false, note: "Missing BRIEF_COMPANY_IDS/BRIEF_CONTRIBUTION_JSON/BRIEF_FUNNEL_JSON; no brief sent." }));
+        return;
+      }
+      // NOTE: This env-JSON path is a staging/dry-run wiring. Production must supply
+      // usageFor that reads each company under its own RLS/audited service identity.
+      const usageByCompany = new Map<string, UsageRow[]>();
+      for (const row of usage) {
+        const list = usageByCompany.get(row.companyId) ?? [];
+        list.push(row);
+        usageByCompany.set(row.companyId, list);
+      }
+      const prevByCompany = new Map<string, UsageRow[]>();
+      for (const row of previousUsage) {
+        const list = prevByCompany.get(row.companyId) ?? [];
+        list.push(row);
+        prevByCompany.set(row.companyId, list);
+      }
+      const sender: BriefSender = {
+        async send(message) {
+          // Deployment must replace with a real email sender (secret-configured). No secrets in repo.
+          console.log(JSON.stringify({ kind: "weekly-brief.email", to: message.to, subject: message.subject }));
+          console.log(message.text);
+        },
+      };
+      // weekOf = the Monday of the previous week (the week being reported).
+      const d = new Date(`${today}T00:00:00Z`);
+      d.setUTCDate(d.getUTCDate() - 7);
+      const weekOf = d.toISOString().slice(0, 10);
+      const result = await runWeeklyBrief({
+        weekOf,
+        now: () => new Date(`${today}T08:00:00Z`),
+        companies: async () => companyIds,
+        usageFor: async (companyId) => usageByCompany.get(companyId) ?? [],
+        contribution: async () => contribution,
+        previousContribution: async () => previousContribution ?? undefined,
+        funnel: async () => funnel,
+        previousFunnel: async () => previousFunnel ?? undefined,
+        sender,
+        to,
+      });
+      console.log(JSON.stringify({ kind: "weekly-brief", generatedAt: today, weekOf, sent: result.sent, companies: result.companies }));
+      return;
+    }
+
+    // Outreach batch draft (Mon/Thu 04:00 UTC). NEVER sends messages.
+    const csv = env.TRACKER_CSV ?? "";
+    if (!csv.trim()) {
+      console.log(JSON.stringify({ kind: "outreach.batch", generatedAt: today, requiresApproval: true, sendsNothing: true, messages: [], note: "No TRACKER_CSV bound; draft nothing. Founder must provide tracker and approve batches." }));
+      return;
+    }
+    const batch = draftOutreachBatch(parseTrackerCsv(csv), today);
+    // Draft only. A human-approved send step is separate and never automatic.
+    console.log(JSON.stringify({ kind: "outreach.batch", ...batch }));
+  },
+
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const auth = createAuth(env);

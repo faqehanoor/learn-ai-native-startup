@@ -1,64 +1,43 @@
-# Experiment 03: the plan
+# Experiment 03: Outbound DMs — accountant-referral angle (plan)
 
-Date: 21 Dec 2026
-Status: plan only - not run yet
+Date: 2026-12-29
+Channel: Outbound direct messages to independent retail shop owners (from `venture/docs/channel.md`).
+Status: plan only - not run yet.
 
-Channel: the founder's channel: ____ (from `venture/docs/channel.md`).
-
-> **TO CONFIRM (founder):** the channel, your hypothesis and your number are yours to set. The AI
-> proposal in this file was written before the channel was chosen: if it is for a different
-> channel than yours, reject it and rewrite it for your channel.
+> **Founder confirmed (2026-12-29):** channel + experiments 1-3 confirmed as written (hypothesis and success number). Plan only (no results invented). Tracker in Git holds IDs/segment/status/date only; contact details stay outside the repo. You approve each batch before it is sent.
 
 ## Hypothesis
 
-My hypothesis (founder, written before the experiment runs):
+My hypothesis (founder, confirm/rewrite before the experiment runs):
 
-> ____
-
-AI proposal (the founder rewrites or rejects):
-
-> If I publish a complete directory listing for Ledger Desk, at least 2 owners will start a
-> conversation within 30 days, because buyers already search the directory for bookkeeping
-> help.
-
-Assumptions in this proposal (unverified): the listing is accepted (step 40's plugin or app may
-still be in review); the directory shows aggregate views; owners who see it can start a
-conversation without a phone number.
+> If I send 20 direct messages to independent retail shop owners that acknowledge their accountant already helps and offer a "review-ready month-end package your accountant can check" (not replacing the accountant), at least 2 owners will agree to a 15-minute call or a demo, because 7/10+ interviewed owners already share records with an accountant and 3/11 reported paying PKR 12,000–15,000/month (syntheses 1–2), so a trust-respecting offer may convert better than a cold "AI bookkeeping" pitch.
 
 ## What I will do
 
-1. Prepare the listing: the name, one-line promise, screenshots, a demo shop with synthetic data,
-   and the support link. No customer's data appears in any of it.
-2. Submit it to the directory chosen in step 40 (or the incumbent marketplace, if that is the
-   channel). Keep the submission confirmation as evidence.
-3. Reply to every enquiry within one working day: one question, then a 15-minute call.
-4. Record aggregate views and installs from the provider's dashboard (numbers only), and each
-   enquiry in the tracker by ID with its status and date.
-5. Record the hours I spend, for CAC in `venture/docs/funnel.md`.
-6. After 30 days, count what happened and fill the Results table below.
+1. Draft one accountant-respecting message template (complements accountant; review-ready package; owner approves) + at most 2 follow-ups. No unproven claims, no prices promised as fact beyond the hypothesis.
+2. Select 20 new owners (IDs only), same beachhead segment. No duplicates from exp-01/02.
+3. Check local unsolicited-message rules before sending; record consent as required (outside Git).
+4. Send in small batches; I approve each batch before it goes. Follow up at most twice.
+5. Log per ID: status (`new`, `contacted-1`, `contacted-2`, `replied`, `call`, `demo`, `pilot`, `no`), date, segment, and whether they mention an existing accountant (yes/no/unknown) — anonymized.
+6. Record hours spent and any direct spend (for CAC). Stop if asked.
 
 ## The number that would confirm or refute it
 
-My number (founder): ____
+My number (founder, confirm): **>= 2 owners agree to a 15-minute call or demo out of 20 valid outreach attempts**.
 
-AI proposal (rewrite or reject): **at least 2 conversations from at least 10 qualified views in
-30 days.**
-
-- Confirms it: 2 or more owners start a conversation.
-- Refutes it: 0 owners start a conversation, with 10 or more views.
-- Inconclusive: fewer than 10 views, or the listing was not live for the whole 30 days.
+- Confirms it: 2 or more calls/demos agreed from 20 valid outreach attempts.
+- Refutes it: 0 calls/demos agreed from 20 valid outreach attempts.
+- Inconclusive: 1 call/demo, or replies show interest but no scheduled next step within 7 days.
 
 ## The time it takes
 
-About 30 days of calendar time (the directory's review plus the waiting for buyers) and 5-6 hours
-of my time (assumption: preparing the listing, the submission, and two or three short replies).
+Calendar: 1–2 weeks. My time: ~3–5 hours (template, list, 20 messages, follow-ups, logging, 2 calls/demos).
 
 ## Results
 
-Filled from the tracker and the directory's aggregate dashboard after the experiment. Nothing is
-written here before it happens.
+Filled from the tracker after the experiment. Nothing is written here before it happens.
 
-| Date | Count | Statuses (from the tracker) |
+| Date | Count | Statuses (from the tracker, no personal details) |
 | --- | ---: | --- |
 | not run yet | 0 | no rows for this experiment yet |
 

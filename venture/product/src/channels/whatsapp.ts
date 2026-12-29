@@ -104,13 +104,20 @@ export function handleWhatsAppVerification(handshake: WebhookHandshake, verifyTo
   return { status: 200, body: handshake.hubChallenge };
 }
 
-type Incoming = { id: string; from: string; text: string };
+type Incoming = { id: string; from: string; text: string; mediaId?: string; mediaName?: string };
 
 type CloudApiBody = {
   entry?: Array<{
     changes?: Array<{
       value?: {
-        messages?: Array<{ id: string; from: string; text?: { body?: string } }>;
+        messages?: Array<{
+          id: string;
+          from: string;
+          type?: string;
+          text?: { body?: string };
+          image?: { id?: string; caption?: string };
+          document?: { id?: string; caption?: string; filename?: string };
+        }>;
       };
     }>;
   }>;
@@ -126,7 +133,13 @@ function parseMessage(body: string): Incoming | null {
   const message = parsed.entry?.[0]?.changes?.[0]?.value?.messages?.[0];
   if (!message) return null; // a status callback, not a message
   if (typeof message.id !== "string" || typeof message.from !== "string") return null;
-  return { id: message.id, from: message.from, text: message.text?.body ?? "" };
+  const imageId = typeof message.image?.id === "string" ? message.image.id : undefined;
+  const documentId = typeof message.document?.id === "string" ? message.document.id : undefined;
+  const mediaId = imageId ?? documentId;
+  const caption = message.image?.caption ?? message.document?.caption;
+  const text = message.text?.body ?? caption ?? "";
+  const mediaName = message.document?.filename ?? (imageId ? "receipt.jpg" : undefined);
+  return { id: message.id, from: message.from, text, ...(mediaId ? { mediaId } : {}), ...(mediaName ? { mediaName } : {}) };
 }
 
 export type WhatsAppDeps = {
@@ -136,6 +149,8 @@ export type WhatsAppDeps = {
   conversationFor: (caller: Caller, conversationId: string) => { send(message: { text: string; receipt?: { name: string; content: string } }): Promise<string> };
   sender: (to: string, text: string) => Promise<void>;
   inviteUrl: string;
+  /** Fetches a media file by Meta media id (Cloud API). Optional so tests can inject. */
+  mediaFor?: (mediaId: string) => Promise<{ name: string; content: string }>;
 };
 
 export async function handleWhatsApp(request: WhatsAppRequest, deps: WhatsAppDeps): Promise<{ status: number }> {
@@ -163,7 +178,9 @@ export async function handleWhatsApp(request: WhatsAppRequest, deps: WhatsAppDep
   // The company and role come from the link, never from what the message says.
   const caller: Caller = { userId: linked.userId, companyId: linked.companyId, role };
   const conversation = deps.conversationFor(caller, `whatsapp:${message.from}`);
-  const reply = await conversation.send({ text: message.text });
+  const receipt = message.mediaId && deps.mediaFor ? await deps.mediaFor(message.mediaId) : undefined;
+  const namedReceipt = receipt ? { name: message.mediaName ?? receipt.name, content: receipt.content } : undefined;
+  const reply = await conversation.send({ text: message.text, ...(namedReceipt ? { receipt: namedReceipt } : {}) });
   await deps.sender(message.from, reply);
   return { status: 200 };
 }

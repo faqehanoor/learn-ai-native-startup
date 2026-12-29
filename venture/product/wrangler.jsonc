@@ -19,5 +19,8 @@
       "class_name": "MonthlyClose",
       "limits": { "steps": 24 }
     }
-  ]
+  ],
+  "triggers": {
+    "crons": ["0 4 * * 1,4", "0 8 * * 1"]
+  }
 }

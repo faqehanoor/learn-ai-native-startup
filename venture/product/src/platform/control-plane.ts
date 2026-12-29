@@ -8,6 +8,7 @@ import type { Caller } from "../core/context.js";
 import { Refused } from "../core/errors.js";
 import type { UsageInput, UsageStore } from "../usage/usage.js";
 import { recordUsage } from "../usage/usage.js";
+import { connectorFor, type Connector, type ConnectorCredential, type ConnectorStore } from "../tenant/connectors.js";
 
 export const dataClassSchema = z.enum(["public", "customer-financial", "personal"]);
 export type DataClass = z.infer<typeof dataClassSchema>;
@@ -150,6 +151,15 @@ export class ControlPlane {
       this.deps.usage,
       this.deps.now,
     );
+  }
+
+  /**
+   * Resolves a connector for a worker acting on an assignment. The credential is
+   * the assignment's company's own, never another company's and never shared.
+   */
+  async resolveConnector(caller: Caller, assignment: Assignment, connector: Connector, store: ConnectorStore): Promise<ConnectorCredential> {
+    if (assignment.companyId !== caller.companyId) throw new Refused("not-yours", "This assignment belongs to another company.");
+    return connectorFor(caller, connector, store, assignment.companyId);
   }
 
   async assignmentsOf(caller: Caller): Promise<Assignment[]> {

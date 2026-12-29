@@ -1,52 +1,45 @@
-# Portfolio
+# Portfolio (public-safe, verifiable)
 
-Written with my AI on 22 Dec 2026. What a stranger can check without taking my word for it.
+Written 2026-12-29. This page lists what a stranger can verify without taking my word for it. No personal contact details, no customer data, and no secrets are included.
 
-## Me
+## Founder
 
-- **Founder:** one person, working about 10 hours a week on this (`venture/docs/founders.md`).
-- **Where to reach me:** the contact the academy has; no email or phone is written in this repo on
-  purpose (`docs/privacy-and-evidence.md`).
+- **Name / role:** Faqeha Noor — founder, agentic AI engineer (Ledger Desk). Evidence: `venture/founder-bio.md`, `venture/docs/founders.md`.
+- **Working mode:** Solo founder; ~10 hours/week reported for Ledger Desk. Evidence: `venture/docs/founders.md`.
+- **Contact:** Not published in this repo on purpose (privacy rule). Evidence: `venture/CLAUDE.md`.
+
+## Company / product
+
+- **Company (working name):** Ledger Desk. Evidence: `venture/CLAUDE.md`, `venture/founder-bio.md`.
+- **What it does (claimed scope):** AI-assisted monthly bookkeeping package for independent retail owner-managers in Pakistan (review-ready close; human review/approval required). Evidence: `venture/docs/vertical-decision.md`, `venture/docs/problem.md`, `venture/docs/first-price.md`.
+- **Product status:** Built as a working codebase with tests; **no paying customers, no revenue, no signed pilot**. Evidence: `venture/docs/traction.md`, `venture/docs/idea-gate.md`, `venture/evidence/pilots/README.md`.
+- **Demo/sandbox:** Sandbox/demo only (made-up data). No real customer case study approved. Evidence: `venture/docs/story/case-study.md`, `venture/docs/traction.md`.
 
 ## Certifications
 
-- **PCSF-F: not yet sat.** The academy prepares for it; no certificate exists. I will record it
-  here only when it does.
-- No other certification is claimed. The product is prepared for no Claude certification (the
-  academy's own note: PCSF-F is Panaversity's exam).
+- **PCSF-F:** Not yet sat / no certificate claimed. Evidence: `venture/docs/story/portfolio.md` prior state; exam prep recorded in `venture/docs/decision-log.md` (steps 52-54 entries). 
+- **Other certifications:** None claimed in repo.
 
-## The product
+## Public work a stranger can check (repo evidence)
 
-- **Ledger Desk**: bookkeeping and the monthly close for independent retailers.
-- **What runs today:** the worker and the MCP connector, deployed on staging
-  (`https://ledger-desk-pi-staging.learn-mcp-step-14.workers.dev`), behind demo sessions in
-  staging. No production deployment yet. A directory listing does not exist yet.
-- **The demo:** the sandbox tenant (`sandbox-demo`) is made-up data for a prospect. It is not a
-  customer.
+| What | Where | What it shows |
+|---|---|---|
+| Venture decisions & honesty trail | `venture/docs/decision-log.md`, `venture/docs/evidence-trail.md` | Dated decisions, assumptions, reversals/limits |
+| Problem/market/price/gate docs | `venture/docs/problem.md`, `venture/docs/market.md`, `venture/docs/first-price.md`, `venture/docs/idea-gate.md` | Discovery + explicit unknowns |
+| Interview/prototype evidence (anonymized) | `venture/evidence/interviews/`, `venture/evidence/prototype-sessions.md` | Discovery artifacts (small sample) |
+| Product code | `venture/product/` | Real implementation (TypeScript) |
+| Automated tests (recorded snapshot) | `venture/docs/traction.md` (532 passed / 16 skipped, 2026-12-22 snapshot) | Test evidence as recorded |
+| Financial model (tested code) | `venture/product/src/reports/financial-model.ts`, `venture/product/test/finance/` | Model logic + tests exist |
+| Story/memo/data room drafts | `venture/docs/story/` | Evidence-linked communication artifacts |
 
-## The case study
+## Case study
 
-None. No client has approved one; `story/case-study.md` is a template and says so.
+- **Status:** No client-approved case study. Draft/template only; no real client approval. Evidence: `venture/docs/story/case-study.md`, `venture/evidence/pilots/README.md`.
 
 ## References
 
-- None yet. A reference has to come from a real client, by role, with their permission. The
-  accountant who reviewed the golden cases has not agreed to be a reference, so she is not listed.
+- **Status:** None yet. No client reference is claimed. (A reference requires real client permission; none recorded.) Evidence: `venture/docs/traction.md`, `venture/docs/story/case-study.md`.
 
-## Public work a stranger can check
+## What is not claimed
 
-- **This fork:** `https://github.com/faqehanoor/learn-ai-native-startup` (the learner's fork of the
-  academy; whether it is public is for the founder to check).
-- **The product tests:** `venture/product` - 532 passed, 16 skipped on 22 Dec 2026
-  (`npm test`), with the integration tests skipped without a database.
-- **The eval report:** `venture/toolkit/tiny-worker/eval-report.md` - a real two-model run, with
-  the honest limits in it.
-- **The review:** `venture/docs/review-00-46.md` - an external-style review that found real
-  problems, kept in the repo instead of hidden.
-- **The financial model and the GTM pipeline:** two tested modules
-  (`src/reports/financial-model.ts`, `src/gtm/pipeline.ts`).
-
-## What is not here, and why
-
-No logo wall, no customer names, no testimonials, no funding announcement, no revenue. The
-company is at the idea-and-build stage with a real product and no customers yet.
+- No customers, no revenue, no pilots signed, no funding raised, no audit/certification, no guaranteed outcomes. Evidence: `venture/docs/traction.md`, `venture/docs/idea-gate.md`, `venture/docs/story/memo.md`.

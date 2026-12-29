@@ -1,81 +1,73 @@
-# Founder audit: two weeks of my time
+# Founder time audit (2 weeks)
 
-Template prepared with my AI, 21 Dec 2026. **The log and the sort are mine to fill in: the AI has
-not invented a single entry.** This is the evidence for the third part of the Launch gate,
-"Operations that run without the founder", and for what I stopped doing.
+**Period:** 2 weeks (Day 1–Day 14)  
+**Source:** founder-confirmed anonymized log (confirmed in chat, 2026-12-29). No real names, contact details, or customer data.  
+**Note:** Rows marked `[CONFIRM/EDIT]` were left in the confirmed draft; they are treated as reported but should be replaced with exact details when the founder updates the log.
 
-The method, from step 42: keep a rough log for two weeks of everything I handled for the company,
-then sort each item into **automate**, **delegate** or **founder-only**, and say what I will do
-about each. Anything that names a person stays out of this repo (use "shop A", "the reviewer").
+## Raw log (as confirmed)
 
-## 1. The two-week log - TO CONFIRM (founder)
+| Day | What I handled | Approx time | Notes (anonymized) |
+|---|---|---:|---|
+| Day 1 | Reviewed step-41 channel evidence and confirmed channel choice (outbound DMs, provisional) | 1.0 hr | Decision/log review only |
+| Day 1 | Drafted/confirmed 3 outreach experiment plans (hypotheses, success numbers, timing) | 1.5 hr | `experiment-01..03` plans |
+| Day 2 | Set up outreach templates, max-2 follow-up cadence, and approval rule | 1.0 hr | No messages sent |
+| Day 2 | Set up Git-safe tracker (IDs/segment/status only) and schedule option (cron draft) | 1.0 hr | Contact details kept outside repo |
+| Day 3 | Prepared/approved outreach batch draft process (no sending) | 0.5 hr | Approval gate |
+| Day 3 | Ran outreach experiment 01 tracking (founder-reported summary recorded) | 1.0 hr | 20 sent / 10 replies / 5 meaningful conversations / 1 demo interest; no pilot commitment (per your record) |
+| Day 4 | Updated funnel/CAC inputs and wrote funnel summary | 0.5 hr | 3 hrs total outreach time; PKR 3,560/hr; PKR 0 spend |
+| Day 5 | Answered step-41 practice questions and wrote NOTES/reflection | 0.5 hr | |
+| Day 6 | Reviewed product/venture docs for next-step planning (unit economics, decision log) | 0.5 hr | |
+| Day 7 | [CONFIRM/EDIT] Checked messages/replies and updated tracker statuses | 0.5 hr | IDs only |
+| Day 8 | [CONFIRM/EDIT] Replied to interested prospects / scheduled calls | 1.0 hr | No personal details in repo |
+| Day 9 | Reviewed weekly numbers manually (funnel/usage/cost docs) | 0.5 hr | Manual |
+| Day 10 | [CONFIRM/EDIT] Customer/support question handling | 0.5 hr | |
+| Day 11 | Step-42 planning: read step requirements and gathered needed inputs | 0.5 hr | |
+| Day 12 | [CONFIRM/EDIT] Bug/issue triage or product fix decision | 0.5 hr | |
+| Day 13 | [CONFIRM/EDIT] Pricing/offer decision review | 0.5 hr | |
+| Day 14 | Founder admin/planning (next actions) | 0.5 hr | |
 
-One row per item, written as it happens (a rough note is enough; do not reconstruct it from memory
-at the end). Include the small things: an answer in the chat, a refund, a nudge to a pilot, a
-decision in my head that nobody saw.
+**Total:** 12.5 hours (approx).
 
-| Date | What I handled | For (anonymized) | Minutes | Where it came from | Notes |
-| --- | --- | --- | ---: | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+## Sort: automate / delegate / founder-only
 
-Week 1 total: _to fill_ hours. Week 2 total: _to fill_ hours.
+| Log item | Sort | Reason | What to do / how |
+|---|---|---|---|
+| Day 1 — Reviewed channel evidence and confirmed channel choice | Founder-only | Channel is a strategic bet with real cost/risk; evidence is thin and the decision changes acquisition. | Keep founder-owned. Rule: record choice + evidence + date in `venture/docs/decision-log.md` before scaling outreach. |
+| Day 1 — Drafted/confirmed 3 outreach experiment plans | Automate (draft) + Founder-only (confirm) | Drafting structure is repeatable; hypotheses/success numbers are founder decisions. | **Automate:** a scheduled Claude task/worker drafts experiment plan templates from the chosen channel and prior results (rule: include hypothesis, action, confirm/refute number, time). Founder confirms before run. |
+| Day 2 — Set up outreach templates, follow-up cadence, approval rule | Automate (enforce) + Founder-only (approve wording) | Cadence/limits are rules; wording affects trust/compliance. | **Automate:** rule in outreach config/code: max 2 follow-ups, Day 0/3/7, auto-stop on “stop/no”. Templates versioned in repo; founder approves template changes. |
+| Day 2 — Set up Git-safe tracker and schedule option | Automate | Tracker format and draft schedule are mechanical. | **Automate:** Cron Trigger (or scheduled task) drafts next batch from `tracker.csv` (IDs/segment/status/date only). Rule: no contact details in Git; no auto-send. |
+| Day 3 — Prepared/approved outreach batch draft process | Founder-only (approval) / Automate (draft) | Sending/contacting people carries compliance and reputation risk. | **Automate:** batch draft generation by schedule (`venture/product` cron draft). **Founder-only:** approve each batch before anything is sent (hard rule). |
+| Day 3 — Ran outreach experiment 01 tracking (summary recorded) | Automate (capture) + Founder-only (interpretation) | Status counts can be computed; meaning/next decision needs judgment. | **Automate:** a small script/worker reads tracker CSV and computes counts by stage (rule: IDs only). Schedule weekly. Founder reviews and decides next experiment. |
+| Day 4 — Updated funnel/CAC inputs and wrote funnel summary | Automate | Funnel math is deterministic from tracker + cost inputs. | **Automate:** weekly metrics brief job (Cron Trigger) reads tracker/usage/contribution inputs and writes/ships a summary; rule: no customer names, tenant-isolated reads. Founder supplies hours/rate/spend. |
+| Day 5 — Answered practice questions and wrote NOTES/reflection | Founder-only | Learning/reflection is the founder’s evidence of judgment. | Keep founder-only. (Optional: practice-questions skill can quiz, but answers/reflection remain yours.) |
+| Day 6 — Reviewed product/venture docs for next-step planning | Delegate (prep) + Founder-only (decision) | Gathering/summarizing is delegable; priorities are founder choices. | **Delegate/automate prep:** co-founder/worker produces a weekly “what changed + decisions needed” brief. Founder decides. |
+| Day 7 — [CONFIRM/EDIT] Checked messages/replies and updated tracker statuses | Automate (remind) / Delegate (update) | Routine status updates follow rules but need careful handling of contact data. | **Automate:** schedule reminder to review replies (Cron/scheduled task). **Delegate:** assistant/worker updates tracker statuses by ID using a written status rule; personal contact details stay outside repo. |
+| Day 8 — [CONFIRM/EDIT] Replied to interested prospects / scheduled calls | Delegate (scheduling) + Founder-only (first fit call) | Scheduling is routine; qualification/commitments need founder judgment. | **Delegate:** scheduling with approved templates/calendar rules. **Automate:** response templates + max-follow-up rule. Founder handles first meaningful fit/demo call until a written qualification rule exists. |
+| Day 9 — Reviewed weekly numbers manually | Automate | Manual number-pull is exactly what a scheduled brief replaces. | **Automate:** weekly metrics brief by Cron Trigger (Monday) from usage rows/contribution/funnel; threshold flags; delivered without founder starting it. |
+| Day 10 — [CONFIRM/EDIT] Customer/support question handling | Automate (routine) + Delegate (edge cases) | Known questions can be answered from approved help content; novel/high-stakes cases need a person. | **Automate:** worker answers routine “how to” from approved help content; escalates unknowns (rule). **Delegate:** support queue owner for non-routine cases with escalation rules. |
+| Day 11 — Step-42 planning/readiness | Founder-only (this pass) / Automate (checklist) | Direction matters, but checklist can be standardized. | **Automate:** a step-readiness checklist/script (work-checker style) that gathers required files/status. Founder confirms priorities. |
+| Day 12 — [CONFIRM/EDIT] Bug/issue triage or product fix decision | Automate (triage) + Founder-only (severity/accept-risk) | Triage rules are writable; cross-tenant/security risk decisions need founder accountability. | **Automate:** bug-triage decision tree (severity/owner/SLA) as a rule; auto-label top severity for any cross-tenant leak. Founder decides accept-risk/ship-blocking calls. |
+| Day 13 — [CONFIRM/EDIT] Pricing/offer decision review | Founder-only | Pricing/offer affects revenue, positioning, and promises. | Keep founder-only. Rule: any price/offer change requires a decision-log row with evidence and what would change it. |
+| Day 14 — Founder admin/planning | Delegate (prep) + Founder-only (priorities) | Admin prep is repeatable; choosing what matters is not. | **Automate/delegate:** weekly agenda/brief generated from tracker + metrics + open decisions. Founder sets priorities. |
 
-## 2. The sort - TO CONFIRM (founder)
+## Challenge to “founder-only” items (could a written rule handle it?)
 
-One row per item above (group repeats: "answered 9 upload questions" is one row with 9).
+| Item marked founder-only | Challenge | Written rule that could handle part of it | What must stay founder-only |
+|---|---|---|---|
+| Channel choice (Day 1) | The *comparison* can be rule-driven even if the choice isn’t. | Rule: do not scale a channel unless >=3 experiments run, funnel recorded, and CAC (cash + founder time at stated rate) is known; compare against contribution/LTV. | The final bet/priority when evidence is mixed. |
+| Batch approval (Day 3) | Approval is a safety rule, but the “approve/no-go” checklist can be mechanical. | Rule: batch can be approved only if IDs are in tracker, template matches approved version, follow-up count <=2, no “stopped” contacts, and unsolicited-message check confirmed. | The actual send approval and any exception. |
+| First fit/demo call & prospect replies (Day 8) | Not every reply needs the founder. | Rule: use approved templates for scheduling/FAQ; escalate to founder only if prospect asks for price commitment, custom scope, data handling promises, or pilot terms. | Commitments, pricing, scope promises, pilot terms. |
+| Bug/issue triage (Day 12) | The first sort should not wait for the founder. | Rule: apply `bug-triage.md` tree; any cross-tenant/data leak = top severity, stop/contain first, founder notified. | Accept-risk decisions and customer-impacting trade-offs. |
+| Pricing/offer review (Day 13) | The review trigger can be automatic. | Rule: review price only when evidence threshold met (X pilots/payments or CAC/payback known) and log options. | The pricing decision itself. |
+| Practice/reflection (Day 5) | Could be skipped, but shouldn’t be delegated. | Rule: every step ends with reflection + decision-log entry before tag. | The reflection/judgment. |
 
-| Item | Sort (automate / delegate / founder-only) | Reason | What I will do | By when | Done |
-| --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
+## What I will do about each (next actions)
 
-### The rules I sort by
+- **Automate now (step 42):** weekly metrics brief (Cron/schedule) from made-up/tested data sources; outreach batch draft remains draft-only with approval gate.
+- **Automate next:** tracker-status count script; scheduled reply-review reminder; routine support answers from approved help content.
+- **Delegate later (written rule first):** scheduling, tracker status updates, routine support triage.
+- **Founder-only (keep):** channel bet, batch send approval, pricing/offer, pilot terms/commitments, Launch gate decision, cross-tenant risk accept/contain decisions.
 
-- **Automate** when the same written rule answers it, a worker can do it, and what the worker
-  cannot handle has a named escalation path. A worker is not an excuse to drop the escalation.
-- **Delegate** when a person or a worker with judgment and a checklist can do it, and I check the
-  result rather than do the work.
-- **Founder-only** when it sets direction, spends real money above a limit, carries legal
-  responsibility, or is a relationship only I can hold. Everything else is a candidate to move.
+## Evidence / honesty note
 
-### The challenge I owe every "founder-only"
-
-"I'm the only one who can" is not a reason. For each founder-only item I answer:
-
-1. Could a written rule do it? (If yes: automate, with the rule in the decision log.)
-2. Could someone else do it with a checklist and my review? (If yes: delegate.)
-3. What would actually break if I stopped doing it for two weeks? (If "nothing": stop.)
-
-## 3. The totals - TO CONFIRM (founder)
-
-| Bucket | Items | Hours a week | Share |
-| --- | ---: | ---: | ---: |
-| Automate | | | |
-| Delegate | | | |
-| Founder-only | | | |
-| **Total** | | | 100% |
-
-The number that matters is not the total: it is the hours that move out of founder-only **without
-losing control** (the rule I keep, the escalation, the review). That is the Launch gate's claim.
-
-## 4. What I stopped doing - TO CONFIRM (founder)
-
-The gate asks me to name what I stopped. One line each, with the date and who or what does it now.
-
-- _to fill_
-
-## 5. The first three moves - TO CONFIRM (founder)
-
-The three with the most hours freed, each with its guard (the rule, the escalation, the check):
-
-1. _to fill_ - guard: _to fill_
-2. _to fill_ - guard: _to fill_
-3. _to fill_ - guard: _to fill_
-
-## 6. Review
-
-Next audit: **TO CONFIRM (founder)** (recommendation: one month after the first two weeks, then
-each quarter). Re-sort an item when the rule changes, a worker misses it twice, or a customer is
-harmed by it - never only because it is easier to do it myself again.
+This audit is based on a founder-confirmed draft log. It contains no real names, contact details, or customer data. Items marked `[CONFIRM/EDIT]` should be replaced with real anonymized entries before using this as strong evidence.

@@ -1,55 +1,59 @@
-# The next ninety days
+# Next 90 days (from scale gate, moat, learning, financial plan)
 
-Written with my AI on 22 Dec 2026, from `scale-gate.md`, `three-questions.md` and `finance/plan.md`.
-Three priorities, each with why and how I will know it worked. Anything that looks like expanding
-before the beachhead has one paying shop is challenged at the end.
+**Date:** 2026-12-29 (draft for Step 51; founder decides and executes).  
+**Inputs:** `venture/docs/scale-gate.md`, `venture/docs/edge-cases.md`, `venture/docs/growth-and-platform-risk.md`, `venture/docs/learning-rules.md`, `venture/docs/finance/plan.md`, `venture/docs/unit-economics.md`, `venture/docs/first-price.md`, `venture/docs/traction.md`, `venture/docs/launch-gate.md`.
 
-## Priority 1 - One real pilot month, through the product
+## The three things that matter most (next 90 days)
 
-**Why:** it is the one thing that turns the PENDING numbers (CAC, LTV, payback, autonomy rate,
-review time) into measured ones, and it is the only way to test the promise. Everything else
-(segments, SSO, sandbox, GTM) waits on it.
+### 1) Run 1 real permissioned pilot month (with a qualified reviewer) — prove delivery, not demos
+**Why (evidence):** Scale gate fails on no real customer loop: 0 paying customers/revenue/signed pilot (`venture/docs/traction.md`, `venture/docs/scale-gate.md`). Idea/launch gates also show no customer action and no repeatable channel (`venture/docs/idea-gate.md`, `venture/docs/launch-gate.md`). No committed qualified accountant reviewer exists, but the model requires human review before delivery (`venture/docs/founders.md`, `venture/docs/first-price.md`, `venture/CLAUDE.md`).
 
-**What:** sign one independent shop and one accountant, onboard through the deployed product,
-run one close, get the owner's signature.
+**What to do (90 days):**
+- Secure 1 shop owner sponsor + 1 qualified accountant reviewer (written scope; reviewer role recorded, no personal details in repo).
+- Use the contract template and permissioned records only; run one month end-to-end (records → close package → reviewer check → owner approve/correct).
+- Record anonymized pilot evidence and a per-pilot contribution statement.
 
-**How I'll know:** a signed close exists in the product's own records (usage rows, door decisions,
-case file), with the owner's approval - not a screenshot of a chat.
+**How I will know it worked:**
+- Signed/approved pilot agreement + completed contract-of-success outcome recorded (`venture/docs/contract-of-success.md` template filled in private/redacted evidence; `venture/evidence/pilots/` has real anonymized records).
+- One close completed with owner decision recorded (approved/corrections) and reviewer review evidence.
+- A paid pilot or written commitment to pay PKR 2,500/shop/month is obtained (or explicitly refused, recorded as evidence). 
 
-**Blocked by:** a production deploy with Better Auth; an accountant's commitment. Both are named
-in `step-26-first-users/NOTES.md`.
+### 2) Measure the real economics (review time/rate first) — replace guesses
+**Why (evidence):** Financial plan and unit economics are assumption-heavy. Review is 96% of modeled direct cost ($5.00 of $5.2075); doubling review makes contribution negative; CAC/LTV/payback are unknown (`venture/docs/first-price.md`, `venture/docs/unit-economics.md`, `venture/docs/finance/plan.md`). Scaling before this means scaling a possibly loss-making service.
 
-## Priority 2 - Measure the review
+**What to do (90 days):**
+- Time real review minutes per close (and rework/corrections).
+- Get one quoted accountant review rate (PKR/hour or per close).
+- Record actual direct costs and amount collected (if paid pilot). Update the model inputs with measured/quoted labels.
 
-**Why:** the review is 96% of the cost and both its inputs are guesses. At double, every shop loses
-money (`finance/plan.md`).
+**How I will know it worked:**
+- A measured table exists: review minutes, reviewer rate, corrections/rework, AI/ops direct cost, amount collected, contribution per shop-month (all labeled measured/quoted/estimated).
+- Break-even and price decision re-run from measured inputs (`venture/product/src/reports/financial-model.ts` / finance docs updated with evidence).
+- Clear decision logged: keep PKR 2,500, change price, narrow scope, or pause.
 
-**What:** time ten reviews (the accountant's or my own, clearly labelled which), and get one
-quoted hourly rate from a real accountant.
+### 3) Prove minimum operational readiness (no “fake scale”) — deploy + one real ops drill
+**Why (evidence):** Scale/launch gates show missing production proof: no week-away, no load/SLO/alert/restore/drill evidence, no end-to-end deployed routine (`venture/docs/scale-gate.md`, `venture/docs/launch-gate.md`). Moat/learning are also not proven in real use (edge cases synthetic; no real learning report/loop evidence; Dream not authorized) (`venture/docs/edge-cases.md`, `venture/docs/growth-and-platform-risk.md`, `venture/docs/learning-rules.md`).
 
-**How I'll know:** a table of ten measured minutes with a mean, and one quoted rate with a date -
-or an honest "could not get it" with what I tried.
+**What to do (90 days):**
+- Deploy the minimum production path needed for the pilot (auth/tenant-safe), run cross-tenant checks in CI, and capture a staging/prod deploy report.
+- Run one restore/incident drill and record result (`venture/product/docs/restore-drill.md` / incident drill docs as applicable).
+- Do a 5-day “founder-light” operating test (not a vacation claim): routine brief/triage/outreach draft runs by rule; log what still needed founder.
 
-## Priority 3 - Make the product deployable and the exam real
+**How I will know it worked:**
+- Deploy + CI evidence recorded; tenant isolation suite passes in CI.
+- One restore/drill record with pass/fail and fixes.
+- A written “week-away/founder-light” log shows what stalled and what was fixed (`venture/docs/operations/week-away.md` filled with real evidence).
 
-**Why:** the deployment is the gap behind tests 1, 2 and 5 of the five tests, and PCSF-F is the
-certification this academy prepares me for.
+## Challenge: do NOT expand before ready (blocked until evidence)
 
-**What:** deploy the Better Auth Worker to production, turn demo mode off, run the cross-tenant
-suite in CI; and sit the step 52 diagnostic, plan revision (step 53) and two timed mocks (step 54).
+| Temptation | Why it’s too early | Gate to unblock |
+|---|---|---|
+| Add new segments (clinics/restaurants/accounting firms) or more cities | No beachhead pilot or paying shop yet (`venture/docs/traction.md`, `venture/docs/scale-gate.md`) | 1 paying/reviewed pilot in beachhead + measured delivery |
+| Build SSO/enterprise sandbox/multi-outlet features broadly | Enterprise polish before product-market proof; launch gate not passed (`venture/docs/launch-gate.md`) | Pilot demand + measured ops + production readiness |
+| Raise money / hire / spend on ads | CAC/LTV/payback unknown; economics may be negative (`venture/docs/unit-economics.md`, `venture/docs/finance/plan.md`) | Measured review time/rate + pilot conversion evidence |
+| Claim autonomy/learning/moat improvements | Edge cases synthetic, no real corrections loop, Dream not authorized (`venture/docs/edge-cases.md`, `venture/docs/learning-rules.md`, `venture/docs/growth-and-platform-risk.md`) | Real anonymized cases + measured before/after quality |
+| Add features not requested by pilots | Violates scope/evidence rule (`venture/docs/scope.md`) | 3 unprompted requests or 1 blocking pilot need |
 
-**How I'll know:** a production sign-in with a real user, the CI suite green on Neon, and two mock
-scores with the readiness decision written before booking.
+## Decision rule (founder)
 
-## What I am NOT doing in ninety days
-
-- Opening new segments (accounting firms, service businesses) before one shop pays: `gtm/segments.md` has no evidence for them.
-- Raising money before a measured CAC: `finance/raising.md` lists the signs not to raise.
-- Deploying SSO or the sandbox Cron before a pilot: they are enterprise polish on an unproven product.
-- Adding features that do not come from a pilot's actual failure: `scope.md`'s evidence rule.
-
-## What would change this plan
-
-A signed pilot tomorrow -> drop to the pilot and the review only. A measured review cost that
-makes the price impossible -> the price decision comes first, before more pilot work. A failed
-deploy -> priorities 1 and 3 merge into one.
+If after 90 days there is **no** paid/written-commitment pilot **or** measured economics show negative contribution at a workable price/scope, do not expand. Narrow scope, change price/delivery model, or pause/pivot based on evidence (`venture/docs/idea-gate.md`, `venture/docs/finance/plan.md`).

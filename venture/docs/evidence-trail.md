@@ -1,30 +1,29 @@
-# Evidence trail
+# Evidence trail (Step 9 → now)
 
-Written with my AI on 22 Dec 2026. One page, from the first problem statement to now: what I
-believed, what the evidence said, and what I changed. Each stage links to its file.
+Written 2026-12-29 (updated for Step 51). One page from the first problem statement to now: what I believed, what the evidence said, and what I changed. Each stage links to evidence.
 
-| Stage | What I believed | What the evidence said | What I changed | Link |
-| --- | --- | --- | --- | --- |
-| Step 9 - the problem | Owners of small shops spend hours on their books or pay a part-time bookkeeper. | The first version was too vague to test; the interviews were not run yet. | Rewrote it five times; no hours are asserted without a measure. | `problem.md` |
-| Step 12 - real people | Owners do the books alone. | 10 owners: employees enter sales and an accountant does month-end. 3 pay PKR 12,000-15,000. Hours unmeasured. | Problem v5: employee entry + owner verification + accountant review; month-end is the difficulty. | `evidence/interviews/synthesis-1.md`, `synthesis-2.md` |
-| Step 14 - the prototype | The owner wants quick clarification of unclear lines. | 5 sessions: owners need category names, not codes; want "not sure"; want outlet totals and a previous month. | Four changes in solution-concept v2, each tied to session IDs. | `evidence/prototype-sessions.md`, `solution-concept.md` |
-| Step 15 - the idea gate | The idea is ready. | Gate 1 partly passed (hours unmeasured); gate 2 partly; gate 3 unmet (no customer action). | **Proceed with accepted risk**, written plainly, not as validation. | `idea-gate.md` |
-| Step 27 - the PMF verdict | A pilot will produce the numbers. | No pilot ran, so the verdict has no data. | The template refuses data-free numbers; the verdict is not made. | `pmf-verdict.md` |
-| Step 42 - the Launch gate | The operations are ready. | The launch gate document is not written; the week away has not happened. | Stayed honest: the docs are built, the proof is not. | `operations/`, `step-42-the-founder-operating-system/NOTES.md` |
-| Now - step 51 | The company can be shown at Demo Day. | 532 product tests pass; the product is on staging; zero customers; no production deploy; the five tests are partly passed. | Record the truthful gate: NOT PASSED on all three parts, with the pieces that exist. | `scale-gate.md`, `traction.md` |
+| Stage | What I believed | What the evidence said | What I changed | Links |
+|---|---|---|---|---|
+| Step 9 — first problem statement | Small shop owners spend hours on books or pay a part-time bookkeeper; I could solve this with an AI worker. | The first statement was too vague to test; no interviews run yet; hours/cost were assumptions. | Rewrote problem into a testable statement and marked unknowns instead of asserting hours. | `venture/docs/problem.md`, `venture/docs/vertical-decision.md` |
+| Step 12 — real people (discovery) | Owners do the books alone and feel the pain directly. | 11 anonymized interview records exist; syntheses show month-end consolidation/bank matching/missing receipts recur. 3 owners reported PKR 12,000–15,000/month accountant/bookkeeping spend. Hours were still unmeasured; willingness to pay Ledger Desk unproven. | Reframed problem to employee entry + owner verification + accountant review; kept price/willingness-to-pay as hypotheses. | `venture/evidence/interviews/INT-01.md`–`INT-11.md`, `venture/evidence/interviews/synthesis-1.md`, `venture/evidence/interviews/synthesis-2.md`, `venture/docs/problem.md`, `venture/docs/first-price.md` |
+| Step 14 — prototype/solution test | Owners want quick clarification of unclear lines in a simple flow. | 5 prototype sessions: owners wanted category names (not codes), “not sure”, outlet totals, and previous-month reference. Concept changed, but retest was incomplete. | Updated solution concept to v2; did not claim solution fit solved. | `venture/evidence/prototype-sessions.md`, `venture/docs/solution-concept.md`, `venture/docs/idea-gate.md` |
+| Step 15 — Idea gate | The idea is ready to build as validated. | Gate partly passed on problem clarity, but no measured hours; no customer action (0 paid pilot/LOI/referral); solution fit only partial. | **Proceeded with accepted risk** (explicitly not validation). | `venture/docs/idea-gate.md`, `venture/docs/decision-log.md` |
+| Steps 16–26 — build/MVP/first-users | Building the product would create readiness for pilots. | Real product/code/tests/docs were built (test snapshot recorded: 532 passed, 16 skipped; later local run in this workspace showed 601 passed/49 skipped). But no signed pilot, no production proof, no paying customer. | Treated build as evidence of capability, not traction; kept pilot/approval as the missing proof. | `venture/docs/traction.md`, `venture/docs/scope.md`, `venture/docs/three-questions.md`, `venture/docs/universal-ai-application.md`, `venture/product/src/reports/` |
+| Step 27 — PMF verdict gate | A pilot will produce PMF numbers. | No pilot ran; no activation/retention/revenue/referral/Sean Ellis sample from real use. | Did **not** declare PMF; kept verdict template honest (no data). | `venture/docs/pmf-verdict.md`, `venture/docs/metrics.md`, `venture/docs/traction.md` |
+| Step 42 — Launch gate | Operations/product may be ready to scale routines. | Launch gate evidence missing: no repeatable paying channel/CAC/LTV/payback, no load/SLO/alert/restore/drill evidence, no week-without-founder proof. Channel experiment 01 produced 0 pilots/0 paying customers. | Marked Launch as **not passing / partial**; focused next steps on pilot + measured economics + ops proof. | `venture/docs/launch-gate.md`, `venture/docs/channel.md`, `venture/evidence/channel/experiment-01.md`, `venture/docs/funnel.md`, `venture/docs/operations/founder-audit.md` |
+| Step 49–50 — economics/story | A clear model/story can make the company fundable/ready. | Model and story docs exist, but key numbers are assumptions (review time/rate, CAC/LTV/payback unknown, price untested). Memo/case study had to stay evidence-labeled. | Kept memo/case study honest (draft/no client approval), removed/flagged unsupported claims. | `venture/docs/finance/plan.md`, `venture/docs/unit-economics.md`, `venture/docs/first-price.md`, `venture/docs/story/memo.md`, `venture/docs/story/case-study.md` |
+| Step 51 — Scale gate / Demo Day (now) | The company can be shown as ready to scale. | Evidence shows real build progress but no real pilot/customer revenue, no committed qualified reviewer, no measured unit economics loop, and no week-away/production-ops proof. Universal AI App tests are only partly passed. | Proposed **Scale gate: NOT PASSING** on all 3 parts; show demo as sandbox/staging evidence, not market validation. | `venture/docs/scale-gate.md`, `venture/docs/traction.md`, `venture/docs/universal-ai-application.md`, `venture/docs/next-90-days.md`, `venture/docs/three-questions.md` |
 
 ## The line through it
 
-Every gate decision follows from what I actually had: "proceed with accepted risk" at step 15,
-"no verdict" at step 27, and "not Scale yet" now. None of them is padded. The same evidence that
-made me continue also makes me say what is missing.
+The pattern is consistent: each gate advanced only when evidence existed, and stayed “not passed / not proven” where evidence was missing. The biggest changes came from evidence, not optimism: problem reframed after interviews (`venture/docs/problem.md`), solution adjusted after prototype sessions (`venture/docs/solution-concept.md`), and go-to-market/scale claims constrained by zero-pilot reality (`venture/docs/traction.md`, `venture/docs/launch-gate.md`).
 
 ## What changed my mind most
 
-1. **The accountant is already in the process** (interviews): the buyer is the owner, but the work is shared.
-2. **Owners want names, not codes** (prototype): a small finding that changed the screen.
-3. **Review time is the margin** (cost model): building more features will not fix it; measuring will.
+1. **The accountant is inside the workflow** (buyer may be owner, but review/trust depends on accountant). (`venture/evidence/interviews/synthesis-1.md`, `venture/evidence/interviews/synthesis-2.md`)
+2. **Owners need plain-language outputs** (names/categories, not codes) and uncertainty options. (`venture/evidence/prototype-sessions.md`)
+3. **Review time is the economic bottleneck** (96% of modeled cost; margin fragile). (`venture/docs/first-price.md`, `venture/docs/unit-economics.md`)
 
-## What I would open first if I started again
+## If I started again
 
-The interviews before any code, and the accountant conversation before any pricing.
+I would run interviews + accountant review-time measurement + a permissioned paid-pilot test before expanding product scope. (`venture/docs/next-90-days.md`, `venture/docs/finance/plan.md`)

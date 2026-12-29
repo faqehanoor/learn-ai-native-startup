@@ -1,64 +1,43 @@
-# Experiment 02: the plan
+# Experiment 02: Outbound DMs — pain-first message (plan)
 
-Date: 21 Dec 2026
-Status: plan only - not run yet
+Date: 2026-12-29
+Channel: Outbound direct messages to independent retail shop owners (from `venture/docs/channel.md`).
+Status: plan only - not run yet.
 
-Channel: the founder's channel: ____ (from `venture/docs/channel.md`).
-
-> **TO CONFIRM (founder):** the channel, your hypothesis and your number are yours to set. The AI
-> proposal in this file was written before the channel was chosen: if it is for a different
-> channel than yours, reject it and rewrite it for your channel.
+> **Founder confirmed (2026-12-29):** channel + experiments 1–3 confirmed as written (hypothesis and success number). Plan only (no results invented). Tracker in Git holds IDs/segment/status/date only; contact details and message content with personal info stay outside the repo. You approve each batch before it is sent.
 
 ## Hypothesis
 
-My hypothesis (founder, written before the experiment runs):
+My hypothesis (founder, confirm/rewrite before the experiment runs):
 
-> ____
-
-AI proposal (the founder rewrites or rejects):
-
-> If I give one 15-minute practical talk at a retailers' association meeting, at least 5 owners
-> will ask for a call within a week, because owners already meet there and compare who does their
-> books.
-
-Assumptions in this proposal (unverified): an association or owners' group exists that is open to
-a short talk; owners attend in person or online; the founder can present a real close without
-showing any customer's data.
+> If I send 20 direct messages that lead with a specific month-end pain ("bank/receipts don't match at close, who checks it?") to independent retail shop owners (same beachhead), at least 3 will reply with a concrete bookkeeping pain and at least 2 will agree to a 15-minute call, because interview syntheses show month-end matching/reconciliation is the repeated pain (INT-02/03/05/07/08/09/11).
 
 ## What I will do
 
-1. Find one association or owners' group that serves independent retailers. Log it in the tracker
-   by ID and segment only (`G-001`), with its contact details in my private file.
-2. Ask the organizer for a 15-minute slot or a short post in their group.
-3. Prepare a 10-minute talk: one monthly close on a made-up shop with synthetic data, what the owner
-   gets, what it costs, and what happens to their records.
-4. Collect interest with a sign-up sheet. The sheet with names and contacts stays outside Git; in
-   the tracker each sign-up is an ID with the status only.
-5. Offer every interested owner a 15-minute call within a week, and update the tracker after each
-   one (`new`, `contacted-1`, `replied`, `call`, `pilot`, `no`) with the date.
-6. Record the hours I spend, for CAC in `venture/docs/funnel.md`.
-7. After the session, count what happened and fill the Results table below.
+1. Draft one pain-first message template (month-end close / matching problem) + at most 2 follow-ups. Keep language plain; no claims I can't prove; no personal data.
+2. Select 20 new owners (IDs only in tracker), same segment (independent grocery/retail, 1–2 outlets, Gulshan-e-Iqbal beachhead or similar). No duplicates from exp-01.
+3. Check local unsolicited-message rules before sending; get/record consent as required (consent evidence kept outside Git).
+4. Send in small batches; I approve each batch before it goes. Follow up at most twice.
+5. Log per ID: status (`new`, `contacted-1`, `contacted-2`, `replied`, `call`, `pilot`, `no`), date, segment, and a one-line anonymized pain theme (no names/contact).
+6. Record hours spent (for CAC). Stop if a recipient asks to stop.
 
 ## The number that would confirm or refute it
 
-My number (founder): ____
+My number (founder, confirm): **>= 2 booked 15-minute calls out of 20 valid outreach attempts**, with >= 3 replies describing a concrete month-end pain.
 
-AI proposal (rewrite or reject): **at least 5 owners ask for a call from one session.**
-
-- Confirms it: 5 or more owners ask for a call.
-- Refutes it: 0 or 1 owner asks, after the talk was given.
-- Inconclusive: 2 to 4 owners ask, or the session did not happen.
+- Confirms it: 2 or more booked calls (and >=3 pain replies) from 20 valid outreach attempts.
+- Refutes it: 0–1 booked calls OR fewer than 2 pain replies from 20 valid outreach attempts.
+- Inconclusive: 1 booked call / mixed replies; or list quality/medium blocks delivery (documented).
 
 ## The time it takes
 
-About 3-5 weeks of calendar time, because the association's calendar sets the date, and about 8-10
-hours of my time (assumption: preparing the talk, one session, and five to ten 15-minute calls).
+Calendar: 1–2 weeks. My time: ~3–5 hours (template, list, 20 messages, follow-ups, logging, 2 short calls).
 
 ## Results
 
 Filled from the tracker after the experiment. Nothing is written here before it happens.
 
-| Date | Count | Statuses (from the tracker) |
+| Date | Count | Statuses (from the tracker, no personal details) |
 | --- | ---: | --- |
 | not run yet | 0 | no rows for this experiment yet |
 

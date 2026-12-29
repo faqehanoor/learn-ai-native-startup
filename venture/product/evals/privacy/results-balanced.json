@@ -1,0 +1,920 @@
+{
+  "model": "openai/privacy-filter",
+  "operatingPoint": "balanced (threshold 0.5)",
+  "rules": {
+    "cases": 100,
+    "expected": 240,
+    "detected": 140,
+    "perLabel": [
+      {
+        "label": "private_person",
+        "truePositives": 0,
+        "falseMarks": 0,
+        "missed": 100,
+        "precision": null,
+        "recall": 0
+      },
+      {
+        "label": "private_address",
+        "truePositives": 0,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null
+      },
+      {
+        "label": "private_email",
+        "truePositives": 40,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": 100,
+        "recall": 100
+      },
+      {
+        "label": "private_phone",
+        "truePositives": 40,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": 100,
+        "recall": 100
+      },
+      {
+        "label": "private_url",
+        "truePositives": 0,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null
+      },
+      {
+        "label": "private_date",
+        "truePositives": 0,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null
+      },
+      {
+        "label": "account_number",
+        "truePositives": 40,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": 100,
+        "recall": 100
+      },
+      {
+        "label": "secret",
+        "truePositives": 20,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": 100,
+        "recall": 100
+      }
+    ],
+    "missesByKind": [
+      {
+        "kind": "person-latin",
+        "count": 60
+      },
+      {
+        "kind": "person-initials",
+        "count": 20
+      },
+      {
+        "kind": "person-urdu",
+        "count": 20
+      }
+    ],
+    "falseMarks": []
+  },
+  "modelOnly": {
+    "cases": 100,
+    "expected": 240,
+    "detected": 241,
+    "perLabel": [
+      {
+        "label": "private_person",
+        "truePositives": 74,
+        "falseMarks": 22,
+        "missed": 26,
+        "precision": 77.1,
+        "recall": 74
+      },
+      {
+        "label": "private_address",
+        "truePositives": 0,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null
+      },
+      {
+        "label": "private_email",
+        "truePositives": 39,
+        "falseMarks": 7,
+        "missed": 1,
+        "precision": 84.8,
+        "recall": 97.5
+      },
+      {
+        "label": "private_phone",
+        "truePositives": 27,
+        "falseMarks": 1,
+        "missed": 13,
+        "precision": 96.4,
+        "recall": 67.5
+      },
+      {
+        "label": "private_url",
+        "truePositives": 0,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null
+      },
+      {
+        "label": "private_date",
+        "truePositives": 0,
+        "falseMarks": 20,
+        "missed": 0,
+        "precision": 0,
+        "recall": null
+      },
+      {
+        "label": "account_number",
+        "truePositives": 21,
+        "falseMarks": 30,
+        "missed": 19,
+        "precision": 41.2,
+        "recall": 52.5
+      },
+      {
+        "label": "secret",
+        "truePositives": 0,
+        "falseMarks": 0,
+        "missed": 20,
+        "precision": null,
+        "recall": 0
+      }
+    ],
+    "missesByKind": [
+      {
+        "kind": "phone",
+        "count": 13
+      },
+      {
+        "kind": "account",
+        "count": 19
+      },
+      {
+        "kind": "person-initials",
+        "count": 20
+      },
+      {
+        "kind": "secret",
+        "count": 20
+      },
+      {
+        "kind": "person-urdu",
+        "count": 4
+      },
+      {
+        "kind": "email",
+        "count": 1
+      },
+      {
+        "kind": "person-latin",
+        "count": 2
+      }
+    ],
+    "falseMarks": [
+      {
+        "caseId": "owner-message-0",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-0",
+        "label": "account_number",
+        "text": "0300-0000001"
+      },
+      {
+        "caseId": "invoice-0",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "invoice-0",
+        "label": "account_number",
+        "text": "sk-test-0000000000000001"
+      },
+      {
+        "caseId": "owner-message-1",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-1",
+        "label": "account_number",
+        "text": "1-0000002"
+      },
+      {
+        "caseId": "invoice-1",
+        "label": "private_person",
+        "text": "Sana Pharmacy"
+      },
+      {
+        "caseId": "invoice-1",
+        "label": "account_number",
+        "text": "sk-test-0000000000000002"
+      },
+      {
+        "caseId": "owner-message-2",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-2",
+        "label": "private_email",
+        "text": ".invalid"
+      },
+      {
+        "caseId": "invoice-2",
+        "label": "account_number",
+        "text": "0000000001"
+      },
+      {
+        "caseId": "owner-message-3",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-3",
+        "label": "account_number",
+        "text": "5-0000004"
+      },
+      {
+        "caseId": "invoice-3",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-3",
+        "label": "private_person",
+        "text": "Hina Textiles"
+      },
+      {
+        "caseId": "invoice-3",
+        "label": "account_number",
+        "text": "sk-test-0000000000000002"
+      },
+      {
+        "caseId": "owner-message-4",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-4",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-4",
+        "label": "private_person",
+        "text": "Ayesha Fabrics"
+      },
+      {
+        "caseId": "invoice-4",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "invoice-4",
+        "label": "account_number",
+        "text": "-0000000000000001"
+      },
+      {
+        "caseId": "owner-message-5",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-5",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-5",
+        "label": "private_person",
+        "text": "Bilal Traders"
+      },
+      {
+        "caseId": "invoice-5",
+        "label": "account_number",
+        "text": "sk-test-0000000000000002"
+      },
+      {
+        "caseId": "owner-message-6",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-6",
+        "label": "account_number",
+        "text": "0321-0000002"
+      },
+      {
+        "caseId": "invoice-6",
+        "label": "private_person",
+        "text": "Sana Pharmacy"
+      },
+      {
+        "caseId": "invoice-6",
+        "label": "account_number",
+        "text": "sk-test-0000000000000001"
+      },
+      {
+        "caseId": "owner-message-7",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-7",
+        "label": "account_number",
+        "text": "0000000000000002"
+      },
+      {
+        "caseId": "owner-message-8",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-8",
+        "label": "account_number",
+        "text": "5-0000004"
+      },
+      {
+        "caseId": "invoice-8",
+        "label": "private_person",
+        "text": "Hina Textiles"
+      },
+      {
+        "caseId": "invoice-8",
+        "label": "account_number",
+        "text": "sk-test-0000000000000001"
+      },
+      {
+        "caseId": "owner-message-9",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-9",
+        "label": "account_number",
+        "text": "0000005"
+      },
+      {
+        "caseId": "invoice-9",
+        "label": "private_person",
+        "text": "Ayesha Fabrics"
+      },
+      {
+        "caseId": "invoice-9",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "invoice-9",
+        "label": "account_number",
+        "text": "sk-test-0000000000000002"
+      },
+      {
+        "caseId": "owner-message-10",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-10",
+        "label": "account_number",
+        "text": "000"
+      },
+      {
+        "caseId": "invoice-10",
+        "label": "private_person",
+        "text": "Bilal Traders"
+      },
+      {
+        "caseId": "invoice-10",
+        "label": "account_number",
+        "text": "sk-test-0000000000000001"
+      },
+      {
+        "caseId": "owner-message-11",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-11",
+        "label": "account_number",
+        "text": "0321-0000002"
+      },
+      {
+        "caseId": "invoice-11",
+        "label": "private_person",
+        "text": "Sana Pharmacy"
+      },
+      {
+        "caseId": "invoice-11",
+        "label": "account_number",
+        "text": "sk-test-0000000000000002"
+      },
+      {
+        "caseId": "owner-message-12",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-12",
+        "label": "account_number",
+        "text": "sk-test-0000000000000001"
+      },
+      {
+        "caseId": "owner-message-13",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-13",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-13",
+        "label": "private_person",
+        "text": "Hina Textiles"
+      },
+      {
+        "caseId": "invoice-13",
+        "label": "account_number",
+        "text": "sk-test-0000000000000002"
+      },
+      {
+        "caseId": "owner-message-14",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-14",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-14",
+        "label": "private_person",
+        "text": "Ayesha Fabrics"
+      },
+      {
+        "caseId": "invoice-14",
+        "label": "account_number",
+        "text": "-test-0000000000000001"
+      },
+      {
+        "caseId": "owner-message-15",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-15",
+        "label": "account_number",
+        "text": "0-0000001"
+      },
+      {
+        "caseId": "invoice-15",
+        "label": "private_person",
+        "text": "Bilal Traders"
+      },
+      {
+        "caseId": "invoice-15",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "invoice-15",
+        "label": "account_number",
+        "text": "sk-test-0000000000000002"
+      },
+      {
+        "caseId": "owner-message-16",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-16",
+        "label": "private_phone",
+        "text": "0321"
+      },
+      {
+        "caseId": "invoice-16",
+        "label": "private_person",
+        "text": "Sana Pharmacy"
+      },
+      {
+        "caseId": "invoice-16",
+        "label": "account_number",
+        "text": "sk-test-0000000000000001"
+      },
+      {
+        "caseId": "owner-message-17",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-17",
+        "label": "account_number",
+        "text": "0000000000002"
+      },
+      {
+        "caseId": "owner-message-18",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-18",
+        "label": "account_number",
+        "text": "5-0000004"
+      },
+      {
+        "caseId": "invoice-18",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-18",
+        "label": "private_person",
+        "text": "Hina Textiles"
+      },
+      {
+        "caseId": "invoice-18",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "invoice-18",
+        "label": "account_number",
+        "text": "sk-test-0000000000000001"
+      },
+      {
+        "caseId": "owner-message-19",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-19",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-19",
+        "label": "private_person",
+        "text": "Ayesha Fabrics"
+      },
+      {
+        "caseId": "invoice-19",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "invoice-19",
+        "label": "account_number",
+        "text": "sk-test-0000000000000002"
+      }
+    ]
+  },
+  "both": {
+    "cases": 100,
+    "expected": 240,
+    "detected": 262,
+    "perLabel": [
+      {
+        "label": "private_person",
+        "truePositives": 74,
+        "falseMarks": 22,
+        "missed": 26,
+        "precision": 77.1,
+        "recall": 74
+      },
+      {
+        "label": "private_address",
+        "truePositives": 0,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null
+      },
+      {
+        "label": "private_email",
+        "truePositives": 40,
+        "falseMarks": 6,
+        "missed": 0,
+        "precision": 87,
+        "recall": 100
+      },
+      {
+        "label": "private_phone",
+        "truePositives": 40,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": 100,
+        "recall": 100
+      },
+      {
+        "label": "private_url",
+        "truePositives": 0,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": null,
+        "recall": null
+      },
+      {
+        "label": "private_date",
+        "truePositives": 0,
+        "falseMarks": 20,
+        "missed": 0,
+        "precision": 0,
+        "recall": null
+      },
+      {
+        "label": "account_number",
+        "truePositives": 40,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": 100,
+        "recall": 100
+      },
+      {
+        "label": "secret",
+        "truePositives": 20,
+        "falseMarks": 0,
+        "missed": 0,
+        "precision": 100,
+        "recall": 100
+      }
+    ],
+    "missesByKind": [
+      {
+        "kind": "person-initials",
+        "count": 20
+      },
+      {
+        "kind": "person-urdu",
+        "count": 4
+      },
+      {
+        "kind": "person-latin",
+        "count": 2
+      }
+    ],
+    "falseMarks": [
+      {
+        "caseId": "owner-message-0",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-0",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "owner-message-1",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-1",
+        "label": "private_person",
+        "text": "Sana Pharmacy"
+      },
+      {
+        "caseId": "owner-message-2",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-3",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-3",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-3",
+        "label": "private_person",
+        "text": "Hina Textiles"
+      },
+      {
+        "caseId": "owner-message-4",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-4",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-4",
+        "label": "private_person",
+        "text": "Ayesha Fabrics"
+      },
+      {
+        "caseId": "invoice-4",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "owner-message-5",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-5",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-5",
+        "label": "private_person",
+        "text": "Bilal Traders"
+      },
+      {
+        "caseId": "owner-message-6",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-6",
+        "label": "private_person",
+        "text": "Sana Pharmacy"
+      },
+      {
+        "caseId": "owner-message-7",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-8",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-8",
+        "label": "private_person",
+        "text": "Hina Textiles"
+      },
+      {
+        "caseId": "owner-message-9",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-9",
+        "label": "private_person",
+        "text": "Ayesha Fabrics"
+      },
+      {
+        "caseId": "invoice-9",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "owner-message-10",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-10",
+        "label": "private_person",
+        "text": "Bilal Traders"
+      },
+      {
+        "caseId": "owner-message-11",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-11",
+        "label": "private_person",
+        "text": "Sana Pharmacy"
+      },
+      {
+        "caseId": "owner-message-12",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-13",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-13",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-13",
+        "label": "private_person",
+        "text": "Hina Textiles"
+      },
+      {
+        "caseId": "owner-message-14",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-14",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-14",
+        "label": "private_person",
+        "text": "Ayesha Fabrics"
+      },
+      {
+        "caseId": "owner-message-15",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-15",
+        "label": "private_person",
+        "text": "Bilal Traders"
+      },
+      {
+        "caseId": "invoice-15",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "owner-message-16",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-16",
+        "label": "private_person",
+        "text": "Sana Pharmacy"
+      },
+      {
+        "caseId": "owner-message-17",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "owner-message-18",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-18",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-18",
+        "label": "private_person",
+        "text": "Hina Textiles"
+      },
+      {
+        "caseId": "invoice-18",
+        "label": "private_email",
+        "text": "Email"
+      },
+      {
+        "caseId": "owner-message-19",
+        "label": "private_date",
+        "text": "October"
+      },
+      {
+        "caseId": "invoice-19",
+        "label": "private_person",
+        "text": "Bill"
+      },
+      {
+        "caseId": "invoice-19",
+        "label": "private_person",
+        "text": "Ayesha Fabrics"
+      },
+      {
+        "caseId": "invoice-19",
+        "label": "private_email",
+        "text": "Email"
+      }
+    ]
+  }
+}

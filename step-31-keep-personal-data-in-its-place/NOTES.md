@@ -2,6 +2,15 @@
 
 **Done when (drafted with my AI; confirm it is yours):** every flow that carries customer text has an action I chose (pass, mask, mask and restore, route or refuse); the filter is measured on our field's text before I trust it; planted personal values never reach a destination the table forbids; every flow fails closed when the filter is down; the placeholder mapping is tenant-walled, retention-limited and deleted with the company.
 
+## Model card limits (read) and 3 expected failures on Ledger Desk text (confirmed by founder)
+
+From the OpenAI Privacy Filter model card/intro limits: it is not anonymization/compliance/certification; it can miss uncommon names, initials, regional naming conventions and new credential formats, and over-mark public entities and high-entropy strings; mainly English, accuracy may drop on other languages/scripts; fixed label policy.
+
+Three ways I expect it to fail on our field's text (confirmed):
+1. **Miss regional names / mixed scripts:** Pakistani names (Urdu script or transliterated), nicknames, or initials in WhatsApp messages/bank lines (e.g. "Paid Ayesha K." / Urdu name) may be missed because the model is primarily English and misses uncommon/regional names.
+2. **Over-mark business/payee names and refs:** supplier/shop names that look like people (`private_person`) or high-entropy invoice/transaction refs (`secret`/`account_number`) may be falsely marked, hurting categorization/restore.
+3. **Miss or mislabel local number formats:** PK mobile formats, local bank account/IBAN variants, or CNIC-like IDs may be missed or partially spanned; mixed-language receipts/messages may split spans.
+
 ## What was done (with my AI, 20 Dec 2026)
 
 - `src/privacy/` - the one module the rest of the code calls:
@@ -29,7 +38,7 @@
 
 ## What is not proven yet
 
-- **The real model.** BLOCKED here: `huggingface.co` is unreachable from this machine (a HEAD request for `openai/privacy-filter/config.json` hangs past the timeout; a 20-minute model run downloaded nothing), so the weights could not be loaded and the 100-case corpus was not run through Privacy Filter. No model number is written in `privacy-filter-eval.md`. The rules-only baseline is real: 100% recall on email, phone, account number and secret; 0% on names.
+- **The real model.** Earlier BLOCKED here (huggingface.co unreachable at the time). Update 29 Dec 2026: Hugging Face reachable; with founder permission I ran `MODEL=1 npx vitest run test/model.smoke.test.ts` in `venture/product/privacy-filter` locally — **1 test passed** (real `openai/privacy-filter` loaded with `dtype: "q8"`, `detect()` returned spans for a made-up sentence). This proves the model can run locally. Still NOT done: the 100-case corpus has not been run through the real model, so no model precision/recall numbers are written in `privacy-filter-eval.md`. The rules-only baseline remains the measured result (100% recall on email, phone, account number, secret; 0% on names).
 - **The Container.** This Cloudflare account is on the free plan: `wrangler containers list` was refused ("Deploying containers requires the Workers Paid plan"). Production needs the paid plan; local evaluation is the free-plan route the step allows.
 - **Wiring into every live flow.** The module and its tests exist; the worker and MCP paths have not been changed to call it (the durable-worker files are being worked on concurrently).
 - **Worker accuracy with/without masking** (needs the golden set and a model key) and **cost per 1,000 messages** (needs a Container run).
