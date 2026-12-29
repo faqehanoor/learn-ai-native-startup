@@ -17,6 +17,7 @@ Redacted copy. No personal details, no customer data.
 ## 2. Written confirmation (redacted repo copy)
 Redacted written-confirmation text saved at:
 - `venture/evidence/pilots/pilot-01-written-confirmation-redacted.md`
+- `venture/evidence/pilots/pilot-01-evidence-record.md`
 
 Confirmation text (founder-provided, redacted):
 
@@ -43,7 +44,7 @@ Confirmation text (founder-provided, redacted):
 ## 5. Founder confirmation
 - Founder reviewed: YES (self-reported; name intentionally not stored in repo)
 - Written customer agreement: founder-confirmed (self-reported)
-- Supporting evidence in repo: redacted written-confirmation text (no signature/name/contact)
+- Supporting evidence in repo: redacted written-confirmation text; `venture/evidence/pilots/pilot-01-supporting-proof-redacted.png` (founder-confirmed real/redacted; not independently verified by AI)
 
 ## Evidence checklist / notes
 - [x] Founder-confirmed (self-reported)
