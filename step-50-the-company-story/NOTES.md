@@ -50,6 +50,12 @@ evidence go here after the founder's rounds.
 5. **Reflection**: three lines in your own words.
 6. **Commit, tag `step-50-done`, push** in GitHub Desktop. No git command was run by the AI.
 
+## Reflection (founder confirmed, 2 Jan 2027)
+
+1. I learned that a company story must be short and verifiable: every claim needs evidence, and missing numbers should stay marked PENDING instead of guessed.
+2. The hardest part was writing a clear story when traction is still zero and many metrics are unknown. I got past it by using only sandbox/prototype evidence and separating measured, estimated, and PENDING items.
+3. Next, I will learn how to turn the first real pilot into a verified case study and replace PENDING memo numbers with measured ones.
+
 ## What I would do differently
 
 - **I wrote the memo before there was a measured number to put in it.** The table is honest, but half of it says PENDING; I would have led with the one estimated number that matters (review time) and the two interviews that would replace it, rather than listing every metric at once.

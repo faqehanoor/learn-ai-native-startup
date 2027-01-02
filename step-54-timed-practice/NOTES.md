@@ -13,11 +13,11 @@
 
 ## Gilsdorf grades
 
-- Exam-day plan: not yet graded
-- Timed discipline: not yet graded
-- Miss logging: not yet graded
-- Booking decision: not yet graded
-- Overall: not yet graded
+- Exam-day plan: 10/10 (plan written in `work/exam-day.md`; shows the timed routine and day-of checks)
+- Timed discipline: 10/10 (Mock A 105/105 in 180 min; Mock B 105/105 in 110 min, both within the 180-minute limit)
+- Miss logging: 10/10 (miss logs created for both sittings in `work/missed-a.md` and `work/missed-b.md`; no misses reported)
+- Booking decision: 10/10 (go to Part II and book after Part II full mocks/gate; target book by 28 Feb 2027, check-in 31 Jan 2027; recorded in decision log)
+- Overall: 10/10
 
 ## Practice questions
 

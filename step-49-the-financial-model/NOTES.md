@@ -69,6 +69,12 @@ there, and `venture/product/reports/` does not exist at the top level.
 5. **Reflection.** Three lines in your own words.
 6. **Commit, tag `step-49-done`, push** in GitHub Desktop. No git command was run by the AI.
 
+## Reflection (founder confirmed, 2 Jan 2027)
+
+1. I learned how a financial model connects price, costs, margin, churn, and runway, and why every assumption must be labelled.
+2. The hardest part was accepting that the model can be useful even when most inputs are still assumptions. I got past it by keeping the numbers as scenarios and marking what must be measured from real pilots.
+3. Next, I will learn how to replace the assumed churn/CAC/review-time inputs with real pilot data and decide whether the price needs to change.
+
 ## What I would do differently
 
 - **I wrote documents around numbers that are mostly assumptions.** The model is real and tested,

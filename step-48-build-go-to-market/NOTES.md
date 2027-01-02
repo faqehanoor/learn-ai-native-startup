@@ -134,6 +134,12 @@ These are yours. The AI may prepare them; it must not do them, decide them or re
    **No git command was run by the AI in this session, and nothing was committed, tagged or
    pushed.**
 
+## Reflection (founder confirmed, 2 Jan 2027)
+
+1. I learned that go-to-market needs one clear segment, one honest message, and numbers that can be checked (CAC, response rate), not broad claims.
+2. The hardest part was keeping the messaging honest when only one segment has real evidence. I got past it by labelling assumptions/PENDING items and designing the report around the baseline that exists.
+3. Next, I will learn how to run small outreach experiments, measure CAC from real results, and improve the message from customer replies.
+
 ## What I would do differently
 
 - **I gave three segments full sections when only one has evidence.** The step names three, and

@@ -1,8 +1,8 @@
 # Pricing
 
-Draft, 21 Dec 2026. This page lays out the options and their trade-offs. **It does not
-choose one:** the pricing model is the founder's decision, recorded in
-`venture/docs/decision-log.md` before any code or document assumes it.
+Draft, 21 Dec 2026. This page lays out the options and their trade-offs. The pricing model
+was the founder's decision, recorded in `venture/docs/decision-log.md` on 22 Dec 2026 (see
+"The decision" below); the options are kept for history.
 
 Every number below comes from `venture/docs/first-price.md` or `venture/docs/unit-economics.md`.
 None is a pilot measurement: there is no pilot month yet.
@@ -90,7 +90,7 @@ from the paid check (`src/payments/paid-check.ts`):
 
 Reading is always allowed: the books are the customer's own records.
 
-## The decision (founder to fill)
+## The decision (founder, 22 Dec 2026)
 
 | Field | Answer |
 | --- | --- |

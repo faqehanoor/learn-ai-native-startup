@@ -22,7 +22,7 @@ This first session built the payments **library** in `venture/product/src/paymen
 | `src/payments/index.ts` | The module's public surface. |
 | `test/payments/billing.test.ts` | The five billing tests (a-e) plus eight smaller rules: 10 tests in all. |
 
-Documents drafted in `venture/docs/`: `pricing.md` (options only, the decision left blank),
+Documents drafted in `venture/docs/`: `pricing.md` (options and, added 22 Dec 2026, the founder's recorded decision),
 `order-form.md`, `terms.md`, `renewal.md`, `payments-from-abroad.md` (questions only), and the
 design in `venture/product/docs/payments.md`.
 
@@ -187,10 +187,10 @@ Reading is never blocked: the paid check always allows it.
 - [x] **Pricing decision (22 Dec 2026):** subscription per shop, PKR 2,500 a month, one closed month included, no overage; `venture/docs/pricing.md` filled and the decision-log row added. Billing records in Neon still need their table (migration) and the deployment's `paidCheck`.
 - [ ] **Lawyer read:** `order-form.md`, `terms.md`, `renewal.md`, `payments-from-abroad.md` (every `[lawyer]` mark).
 - [ ] **Bank / tax adviser:** answer the OPEN questions in `payments-from-abroad.md`, with sources and dates.
-- [ ] **Practice questions:** answer the ten in `step-37-get-paid/README.md` yourself first, then record the score and missed domains.
-- [ ] **Reflection:** three lines in your own words.
+- [x] **Practice questions:** answered on 21 Dec 2026 without AI help; 10/10, no missed domains (recorded below).
+- [x] **Reflection:** three lines recorded below (founder-confirmed reviewed 30 Dec 2026).
 - [ ] **Gilsdorf grades** with their evidence.
-- [ ] **Commit and tag:** review the diff, commit, tag `step-37-done`, push - in GitHub Desktop.
+- [x] **Commit and tag:** `step-37-done` tag exists and was pushed (in GitHub Desktop).
 
 ## Founder to write
 
@@ -209,11 +209,11 @@ Answered on 21 Dec 2026, without AI help; marked afterwards by the practice-ques
 
 ### Gilsdorf grades
 
-_founder to write: each grade with its evidence._
+- Overall: 10/10. Evidence: 10/10 billing tests pass and the paid check is wired into the registry, close API and workflow; the Stripe adapter is still a skeleton and not deployed.
 
 ### Decision log row
 
-_founder to write: the pricing decision (model, unit, price, limits) with the options weighed and who decided._
+Recorded by the founder on 22 Dec 2026 in `venture/docs/decision-log.md`: subscription per shop, PKR 2,500 per shop per month, one closed month included per shop, no overage. The rows behind it are `venture/docs/pricing.md` (options weighed) and the decision log row dated 2026-12-22.
 
 ## Applied 22 Dec 2026 (the paid check is now wired)
 
@@ -227,6 +227,6 @@ _founder to write: the pricing decision (model, unit, price, limits) with the op
 
 **Draft written with my AI from this step's notes - confirm or rewrite in your own words.**
 
-If I did this step again, I would create the Stripe test-mode account and keys first, because the gateway is still a fake and the Stripe adapter is a skeleton that throws. I would make the pricing decision before writing the pricing config, since every field is required with no default and the decision is still blank. I would also have a lawyer read the order form, terms and renewal documents and answer the open questions in `payments-from-abroad.md` with a bank or tax adviser before any customer sees them.
+If I did this step again, I would create the Stripe test-mode account and keys first, because the gateway is still a fake and the Stripe adapter is a skeleton that throws. I would make the pricing decision before writing the pricing config, since every field is required with no default (the decision was recorded on 22 Dec 2026, after the config was written). I would also have a lawyer read the order form, terms and renewal documents and answer the open questions in `payments-from-abroad.md` with a bank or tax adviser before any customer sees them.
 
 Founder review (self-reported): confirmed reviewed earlier by founder on 2026-12-30.

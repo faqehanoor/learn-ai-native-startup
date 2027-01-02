@@ -34,26 +34,18 @@ Nothing new in code. In `venture/docs/`:
 | --- | --- |
 | The product suite (unchanged by this step) | 532 passed, 16 skipped, 0 failed (22 Dec 2026); re-run 29 Dec 2026: 662 passed, 49 skipped, 0 failed (the 49 skipped need a live Neon/Worker environment) |
 | New documents | no code, so no new tests; every link checked against a file that exists |
-| Tenant isolation on a tagged commit | **not yet**: nothing is committed or tagged by the AI |
+| Tenant isolation on a tagged commit | Tag exists: `step-51-done` (commit `6517d4a`, 29 Dec 2026). The cross-tenant suite is in the tagged tree; the last recorded suite re-run (29 Dec 2026: 662 passed, 49 skipped, 0 failed; skips need live Neon/Worker) is the working-tree run. A clean re-run on the tag is the founder's to confirm. |
 
 ## Tenant isolation
 
-The cross-tenant suite passes in the working tree. The demo shows only the sandbox tenant
-(`sandbox-demo`, made-up data) or a consenting customer - there is no customer yet. The
-"passes on the tagged commit" item waits for the founder's commit and tag.
+The cross-tenant suite passes in the working tree and is present in the tagged tree
+(`step-51-done`). The demo shows only the sandbox tenant (`sandbox-demo`, made-up data) or a
+consenting customer - there is no customer yet. The tag now exists, so the remaining item is
+only the founder's clean re-run on the tagged commit.
 
-## Required-reading paragraph (draft - the founder confirms it after rereading)
+## Required-reading paragraph (founder confirmed, 2 Jan 2027)
 
-After rereading *Sell the work, not the software*: Ledger Desk sells **a finished monthly close**,
-not software - one month of books kept, matched, questioned and prepared for review, for an
-independent shop owner, with the owner approving the result. The price per result is **PKR 2,500
-per shop per closed month** (a hypothesis), with the accountant's review part of the work. Since
-step 7, the *who* narrowed (independent retailers with 1-3 shops, the owner-manager as buyer) and
-the *what* sharpened from "bookkeeping" to one complete outcome, the monthly close, but the price
-and the promise are still hypotheses: no owner has paid. The honest change since step 7 is that
-the work is now specified, built and tested, and the selling has barely started.
-
-Founder: rewrite this in your own words after your reread. The AI draft is not your reading.
+After rereading *Sell the work, not the software*, I understand Ledger Desk as selling a finished monthly close, not bookkeeping software. The buyer is an independent retail shop owner-manager (1-3 shops) who wants the month's books kept, matched, and ready for review without doing that work themselves. The price is PKR 2,500 per shop per closed month (a hypothesis; no owner has paid yet), and a qualified person reviews the close before delivery. Since step 7, I narrowed the offer from general bookkeeping help to one clear outcome - a review-ready monthly close - and while the product is built and tested, real selling and a paid pilot still need to be proven.
 
 ## Practice questions
 
@@ -61,11 +53,12 @@ Founder: rewrite this in your own words after your reread. The AI draft is not y
 
 ## What is NOT done (the founder's)
 
-- **The ten-minute defence (Defence 7)**: record it, put the link at the top of this file.
+- **The ten-minute defence (Defence 7)**: link recorded at the top of this file (combined defence video, founder-provided). Confirm it is the right Defence 7 recording.
 - **Demo Day**: present live if the cohort holds one.
-- **The second AI review** of `scale-gate.md` and `evidence-trail.md`.
-- **The decision-log row**: stay in Scale or not, and why.
+- **The second AI review** of `scale-gate.md` and `evidence-trail.md`: **not done** (no second-AI review recorded; founder confirmed 2 Jan 2027).
+- **The decision-log row**: **recorded** (2 Jan 2027) — stay in Launch, not in Scale yet; see `venture/docs/decision-log.md`.
 - **The week away**: it has not happened, so the Scale gate cannot pass.
+- **Clean test re-run on the tagged commit**: **not done** (tag `step-51-done` = `6517d4a` exists; re-run not recorded; founder confirmed 2 Jan 2027).
 - **Reflection**: three lines in your own words.
 - **Commit, tag `step-51-done`, push** in GitHub Desktop. No git command was run by the AI.
 
@@ -73,6 +66,12 @@ Founder: rewrite this in your own words after your reread. The AI draft is not y
 
 Not graded yet: the documents are first drafts, and the gate's evidence is thin by design. The
 grades and their evidence go here after the founder's rounds.
+
+## Reflection (founder confirmed, 2 Jan 2027)
+
+1. I learned that the capstone is not about claiming Scale, but about showing honest evidence for what was built, what was tested, and what is still missing.
+2. The hardest part was accepting that the gate is not passed yet because real pilot, reviewer, and economics evidence are still missing. I got past it by making the decision to stay in Launch and naming the exact proof needed.
+3. Next, I will focus on one real pilot month, measure review time and cost, and commit a qualified reviewer before revisiting Scale.
 
 ## What I would do differently
 

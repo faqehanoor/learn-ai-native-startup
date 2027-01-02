@@ -14,7 +14,7 @@ books, not a demo.
 - A reviewed close for each month in the pilot, by the date we agree in the contract of success.
 - Every entry goes through our governed process, with a record of who decided what and why.
 - Your data stays yours: separated from every other company's, never published, never sold.
-- A named person you can reach, and an answer to your questions within [one working day].
+- A named person you can reach, and an answer to your questions within one working day.
 - If we make a mistake, we correct it in your books, and tell you.
 
 ## What the pilot does not promise
@@ -35,7 +35,7 @@ your written yes.
 
 - What we collect and why: see the privacy notice.
 - It is held in our systems during the pilot. When the pilot ends, we keep your books for
-  [retention period] in case you continue or need them, then delete them, except what a law
+  seven years in case you continue or need them, then delete them, except what a law
   requires we keep. You can ask for deletion earlier.
 - Redacted copies of this pilot's documents may be used as evidence in our private records;
   never your real data in a public repository, and never in marketing without your written
@@ -43,14 +43,14 @@ your written yes.
 
 ## What we ask of you
 
-- One sponsor who can say yes and answer questions, and replies within [two working days]
+- One sponsor who can say yes and answer questions, and replies within two working days
   when we are blocked.
 - Correct documents, and a heads-up when something is unusual.
 - Feedback when something is wrong or confusing; it shapes the next month.
 
 ## Ending the pilot
 
-Either side can end it with [seven days'] written notice. If you end it, we finish the month
+Either side can end it with seven days' written notice. If you end it, we finish the month
 in progress or hand back what we have, as you choose.
 
 ## Signatures

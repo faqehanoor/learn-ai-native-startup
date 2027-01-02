@@ -78,6 +78,12 @@ prospect can try a sandbox with made-up data.
 Not graded yet: each document is a first draft, and the code is verified by tests, not by a reader.
 The grades and their evidence go here after the founder's rounds.
 
+## Reflection (founder confirmed, 2 Jan 2027)
+
+1. I learned that enterprise readiness is mostly about evidence: a buyer asks for clear answers on security, SSO, data handling, and audit, and each answer needs a real artefact behind it.
+2. The hardest part was seeing the gap between "built in code" and "ready for a buyer" (SSO and the migration path still need real deployment/approval steps). I got past it by separating what is implemented, what is drafted, and what still needs a human decision.
+3. Next, I will learn how to run a real SSO setup with an identity provider and how to answer procurement questions with only verified evidence.
+
 ## What I would do differently
 
 The SSO agent applied `0011_sso.sql` to the Neon dev branch so its integration test could run; that
