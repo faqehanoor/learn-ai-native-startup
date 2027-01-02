@@ -6,6 +6,7 @@
 
 import { Client } from "@neondatabase/serverless";
 import { createAuth, type AuthEnv } from "./auth.js";
+import { renderOAuthConsentPage, renderOAuthLoginPage } from "../src/auth/oauth-pages.js";
 import { handleApi } from "../src/tenant/api.js";
 import type { MembershipStore } from "../src/tenant/memberships.js";
 import { sessionFromAuth } from "../src/tenant/module.js";
@@ -17,6 +18,7 @@ import type { UsageRow } from "../src/usage/usage.js";
 // The Durable Objects and the Workflow stay bound to this Worker.
 export { ConversationDO, CoordinatorDO } from "./stage2-worker.js";
 export { MonthlyClose } from "./stage3-worker.js";
+export { ScreenDraftDO } from "./screen-draft-do.js";
 
 type Env = AuthEnv;
 
@@ -113,7 +115,36 @@ export default {
 
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const auth = createAuth(env);
+
+    // Minimal staging OAuth pages (login/consent) for Better Auth oauth-provider.
+    // These are simple operator-facing pages; no secrets, no customer data.
+    // All query-string values are escaped in src/auth/oauth-pages.ts.
+    if (url.pathname === "/oauth/login") {
+      return new Response(renderOAuthLoginPage(url.searchParams.get("callbackURL")), {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    }
+    if (url.pathname === "/oauth/consent") {
+      const html = renderOAuthConsentPage({
+        oauthQuery: url.search.slice(1),
+        clientId: url.searchParams.get("client_id"),
+        scope: url.searchParams.get("scope"),
+      });
+      return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
+    }
+
+    // Keep the CPU-heavy organization plugin off the OAuth/sign-in paths. The
+    // staging auth Worker runs on Workers Free (10 ms CPU/request) and creating
+    // Better Auth with every plugin on every request exceeded the limit.
+    // OAuth endpoints, sign-in and JWKS only need the core + JWT + OAuth provider.
+    const liteAuthPath =
+      url.pathname === "/api/auth/ok" ||
+      url.pathname === "/api/auth/jwks" ||
+      url.pathname.startsWith("/api/auth/sign-in/") ||
+      url.pathname.startsWith("/api/auth/sign-out") ||
+      url.pathname.startsWith("/api/auth/oauth2/") ||
+      url.pathname.startsWith("/api/auth/.well-known/");
+    const auth = createAuth(env, { includeOrganization: !liteAuthPath });
 
     // Sign-in, sign-out, session, organization and invitation endpoints.
     if (url.pathname.startsWith("/api/auth/")) {

@@ -10,7 +10,10 @@ import { ApprovalService, memoryApprovalStore } from "../worker/approvals.js";
 import { DEMO_CALLER } from "./demo-connector.js";
 import type { ToolDeps } from "../tools/registry.js";
 
-export async function createDemoWorld(now: () => Date = () => new Date()): Promise<ToolDeps> {
+export async function createDemoWorld(
+  now: () => Date = () => new Date(),
+  options?: { includeApprovals?: boolean },
+): Promise<ToolDeps> {
   const events: string[] = [];
   const stores = memoryDoorStores(events);
   const port = fakeAdapter({
@@ -42,12 +45,27 @@ export async function createDemoWorld(now: () => Date = () => new Date()): Promi
     now,
   });
   const caseFile = new CaseFile(memoryCaseFileStore(), now);
-  const approvalSecret = process.env.APPROVAL_LINK_SECRET;
-  if (!approvalSecret) {
-    // Fail closed: a random per-instance secret cannot verify a link on another instance.
-    throw new Error("APPROVAL_LINK_SECRET is not set: the demo connector refuses to sign approval links without an explicit secret.");
+  const includeApprovals = options?.includeApprovals !== false;
+  let approvals: ApprovalService;
+  if (includeApprovals) {
+    const approvalSecret = process.env.APPROVAL_LINK_SECRET;
+    if (!approvalSecret) {
+      // Fail closed: a random per-instance secret cannot verify a link on another instance.
+      throw new Error("APPROVAL_LINK_SECRET is not set: the demo connector refuses to sign approval links without an explicit secret.");
+    }
+    approvals = new ApprovalService({ secret: approvalSecret, store: memoryApprovalStore(), memberships, now });
+  } else {
+    // Read-only MCP staging: no approval-link signing/verification is exposed.
+    // Fail closed if any approval path is ever invoked.
+    approvals = {
+      async sign() {
+        throw new Error("Approval links are disabled in this context.");
+      },
+      async decide() {
+        throw new Error("Approval links are disabled in this context.");
+      },
+    } as unknown as ApprovalService;
   }
-  const approvals = new ApprovalService({ secret: approvalSecret, store: memoryApprovalStore(), memberships, now });
 
   const matter = await caseFile.openMatter(DEMO_CALLER, "2026-11");
   await caseFile.record(DEMO_CALLER, matter.id, {

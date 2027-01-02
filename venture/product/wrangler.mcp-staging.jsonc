@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ledger-desk-mcp-staging",
+  "main": "deploy/mcp-staging-worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": { "enabled": true },
+  "vars": {
+    "DEMO_MODE": "staging",
+    "BETTER_AUTH_URL": "https://ledger-desk-staging.learn-mcp-step-14.workers.dev",
+    "OAUTH_MCP_AUDIENCE": "https://ledger-desk-mcp-staging.learn-mcp-step-14.workers.dev/mcp",
+    "OAUTH_ALLOWED_COMPANY_ID": "company-a",
+    "OAUTH_REQUIRED_SCOPE": "ledger:mcp:read"
+  }
+  // Secrets (set manually, never committed):
+  // - APP_DATABASE_URL
+  // - OAUTH_INTROSPECT_URL (optional but recommended for revocation checks)
+  // - OAUTH_INTROSPECT_CLIENT_ID (optional)
+  // - OAUTH_INTROSPECT_CLIENT_SECRET (optional)
+  // - OAUTH_JWKS_URL (optional override; defaults to ${BETTER_AUTH_URL}/api/auth/jwks)
+}

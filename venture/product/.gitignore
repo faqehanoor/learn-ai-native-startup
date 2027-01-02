@@ -6,3 +6,9 @@ node_modules/
 .neon/
 # Compiled eval output: rebuild it from source, never commit it
 .eval-build/
+# Operator-only local outputs (for example an OAuth client file with a secret)
+.secrets/
+.oauth-client.json
+# Generated Promptfoo red-team config/report (holds generated prompts and author email)
+evals/redteam/redteam.yaml
+evals/redteam/redteam-*.yaml

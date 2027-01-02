@@ -3,8 +3,22 @@
 // and maps it to one fixed made-up company as a viewer. Fail-closed outside staging.
 
 import type { Caller } from "../core/context.js";
+import { Refused } from "../core/errors.js";
 
 export const DEMO_CALLER: Caller = { userId: "demo-connector", companyId: "company-a", role: "viewer" };
+
+/**
+ * The demo world (door, case file, memberships) is seeded for DEMO_CALLER only.
+ * Once an OAuth caller has been authenticated and their DB membership checked,
+ * map them onto that fixed made-up identity so the read-only demo tools work.
+ * The company must still be the demo company; anything else is refused.
+ */
+export function demoCallerFor(authorized: Caller): Caller {
+  if (authorized.companyId !== DEMO_CALLER.companyId) {
+    throw new Refused("forbidden", "This token is not allowed for this company.");
+  }
+  return { userId: DEMO_CALLER.userId, companyId: DEMO_CALLER.companyId, role: "viewer" };
+}
 
 /** Read-only only: no approve_close, no writes. */
 export const READ_ONLY_TOOLS = ["get_close_status", "list_open_questions", "ask_books"];

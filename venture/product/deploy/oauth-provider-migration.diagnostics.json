@@ -1,0 +1,125 @@
+{
+  "schemaProblems": [],
+  "unsafeChanges": [],
+  "nullableColumnDrift": [
+    {
+      "kind": "nullable-column-drift",
+      "table": "oauthRefreshToken",
+      "column": "expiresAt",
+      "database": {
+        "nullable": true
+      },
+      "expectedSchema": {
+        "required": true,
+        "nullable": false
+      },
+      "direction": "database column is nullable, but Better Auth schema expects the field to be required/NOT NULL",
+      "message": "Column \"expiresAt\" on table \"oauthRefreshToken\" stays nullable while the schema declares the field required, so existing rows can still hold null. Backfill every row for this column and enforce NOT NULL to remove the drift.",
+      "source": "better-auth:getMigrations.logger.warn"
+    },
+    {
+      "kind": "nullable-column-drift",
+      "table": "oauthRefreshToken",
+      "column": "createdAt",
+      "database": {
+        "nullable": true
+      },
+      "expectedSchema": {
+        "required": true,
+        "nullable": false
+      },
+      "direction": "database column is nullable, but Better Auth schema expects the field to be required/NOT NULL",
+      "message": "Column \"createdAt\" on table \"oauthRefreshToken\" stays nullable while the schema declares the field required, so existing rows can still hold null. Backfill every row for this column and enforce NOT NULL to remove the drift.",
+      "source": "better-auth:getMigrations.logger.warn"
+    },
+    {
+      "kind": "nullable-column-drift",
+      "table": "oauthAccessToken",
+      "column": "token",
+      "database": {
+        "nullable": true
+      },
+      "expectedSchema": {
+        "required": true,
+        "nullable": false
+      },
+      "direction": "database column is nullable, but Better Auth schema expects the field to be required/NOT NULL",
+      "message": "Column \"token\" on table \"oauthAccessToken\" stays nullable while the schema declares the field required, so existing rows can still hold null. Backfill every row for this column and enforce NOT NULL to remove the drift.",
+      "source": "better-auth:getMigrations.logger.warn"
+    },
+    {
+      "kind": "nullable-column-drift",
+      "table": "oauthAccessToken",
+      "column": "expiresAt",
+      "database": {
+        "nullable": true
+      },
+      "expectedSchema": {
+        "required": true,
+        "nullable": false
+      },
+      "direction": "database column is nullable, but Better Auth schema expects the field to be required/NOT NULL",
+      "message": "Column \"expiresAt\" on table \"oauthAccessToken\" stays nullable while the schema declares the field required, so existing rows can still hold null. Backfill every row for this column and enforce NOT NULL to remove the drift.",
+      "source": "better-auth:getMigrations.logger.warn"
+    },
+    {
+      "kind": "nullable-column-drift",
+      "table": "oauthAccessToken",
+      "column": "createdAt",
+      "database": {
+        "nullable": true
+      },
+      "expectedSchema": {
+        "required": true,
+        "nullable": false
+      },
+      "direction": "database column is nullable, but Better Auth schema expects the field to be required/NOT NULL",
+      "message": "Column \"createdAt\" on table \"oauthAccessToken\" stays nullable while the schema declares the field required, so existing rows can still hold null. Backfill every row for this column and enforce NOT NULL to remove the drift.",
+      "source": "better-auth:getMigrations.logger.warn"
+    },
+    {
+      "kind": "nullable-column-drift",
+      "table": "oauthConsent",
+      "column": "createdAt",
+      "database": {
+        "nullable": true
+      },
+      "expectedSchema": {
+        "required": true,
+        "nullable": false
+      },
+      "direction": "database column is nullable, but Better Auth schema expects the field to be required/NOT NULL",
+      "message": "Column \"createdAt\" on table \"oauthConsent\" stays nullable while the schema declares the field required, so existing rows can still hold null. Backfill every row for this column and enforce NOT NULL to remove the drift.",
+      "source": "better-auth:getMigrations.logger.warn"
+    },
+    {
+      "kind": "nullable-column-drift",
+      "table": "oauthConsent",
+      "column": "updatedAt",
+      "database": {
+        "nullable": true
+      },
+      "expectedSchema": {
+        "required": true,
+        "nullable": false
+      },
+      "direction": "database column is nullable, but Better Auth schema expects the field to be required/NOT NULL",
+      "message": "Column \"updatedAt\" on table \"oauthConsent\" stays nullable while the schema declares the field required, so existing rows can still hold null. Backfill every row for this column and enforce NOT NULL to remove the drift.",
+      "source": "better-auth:getMigrations.logger.warn"
+    }
+  ],
+  "summary": {
+    "schemaProblemCount": 0,
+    "unsafeChangeCount": 0,
+    "nullableColumnDriftCount": 7,
+    "capturedWarningCount": 7,
+    "unparsedWarningCount": 0,
+    "toBeCreated": [],
+    "toBeAdded": [],
+    "toBeAddedIndexes": []
+  },
+  "limitations": [
+    "getMigrations() does not expose DB introspection metadata in its return value; nullable-column drift is captured from Better Auth logger.warn during introspection and parsed into structured fields.",
+    "Only Better Auth 1.7.31 nullable-drift warning format is parsed. Unrecognized warnings are not guessed."
+  ]
+}
